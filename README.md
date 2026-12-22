@@ -111,3 +111,9 @@ da Tendyaaz (Radar Agtech Brasil 2022).
 
 *Trabalho voluntário, sem fins lucrativos, feito para divulgar a história e
 a cultura do Sul. O Sul é o nosso país! ★★★*
+
+## v18 — debug completo (22/12/2026)
+- Militantes na mesma altura do avatar (88px), sem sobreposição (separação mínima entre inimigos) e placas legíveis sem frases sobrepostas.
+- Fim do efeito fantasma: removidos os quadros intermediários fundidos da animação.
+- Física em passo fixo de 60Hz (tela de 120Hz não acelera o jogo) e avatar em velocidade natural.
+- Chefão 👑 nas fases de capital (Curitiba, Florianópolis, Porto Alegre): 5 bandeiras para derrotar.
