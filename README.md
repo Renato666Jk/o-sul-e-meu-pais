@@ -137,3 +137,18 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
   morteiros + baterias antiaéreas**; a cavalo, a multidão manda a
   **manada do mal** contra o avatar. A bandeira final só libera depois de
   derrotar o chefão da fase.
+
+## v20 — debug testado + atualização sem cache (22/12/2026)
+
+- **Debug completo com testes automatizados** de todas as funcionalidades
+  (menu, mapa, loja, equipar/desequipar, os 4 modos de fase — a pé, cavalo,
+  helicóptero e blindado —, bandeira, bomba, canhão, metralhadora, mira,
+  3 efeitos de manada, manada do mal, chefões, estrelas, quiz e Pix),
+  incluindo as **25 fases nos 4 modos** (100 combinações). Confirmado por
+  teste que no helicóptero o avatar **não é desenhado** (vai dentro) e no
+  blindado aparece **só a cabeça**.
+- **Atualização forçada:** o jogo não fica mais preso numa versão antiga em
+  cache do celular — busca sempre a versão nova (cache só para jogar
+  offline) e recarrega sozinho quando sai atualização.
+- **Carimbo de versão** no menu (“versão v20”) para conferir na tela se o
+  aparelho já está na versão nova: as fases têm **5 estrelas** (★ x/5).

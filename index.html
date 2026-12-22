@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul<br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v20</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -658,6 +658,7 @@ function showQuiz(){document.body.classList.add('quizzing');cancelAnimationFrame
    q.opts.map((o,i)=>`<button onclick="answer(${i})">${o}</button>`).join('')+`<p id="feed"></p>`;quiz.scrollIntoView({behavior:'smooth'})}
  window.answer=i=>{const q=cur.quiz[qi],btns=quiz.querySelectorAll('button');
   btns.forEach((b,j)=>{b.disabled=true;if(j==q.correct)b.classList.add('ok')});
+  const feed=document.getElementById('feed');
   if(i==q.correct){score++;prog.points+=10;saveProg();feed.textContent='✅ Correto! +10 pontos'}else{btns[i].classList.add('bad');feed.textContent='❌ Não foi dessa vez — a resposta certa está em verde.'}
   setTimeout(()=>{qi++;render()},1500)};render()}
 function finish(score){if(!prog.done.includes(cur.n)){prog.done.push(cur.n);prog.points+=20}saveProg();
@@ -676,5 +677,12 @@ function copiarPix(){const txt=DATA.pixPayload||DATA.pixKey;
  const done=()=>{const m=document.getElementById('copyMsg');if(m)m.innerHTML='<br>✅ Copiado! Cole no Pix copia e cola do seu banco.'};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(()=>{});
  else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}}
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// atualização forçada: nunca ficar preso numa versão antiga em cache
+if('serviceWorker'in navigator){const tinhaController=!!navigator.serviceWorker.controller;let recarregou=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinhaController||recarregou)return;
+  try{if(sessionStorage.getItem('sulReloadV20'))return;sessionStorage.setItem('sulReloadV20','1')}catch(e){}
+  recarregou=true;location.reload()});
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
+  .then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})})
+  .catch(()=>{})}
 </script></body></html>
