@@ -5,7 +5,7 @@ Jogo educativo em **PWA** (instalável no celular e jogável offline), criado po
 como trabalho voluntário de divulgação da história, da cultura e das ideias
 do movimento **O Sul é Meu País**.
 
-▶️ **Jogar agora:** https://renato666jk.github.io/partenon-jogo/sul/
+▶️ **Jogar agora:** https://renato666jk.github.io/o-sul-e-meu-pais/
 
 ## A proposta
 
@@ -47,12 +47,22 @@ mascote do mapa PR/SC/RS como guia da jornada.
   **cavalo não aparece solto na fase**: ele só pode ser **comprado na
   Loja do Sul por 30 pontos** — comprando, você começa a próxima fase já
   montado, mais rápido e pulando mais alto. Na loja também há
-  **helicóptero (80 pontos)** para voar por cima da multidão, **tanque de
-  guerra (120 pontos)** que ao encostar nos militantes ativa o “Basta de Brasília” e espanta a multidão, **bazuca
+  **helicóptero (80 pontos)**, **blindado (120 pontos)**, **bazuca
   “Basta de Brasília” (90 pontos, 5 tiros)** com a frase escrita no tiro e
   o **ataque do gaudério (60 pontos)** — a manada de bois que atravessa a
   fase e põe a multidão para fugir, desbloqueada só depois de comprar o
   cavalo. Os tiros de bandeira têm alcance longo.
+- **Cada veículo adapta a fase inteira:**
+  - 🚁 **Helicóptero:** fase aérea, **sem plataformas de pular** — o jogador
+    voa o tempo todo, coleta as estrelas no céu e **bombardeia os
+    militantes** com o botão 💣 Bomba (ou tecla F), desviando dos soldados
+    que atiram para cima.
+  - 🛡️ **Blindado:** fase de **campo de batalha** — infantaria com fuzis,
+    artilharia, força aérea e blindado inimigo atacam o jogador, que
+    responde com o botão 💥 Canhão (ou tecla F), esmaga barricadas e ativa
+    o “Basta de Brasília!” ao encostar na multidão.
+  - 🐎 **Cavalo:** fase de **campo de galope**, com cercas e troncos para
+    saltar, estrelas em arco baixo e a multidão no caminho.
 - **Quiz:** ao concluir a fase, duas perguntas — uma sobre a história do
   lugar e outra sobre o movimento. São **50 perguntas** no total.
 - **Progresso salvo** no aparelho: complete uma fase para liberar a próxima.
@@ -75,8 +85,8 @@ mascote do mapa PR/SC/RS como guia da jornada.
 ## Como rodar localmente
 
 ```bash
-git clone https://github.com/Renato666Jk/partenon-jogo.git
-cd partenon-jogo/sul
+git clone https://github.com/Renato666Jk/o-sul-e-meu-pais.git
+cd o-sul-e-meu-pais
 python3 -m http.server 8000
 # abra http://localhost:8000
 ```

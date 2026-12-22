@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul<br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, tanque, manada e bazuca na loja.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul<br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -102,7 +102,7 @@ body.playing #quiz .guide img{height:64px!important}
 <button class="alt" onclick="document.getElementById('sobre').classList.toggle('hidden')">Sobre o movimento</button><button class="alt" onclick="shareGame()">📣 Compartilhar o jogo</button></p></div>
 <div class="card hidden" id="sobre"><h2>Azul e branco: as cores da bandeira</h2>
 <p>A bandeira do movimento é <b>azul, com três estrelas brancas</b> em triângulo no canto superior esquerdo — uma para cada estado: <b>Paraná, Santa Catarina e Rio Grande do Sul</b>. O movimento surgiu em 1992, em Laguna (SC), e defende estudar a emancipação política e administrativa do Sul, com base na autodeterminação dos povos.</p>
-<p>Neste jogo você percorre 25 cidades, coleta as três estrelas em cada fase — a cada estrela, o mascote conta o que o movimento defende —, enfrenta homens, mulheres e várias pessoas diferentes da multidão contra o movimento (sem partido, só oposição), com balõezinhos de protesto. A arma secreta do Sulista e da Sulista é jogar bandeiras azuis do movimento: quem é atingido foge. O cavalo não aparece solto na fase: só pode ser comprado na Loja do Sul com os pontos ganhos no jogo. Lá também há helicóptero, tanque de guerra, bazuca com tiros “Basta de Brasília” e o ataque do gaudério — a manada de bois, que só desbloqueia depois de comprar o cavalo.</p></div>
+<p>Neste jogo você percorre 25 cidades, coleta as três estrelas em cada fase — a cada estrela, o mascote conta o que o movimento defende —, enfrenta homens, mulheres e várias pessoas diferentes da multidão contra o movimento (sem partido, só oposição), com balõezinhos de protesto. A arma secreta do Sulista e da Sulista é jogar bandeiras azuis do movimento: quem é atingido foge. O cavalo não aparece solto na fase: só pode ser comprado na Loja do Sul com os pontos ganhos no jogo. Lá também há helicóptero, blindado, bazuca com tiros “Basta de Brasília” e o ataque do gaudério — a manada de bois, que só desbloqueia depois de comprar o cavalo. <b>Ativar um veículo muda a fase inteira:</b> helicóptero vira fase aérea de bombardeio, sem plataformas de pular; blindado vira fase de guerra contra infantaria, artilharia, força aérea e blindado inimigo; cavalo vira fase de campo, com cercas para saltar em galope.</p></div>
 <div class="card"><h2>Trabalho voluntário</h2>
 <p>Este jogo é um <b>trabalho voluntário</b>, feito sem fins lucrativos para divulgar a história e a cultura do Sul. Se puder ajudar com uma contribuição via <b>Pix</b>, você ajuda a manter este trabalho ativo, cobrir os custos do jogo e fazer o movimento crescer.</p>
 <p class="pix">Contribuição sugerida: <b>R$ 20</b> via Pix<br>Chave Pix (telefone): <span id="pixKey">a definir pelo organizador</span><br><img id="pixQrImg" alt="QR Code Pix de R$ 20" style="display:none;width:210px;max-width:70vw;margin:10px auto 4px;background:#fff;padding:8px;border-radius:12px"><br><small>Escaneie o QR Code com o app do seu banco ou copie a chave.</small></p></div>
@@ -116,15 +116,15 @@ body.playing #quiz .guide img{height:64px!important}
 <p><b>Bandeiras guardadas:</b> <span id="shopFlags">0</span></p><button onclick="buyItem('flag')">Comprar 10 bandeiras por 20 pontos</button></div></div>
 <div class="shopItem"><img id="shopHorse" alt="Cavalo do Sul"><div style="flex:1;min-width:240px">
 <h3>🐎 Cavalo do Sul — 30 pontos</h3>
-<p>O cavalo <b>não aparece aleatório na fase</b>. Comprando aqui, você ganha 1 cavalgada guardada. O avatar <b>começa a fase a pé</b>: só monta se você <b>ativar o cavalo aqui na loja</b> para a próxima fase.</p>
+<p>O cavalo <b>não aparece aleatório na fase</b>. Comprando aqui, você ganha 1 cavalgada guardada. O avatar <b>começa a fase a pé</b>: só monta se você <b>ativar o cavalo aqui na loja</b> para a próxima fase. <b>A fase se adapta ao cavalo:</b> campo aberto, cercas e obstáculos baixos para saltar em galope, estrelas em arco baixo e multidão no caminho.</p>
 <p><b>Cavalgadas guardadas:</b> <span id="shopHorses">0</span></p>
 <button id="buyHorseBtn" onclick="buyHorse()">Comprar cavalo por 30 pontos</button> <button class="alt" onclick="activateVehicle('horse')">🐎 Ativar cavalo na próxima fase</button>
 <p id="shopMsg"></p></div></div>
 <div class="shopItem"><img id="shopHeli" alt="Helicóptero do Sul"><div style="flex:1;min-width:240px">
-<h3>🚁 Helicóptero do Sul — 80 pontos</h3><p>Comprando, você ganha 1 voo guardado: ative aqui na loja para usar na próxima fase. Segure ⬆ para subir, solte para descer e atravesse por cima da multidão.</p>
+<h3>🚁 Helicóptero do Sul — 80 pontos</h3><p>Comprando, você ganha 1 voo guardado: ative aqui na loja para usar na próxima fase. <b>A fase vira aérea:</b> sem plataformas de pular, você voa o tempo todo, coleta as estrelas no céu e <b>bombardeia os militantes</b> com o botão 💣 Bomba (ou tecla F). Segure ⬆ para subir, solte para descer. Cuidado com os soldados atirando para cima!</p>
 <p><b>Voos guardados:</b> <span id="shopHelis">0</span></p><button onclick="buyItem('heli')">Comprar helicóptero por 80 pontos</button> <button class="alt" onclick="activateVehicle('heli')">🚁 Ativar na próxima fase</button></div></div>
 <div class="shopItem"><img id="shopTank" alt="Tanque do Sul"><div style="flex:1;min-width:240px">
-<h3>🛡️ Blindado (tanque de guerra) do Sul — 120 pontos</h3><p>Comprando, você ganha 1 avanço de blindado guardado. Ative aqui na loja para a próxima fase — ou aperte o botão 🛡️ Blindado durante a fase. Encostar na multidão ativa o “Basta de Brasília!”.</p>
+<h3>🛡️ Blindado (tanque de guerra) do Sul — 120 pontos</h3><p>Comprando, você ganha 1 avanço de blindado guardado. Ative aqui na loja para a próxima fase — ou aperte o botão 🛡️ Blindado durante a fase. <b>A fase vira campo de batalha:</b> infantaria com fuzis, artilharia, força aérea e blindado inimigo atacando você. Atire com o botão 💥 Canhão (ou tecla F), esmague barricadas e encostar na multidão ativa o “Basta de Brasília!”.</p>
 <p><b>Avanços guardados:</b> <span id="shopTanks">0</span></p><button onclick="buyItem('tank')">Comprar blindado por 120 pontos</button> <button class="alt" onclick="activateVehicle('tank')">🛡️ Ativar blindado na próxima fase</button></div></div>
 <div class="shopItem"><img id="shopBull" alt="Boi da manada do gaudério"><div style="flex:1;min-width:240px">
 <h3>🐂 Ataque do gaudério: manada de bois — 60 pontos</h3><p>A manada atravessa a fase e põe a multidão inteira para fugir. <b>Só desbloqueia depois de comprar o cavalo.</b> Na fase, aperte o botão 🐂 Manada (ou tecla M).</p>
@@ -145,7 +145,7 @@ body.playing #quiz .guide img{height:64px!important}
 <div id="stage"><canvas id="cv" width="960" height="540"></canvas><div id="infoCard" class="hidden"></div></div>
 <p id="hud" style="font-weight:800"></p>
 <div class="controls"><div><button id="bL">◀</button><button id="bR">▶</button></div><button id="bF"><span class="ic">★</span><span>Bandeira</span></button><button id="bM"><span class="ic">🐂</span><span>Manada</span></button><button id="bB"><span class="ic">🚀</span><span>Bazuca</span></button><button id="bT"><span class="ic">🛡️</span><span>Blindado</span></button><button id="bJ"><span class="ic">⬆</span><span>Pular</span></button></div>
-<p class="kbdHint"><small>Teclado: setas ou A/D para andar, espaço/W para pular, F ou X para jogar a bandeira, M para soltar a manada de bois, B para atirar com a bazuca. Colete as 3 estrelas e chegue à bandeira azul. Cavalo, helicóptero, tanque e manada só comprando na Loja do Sul com pontos.</small></p>
+<p class="kbdHint"><small>Teclado: setas ou A/D para andar, espaço/W para pular, F ou X para jogar a bandeira, M para soltar a manada de bois, B para atirar com a bazuca. Colete as 3 estrelas e chegue à bandeira azul. Cavalo, helicóptero, blindado e manada só comprando na Loja do Sul com pontos — e cada veículo adapta a fase: helicóptero bombardeia do céu, blindado enfrenta o exército inimigo e cavalo salta cercas no campo.</small></p>
 <div id="quiz" class="card quiz hidden"></div>
 <p id="mapBtn"><button class="alt" onclick="showMap()">← Mapa</button></p></section>
 
@@ -199,8 +199,8 @@ function selChar(c){char=c;chM.classList.toggle('sel',c=='sulista');chF.classLis
 function hideAll(){document.body.classList.remove('playing');['menu','mapa','loja','game','fim'].forEach(id=>document.getElementById(id).classList.add('hidden'));game.style.display='none'}
 function showShop(){hideAll();loja.classList.remove('hidden');shopPoints.textContent=prog.points;shopHorses.textContent=prog.horses;shopHelis.textContent=prog.helis;shopTanks.textContent=prog.tanks;shopHerds.textContent=prog.herds;shopShots.textContent=prog.shots;shopFlags.textContent=prog.flagsAmmo;shopActive.textContent=prog.activeVehicle?({horse:'🐎 cavalo',heli:'🚁 helicóptero',tank:'🛡️ blindado'})[prog.activeVehicle]:'nenhum — começa a pé';herdLock.textContent=prog.horseOwned?'🔓 desbloqueada (você já tem o cavalo)':'🔒 bloqueada: compre o cavalo primeiro';buyHerdBtn.disabled=!prog.horseOwned;buyHerdBtn.style.opacity=prog.horseOwned?1:.45;shopMsg.textContent='';window.scrollTo(0,0)}
 function buyHorse(){if(prog.points<30){shopMsg.textContent='Pontos insuficientes: você tem '+prog.points+' e o cavalo custa 30.';return}prog.points-=30;prog.horses++;prog.horseOwned=true;saveProg();showShop();shopMsg.textContent='✅ Cavalo comprado e guardado! Ative aqui na loja quando quiser montar — o avatar começa a pé. A manada foi desbloqueada! 🐂'}
-function activateVehicle(v){const inv={horse:prog.horses,heli:prog.helis,tank:prog.tanks}[v];if(!inv){shopMsg.textContent='Você não tem esse veículo guardado: compre primeiro aqui na loja.';return}prog.activeVehicle=v;saveProg();showShop();shopMsg.textContent='✅ Ativado para a próxima fase!'}
-const ITEMS={flag:{cost:20,key:'flagsAmmo',nome:'Bandeiras do Sul',qtd:10,msg:'Na fase, aperte ★ Bandeira (ou F) para jogar nos militantes.'},heli:{cost:80,key:'helis',nome:'Helicóptero',msg:'Ative aqui na loja para voar na próxima fase: segure ⬆ para subir.'},tank:{cost:120,key:'tanks',nome:'Blindado',msg:'Ative aqui na loja ou pelo botão 🛡️ Blindado na fase.'},herd:{cost:60,key:'herds',nome:'Manada de bois',msg:'Na fase, aperte 🐂 Manada (ou M) para soltar o ataque do gaudério.'},bazooka:{cost:90,key:'shots',nome:'Bazuca “Basta de Brasília”',qtd:5,msg:'Você ganhou 5 tiros. Na fase, aperte 🚀 Bazuca (ou B).'}};
+function activateVehicle(v){const inv={horse:prog.horses,heli:prog.helis,tank:prog.tanks}[v];if(!inv){shopMsg.textContent='Você não tem esse veículo guardado: compre primeiro aqui na loja.';return}prog.activeVehicle=v;saveProg();showShop();shopMsg.textContent='✅ Ativado! A próxima fase será adaptada: '+({horse:'🐎 campo com cercas para saltar em galope.',heli:'🚁 fase aérea de bombardeio, sem plataformas de pular.',tank:'🛡️ batalha contra infantaria, artilharia, força aérea e blindado inimigo.'})[v]}
+const ITEMS={flag:{cost:20,key:'flagsAmmo',nome:'Bandeiras do Sul',qtd:10,msg:'Na fase, aperte ★ Bandeira (ou F) para jogar nos militantes.'},heli:{cost:80,key:'helis',nome:'Helicóptero',msg:'Ative aqui na loja: a próxima fase vira aérea, sem plataformas, bombardeando os militantes com 💣 Bomba.'},tank:{cost:120,key:'tanks',nome:'Blindado',msg:'Ative aqui na loja ou pelo botão 🛡️ Blindado na fase: a fase vira batalha contra infantaria, artilharia, força aérea e blindado inimigo.'},herd:{cost:60,key:'herds',nome:'Manada de bois',msg:'Na fase, aperte 🐂 Manada (ou M) para soltar o ataque do gaudério.'},bazooka:{cost:90,key:'shots',nome:'Bazuca “Basta de Brasília”',qtd:5,msg:'Você ganhou 5 tiros. Na fase, aperte 🚀 Bazuca (ou B).'}};
 function buyItem(id){const it=ITEMS[id];if(id=='herd'&&!prog.horseOwned){shopMsg.textContent='🔒 A manada só desbloqueia depois de comprar o cavalo.';return}if(prog.points<it.cost){shopMsg.textContent='Pontos insuficientes: você tem '+prog.points+' e custa '+it.cost+'.';return}prog.points-=it.cost;prog[it.key]+=(it.qtd||1);saveProg();showShop();shopMsg.textContent='✅ '+it.nome+' comprado! '+it.msg}
 function backMenu(){hideAll();menu.classList.remove('hidden')}
 function arte(f){return f.arte||DATA.cap[f.cidade]}
@@ -209,79 +209,157 @@ function showMap(){hideAll();mapa.classList.remove('hidden');grid.innerHTML='';
  b.innerHTML=`<img src="${arte(f)}" alt=""><div><b>${f.n}. ${f.cidade} — ${f.uf}</b>${f.capital?'<br><span class="cap">★ CAPITAL</span>':''}<br><small>${prog.done.includes(f.n)?'✅ concluída':(f.n>prog.unlocked?'🔒 bloqueada':'▶ jogar')}</small></div>`;
  b.onclick=()=>{if(f.n<=prog.unlocked)start(f)};grid.appendChild(b)});window.scrollTo(0,0)}
 // --- plataforma ---
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let VW=960;function fitCanvas(){VW=innerHeight>innerWidth?(innerWidth<760?600:960):Math.max(760,Math.min(1500,Math.round(540*innerWidth/innerHeight)));if(cv.width!==VW)cv.width=VW}addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));fitCanvas();let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0;const FRASES=['Abaixo o movimento!','O Sul não pode se separar!','Somos contra!','Não à separação!','Fora, separatistas!','Contra o Sul!'];const FRAMES={};for(const c in DATA.spr){FRAMES[c]={};for(const k in DATA.spr[c]){const v=DATA.spr[c][k];FRAMES[c][k]=Array.isArray(v)?v.map(s=>{const i=new Image();i.src=s;return i}):(()=>{const i=new Image();i.src=v;return i})()}}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let VW=960;function fitCanvas(){VW=innerHeight>innerWidth?(innerWidth<760?600:960):Math.max(760,Math.min(1500,Math.round(540*innerWidth/innerHeight)));if(cv.width!==VW)cv.width=VW}addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));fitCanvas();let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0,phaseMode='foot',obstacles=[],enemyShots=[],frameNo=0,modeBanner='',modeBannerT=0;const FRASES=['Abaixo o movimento!','O Sul não pode se separar!','Somos contra!','Não à separação!','Fora, separatistas!','Contra o Sul!'];const FRAMES={};for(const c in DATA.spr){FRAMES[c]={};for(const k in DATA.spr[c]){const v=DATA.spr[c][k];FRAMES[c][k]=Array.isArray(v)?v.map(s=>{const i=new Image();i.src=s;return i}):(()=>{const i=new Image();i.src=v;return i})()}}
 const AUX={};for(const k in DATA.aux){const v=DATA.aux[k];const mk=x=>{const i=new Image();i.src=x;return i};AUX[k]=Array.isArray(v)?v.map(x=>Array.isArray(x)?x.map(mk):mk(x)):mk(v)}
-function updateControls(){bF.style.display='';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';bT.style.display=(prog.tanks>0&&!vehicle)?'':'none'}
+function updateControls(){bF.style.display='';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';bT.style.display=(prog.tanks>0&&!vehicle)?'':'none';
+ bF.innerHTML=phaseMode=='heli'?'<span class="ic">💣</span><span>Bomba</span>':phaseMode=='tank'?'<span class="ic">💥</span><span>Canhão</span>':'<span class="ic">★</span><span>Bandeira</span>';
+ bJ.style.display=phaseMode=='tank'?'none':'';bJ.innerHTML=phaseMode=='heli'?'<span class="ic">⬆</span><span>Subir</span>':'<span class="ic">⬆</span><span>Pular</span>'}
+
+// --- modos de fase por veículo: o item escolhido adapta a fase inteira ---
+const MODE_INFO={foot:{nome:'a pé',banner:'🚶 Fase a pé: plataformas, bandeiras e multidão!'},horse:{nome:'a cavalo',banner:'🐎 Fase a cavalo: galope pelo campo e salte as cercas!'},heli:{nome:'de helicóptero',banner:'🚁 Fase aérea: voe e bombardeie os militantes! Sem plataformas!'},tank:{nome:'de blindado',banner:'🛡️ Fase de blindado: infantaria, artilharia, força aérea e blindado inimigo!'}};
+function mkVillain(x,kind,extra){return Object.assign({x,y:386,w:52,h:84,dir:-1,min:x-140,max:x+140,alive:true,fleeing:false,ph:Math.random()*6,esc:.9+Math.random()*.18,lane:0,tipo:Math.floor(Math.random()*8),frase:FRASES[Math.floor(Math.random()*FRASES.length)],dist:Math.random()*90,vel:1.05+Math.random()*.55,kind:kind||'militant',hp:1,shootCd:90+Math.random()*160,score:10},extra||{})}
+function crowd(grupos,porGrupo,kind,x0,x1){for(let g=0;g<grupos;g++){const gx=x0+(x1-x0)*(grupos==1?.5:g/(grupos-1))+((cur.n*37+g*53)%70)-35;const dir=g%2?1:-1;
+ for(let i=0;i<porGrupo;i++){const v=mkVillain(gx+i*58,kind,{dir,min:gx-150,max:gx+150+(porGrupo-1)*58,lane:(i%3)-1,tipo:(g*3+i+cur.n)%8,frase:kind=='soldier'?'Fogo!':FRASES[(g+i+cur.n)%FRASES.length]});villains.push(v)}}}
+function setupPhaseMode(preserveStars){
+ phaseMode=vehicle||'foot';obstacles=[];enemyShots=[];villains=[];flags=[];rockets=[];blasts=[];herd=null;
+ const gotIdx=preserveStars?stars.filter(s=>s.got).map(s=>s.idx):[];
+ const ground={x:0,y:470,w:2600,h:70};plats=[ground];
+ if(phaseMode=='heli'){
+  // fase aérea: NENHUMA plataforma de pular, só o chão lá embaixo e estrelas no céu
+  stars=[{x:520,y:210},{x:1250,y:150},{x:1980,y:230}];
+  crowd(6,4,'militant',620,2150); // multidão no chão para bombardear
+  [900,1550,2200].forEach(x=>villains.push(mkVillain(x,'soldier',{frase:'Fogo antiaéreo!',shootCd:70+Math.random()*80})));
+ }else if(phaseMode=='tank'){
+  // campo de batalha: sem plataformas altas, barricadas no caminho
+  obstacles=[760,1320,1900].map(x=>({x,y:424,w:118,h:46,kind:'barricade',broken:false}));
+  stars=[{x:520,y:330},{x:1250,y:300},{x:1980,y:330}];
+  crowd(3,3,'militant',650,2050);
+  crowd(4,2,'soldier',820,2250); // infantaria com fuzis
+  [1050,1680,2280].forEach(x=>villains.push(mkVillain(x,'artillery',{y:386,w:120,h:84,dir:-1,min:x,max:x,vel:0,frase:'Artilharia, fogo!',shootCd:130+Math.random()*90,score:20})));
+  [1450,2150].forEach((x,i)=>villains.push(mkVillain(x,'enemyTank',{y:350,w:210,h:120,dir:-1,min:x-260,max:x+180,vel:.85,frase:'Blindado inimigo!',hp:3,shootCd:110+i*60,score:30})));
+  [1100,1900].forEach((x,i)=>villains.push(mkVillain(x,'enemyHeli',{y:120+i*45,w:210,h:95,baseY:120+i*45,dir:-1,min:x-420,max:x+320,vel:1.7,frase:'Força aérea!',hp:2,shootCd:100+i*70,score:30})));
+ }else if(phaseMode=='horse'){
+  // campo de galope: cercas e troncos baixos para saltar, sem plataformas altas
+  obstacles=[620,980,1360,1740,2100].map((x,i)=>({x,y:i%2?420:408,w:96,h:i%2?50:62,kind:i%2?'log':'fence',broken:false}));
+  plats.push({x:2380,y:380,w:220,h:22});
+  stars=[{x:520,y:300},{x:1250,y:270},{x:1980,y:300}];
+  crowd(5,3,'militant',700,2200);
+ }else{
+  const tipo=cur.n%5;
+  if(tipo==0){for(let i=0;i<8;i++)plats.push({x:300+i*265,y:410-(i%4)*55,w:170,h:22})}
+  else if(tipo==1){for(let i=0;i<6;i++)plats.push({x:320+i*360,y:360-((i*83)%150),w:250,h:22})}
+  else if(tipo==2){for(let i=0;i<10;i++)plats.push({x:280+i*215,y:300+((i*97)%150),w:125,h:22})}
+  else if(tipo==3){for(let i=0;i<8;i++)plats.push({x:300+i*260,y:i%2?250:400,w:180,h:22})}
+  else{let x=260;for(let i=0;i<9;i++){const w=150+((cur.n*37+i*53)%110),y=395-((i*67+cur.n*29)%190);plats.push({x,y,w,h:22});x+=w+95+((i*41)%70)}}
+  plats.push({x:2380,y:380,w:220,h:22});
+  const sy=[250,180,240,210,280][tipo];
+  stars=[{x:520,y:sy},{x:1250,y:sy-60},{x:1980,y:sy-10}];
+  crowd(4+Math.min(2,Math.floor(cur.n/9)),3,'militant',600,2050);
+ }
+ stars=stars.map((s,i)=>({...s,got:gotIdx.includes(i),idx:i}));
+ modeBanner=MODE_INFO[phaseMode].banner;modeBannerT=260;updateControls();
+}
+function hitVillain(v,dir,frase,dmg){
+ if(!v.alive||v.fleeing)return false;dmg=dmg||1;
+ if((v.kind=='enemyTank'||v.kind=='enemyHeli')&&v.hp>dmg){v.hp-=dmg;v.frase='Atingido! ('+v.hp+')';blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});return true}
+ if(v.kind=='enemyTank'||v.kind=='enemyHeli'){v.alive=false;prog.points+=v.score;saveProg();blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});showToast=(v.kind=='enemyTank'?'💥 Blindado inimigo destruído! +30':'💥 Força aérea derrubada! +30');setTimeout(()=>showToast='',2400);return true}
+ v.fleeing=true;v.dir=dir;v.frase=frase||'Ai! A bandeira do Sul!';prog.points+=v.score||10;saveProg();return true;
+}
+function explodeAt(x,y,r,dir,frase){
+ blasts.push({x,y,t:0,face:dir});
+ villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.hypot(v.x+v.w/2-x,v.y+v.h/2-y)<r+(v.w>100?70:0))hitVillain(v,dir,frase||'Basta de Brasília!',1)});
+ for(let i=0;i<10;i++)dust.push({x:x+(Math.random()-.5)*70,y:y+(Math.random()-.5)*36,vx:(Math.random()-.5)*3,vy:-Math.random()*2.2,r:5+Math.random()*9,a:.55});
+}
+function damagePlayer(fromX){
+ if(Date.now()<invuln||won)return;hearts--;invuln=Date.now()+1600;if(player)player.vx=(player.x<fromX?-3.4:3.4);
+ showToast='💥 Você foi atingido! ❤️ '+Math.max(0,hearts);setTimeout(()=>showToast='',1800);
+ if(hearts<=0){hearts=5;player.x=60;player.y=phaseMode=='heli'?230:330;player.vx=0;player.vy=0;showToast='Você voltou ao início da fase. Tente de novo!';setTimeout(()=>showToast='',2600)}
+}
+function enemyShoot(v){
+ const p=player,tx=p.x+31,ty=p.y+(phaseMode=='heli'?45:55),sx=v.x+v.w/2,sy=v.y+(v.kind=='artillery'?26:v.kind=='enemyTank'?34:v.kind=='enemyHeli'?70:34);
+ const dx=tx-sx,dy=ty-sy,d=Math.max(1,Math.hypot(dx,dy));
+ if(v.kind=='artillery'){const t=58;enemyShots.push({x:sx,y:sy,vx:dx/t,vy:(dy-.5*.34*t*t)/t,g:.34,kind:'shell',life:110})}
+ else{const sp=v.kind=='enemyTank'?7.2:v.kind=='enemyHeli'?6.4:6;enemyShots.push({x:sx,y:sy,vx:dx/d*sp,vy:dy/d*sp,g:v.kind=='soldier'?.015:0,kind:'bullet',life:130})}
+}
 function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();game.classList.remove('hidden');game.style.display='block';document.body.classList.add('playing');fitCanvas();
  gTitle.textContent=`Fase ${f.n} — ${f.cidade} (${f.uf})${f.capital?' ★ Capital':''}`;gFact.innerHTML='<b>Guia do Sul:</b> '+f.fato+'<br><small>'+GUIA[(f.n-1)%GUIA.length]+'</small>';
  quiz.classList.add('hidden');quiz.innerHTML='';won=false;bg.src=arte(f);
  hearts=5;paused=false;invuln=0;flags=[];flagCooldown=0;riding=false;vehicle=null;herd=null;dust=[];rockets=[];blasts=[];bazookaFx=0;vehicle=null;if(prog.activeVehicle=='tank'&&prog.tanks>0){prog.tanks--;vehicle='tank'}else if(prog.activeVehicle=='heli'&&prog.helis>0){prog.helis--;vehicle='heli'}else if(prog.activeVehicle=='horse'&&prog.horses>0){prog.horses--;vehicle='horse'}prog.activeVehicle='';riding=!!vehicle;prog.flagsAmmo=Math.max(30,prog.flagsAmmo||0);saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
- const tipo=f.n%5; plats=[{x:0,y:470,w:2600,h:70}];
- if(tipo==0){for(let i=0;i<8;i++)plats.push({x:300+i*265,y:410-(i%4)*55,w:170,h:22})} // escada
- else if(tipo==1){for(let i=0;i<6;i++)plats.push({x:320+i*360,y:360-((i*83)%150),w:250,h:22})} // pontes longas
- else if(tipo==2){for(let i=0;i<10;i++)plats.push({x:280+i*215,y:300+((i*97)%150),w:125,h:22})} // ilhas
- else if(tipo==3){for(let i=0;i<8;i++)plats.push({x:300+i*260,y:i%2?250:400,w:180,h:22})} // serra sobe-desce
- else{let x=260;for(let i=0;i<9;i++){const w=150+((f.n*37+i*53)%110),y=395-((i*67+f.n*29)%190);plats.push({x,y,w,h:22});x+=w+95+((i*41)%70)}}
- plats.push({x:2380,y:380,w:220,h:22});
- const sy=[250,180,240,210,280][tipo];
- stars=[{x:520,y:sy},{x:1250,y:sy-60},{x:1980,y:sy-10}].map((s,i)=>({...s,got:false,idx:i}));
- // multidão: grupos de militantes marchando juntos (sem partido)
- villains=[];const grupos=4+Math.min(2,Math.floor(f.n/9)); // 4 a 6 grupos
- for(let g=0;g<grupos;g++){const gx=600+g*(1420/Math.max(1,grupos-1))+((f.n*37+g*53)%70)-35;
-  const dir=g%2?1:-1,porGrupo=3+(g%2); // 3 ou 4 por grupo = multidão de verdade
-  for(let i=0;i<porGrupo;i++){const tipo=(g*3+i+f.n)%8;villains.push({x:gx+i*58,y:386,w:52,h:84,dir,min:gx-150,max:gx+150+(porGrupo-1)*58,alive:true,fleeing:false,ph:g*2.1+i*.9,esc:.84+((g*2+i)%4)*.08,lane:(i%3)-1,off:i*58,tipo,frase:FRASES[(g+i+f.n)%FRASES.length],dist:(g*47+i*31)%90,vel:1.05+((tipo*37)%5)*.14+((i%3)*.07)})}}
- // cavalo NÃO aparece na fase: só comprando na Loja do Sul com pontos
- player={x:60,y:vehicle=='heli'?250:380,vx:0,vy:0,w:62,h:110,ground:false,face:1,dist:0,squash:0,wasGround:false};window.scrollTo(0,0);
+ setupPhaseMode(false); // o veículo escolhido adapta a fase inteira
+ gTitle.textContent+=phaseMode=='foot'?'':' — '+MODE_INFO[phaseMode].nome;
+ player={x:60,y:vehicle=='heli'?230:360,vx:0,vy:0,w:62,h:110,ground:false,face:1,dist:0,squash:0,wasGround:false};window.scrollTo(0,0);
  cancelAnimationFrame(raf);loop()}
 function starPath(x,y,r){ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;ctx[k?'lineTo':'moveTo'](x+rr*Math.cos(a),y+rr*Math.sin(a))}ctx.closePath()}
-function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=player;
+function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;
  const L=keys.ArrowLeft||keys.a||keys.btnL,R=keys.ArrowRight||keys.d||keys.btnR,J=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ,THROW=keys.f||keys.x||keys.btnF;
  if(flagCooldown>0)flagCooldown--;
- if(THROW&&!p.throwHeld&&flagCooldown<=0){if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();flags.push({x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});flagCooldown=16;updateControls()}else{showToast='Bandeiras acabaram nesta fase: compre extras na Loja do Sul ou reinicie a fase para voltar com 30.';setTimeout(()=>showToast='',2600);flagCooldown=20}}p.throwHeld=!!THROW;
+ if(THROW&&!p.throwHeld&&flagCooldown<=0){
+  if(phaseMode=='heli'){flags.push({kind:'bomb',x:p.x+31+p.face*30,y:p.y+92,vx:p.vx*.75+p.face*2.2,vy:1.2,rot:0,face:p.face,life:150});flagCooldown=26}
+  else if(phaseMode=='tank'){const antiAir=villains.some(v=>v.alive&&v.kind=='enemyHeli'&&(v.x-p.x)*p.face>80&&(v.x-p.x)*p.face<980);flags.push({kind:'shell',x:p.x+31+p.face*118,y:p.y+24,vx:p.face*16,vy:antiAir?-4.8:-.4,rot:0,face:p.face,life:100});flagCooldown=30;blasts.push({x:p.x+31+p.face*132,y:p.y+24,t:18,face:p.face})}
+  else if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();flags.push({kind:'flag',x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});flagCooldown=16;updateControls()}
+  else{showToast='Bandeiras acabaram nesta fase: compre extras na Loja do Sul ou reinicie a fase para voltar com 30.';setTimeout(()=>showToast='',2600);flagCooldown=20}}p.throwHeld=!!THROW;
  const HERD=keys.m||keys.btnM;
  if(HERD&&!p.herdHeld&&!herd){if(prog.horseOwned&&prog.herds>0){prog.herds--;saveProg();updateControls();herd={x:p.x-900,dist:0,dir:1};showToast='🐂 Ataque do gaudério! A manada vem aí!'}else showToast=prog.horseOwned?'Sem manada guardada: compre na Loja do Sul por 60 pontos.':'🔒 A manada só desbloqueia depois de comprar o cavalo na loja.';setTimeout(()=>showToast='',2600)}
  p.herdHeld=!!HERD;
  const TANK=keys.t||keys.btnT;
- if(TANK&&!p.tankHeld){if(!vehicle&&prog.tanks>0){prog.tanks--;saveProg();vehicle='tank';riding=true;showToast='🛡️ Blindado ativado! Basta de Brasília!';updateControls()}else if(!vehicle){showToast='Sem blindado: compre na Loja do Sul por 120 pontos.';setTimeout(()=>showToast='',2600)}}
+ if(TANK&&!p.tankHeld){if(!vehicle&&prog.tanks>0){prog.tanks--;saveProg();vehicle='tank';riding=true;setupPhaseMode(true);p.y=360;p.vy=0;showToast='🛡️ Blindado ativado! A fase virou campo de batalha: Basta de Brasília!';updateControls()}else if(!vehicle){showToast='Sem blindado: compre na Loja do Sul por 120 pontos.';setTimeout(()=>showToast='',2600)}}
  p.tankHeld=!!TANK;
  const BAZ=keys.b||keys.btnB;
  if(BAZ&&!p.bazHeld){if(prog.shots>0){prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*58,y:p.y+28-(vehicle?70:0),vx:p.face*15,face:p.face,life:110})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
  p.bazHeld=!!BAZ;if(bazookaFx>0)bazookaFx--;
- const alvo=(L?-1:R?1:0)*(vehicle=='heli'?6.8:vehicle=='tank'?5.2:riding?6.4:4.6);
+ const alvo=(L?-1:R?1:0)*(vehicle=='heli'?7.2:vehicle=='tank'?5.4:vehicle=='horse'?7:4.6);
  p.vx+=(alvo-p.vx)*(p.ground?.28:.12);if(Math.abs(p.vx)<.05&&!alvo)p.vx=0;if(alvo)p.face=Math.sign(alvo);
  if(p.ground)coyote=7;else if(coyote>0)coyote--;
  if(J&&!p.jumpHeld)jumpBuf=8;else if(jumpBuf>0)jumpBuf--;p.jumpHeld=!!J;
  if(vehicle=='heli'){p.vy+=((J?-4.6:2.6)-p.vy)*.09;p.ground=false}
- else{if(jumpBuf>0&&(p.ground||coyote>0)){p.vy=vehicle=='horse'?-15:vehicle=='tank'?-11.5:-14;p.ground=false;coyote=0;jumpBuf=0}
+ else{if(vehicle!='tank'&&jumpBuf>0&&(p.ground||coyote>0)){p.vy=vehicle=='horse'?-15.5:-14;p.ground=false;coyote=0;jumpBuf=0}
  if(!J&&p.vy<-5)p.vy+=.55; // pulo curto soltando o botão
- p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(10,Math.min(2540,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(70,Math.min(360,p.y));p.ground=false;
- plats.forEach(pl=>{if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=pl.y&&p.y+p.h<=pl.y+34&&p.vy>=0){p.y=pl.y-p.h;p.vy=0;p.ground=true}});
+ p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(10,Math.min(2540,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(58,Math.min(335,p.y));p.ground=false;
+ if(vehicle!='heli')plats.forEach(pl=>{if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=pl.y&&p.y+p.h<=pl.y+34&&p.vy>=0){p.y=pl.y-p.h;p.vy=0;p.ground=true}});
+ // obstáculos do modo: cavalo salta cercas; blindado esmaga barricadas
+ obstacles.forEach(o=>{if(o.broken)return;const overlap=p.x+p.w>o.x+8&&p.x<o.x+o.w-8&&p.y+p.h>o.y+16;
+  if(overlap&&phaseMode=='tank'){o.broken=true;explodeAt(o.x+o.w/2,o.y+16,90,p.face,'Basta de Brasília!');showToast='🛡️ Barricada esmagada! Basta de Brasília!';setTimeout(()=>showToast='',1600)}
+  else if(overlap&&phaseMode=='horse'&&p.ground){p.x=o.x-p.w-2;p.vx=0;if(frameNo%90<2){showToast='🐎 Salte a cerca com ⬆ Pular!';setTimeout(()=>showToast='',1500)}}});
  if(p.ground&&!p.wasGround)p.squash=1;p.wasGround=p.ground;if(p.squash>0)p.squash=Math.max(0,p.squash-.12);p.dist+=Math.abs(p.vx);
  if(p.y>560){p.x=Math.max(10,p.x-260);p.y=300;p.vy=0}
- stars.forEach(s=>{if(!s.got&&Math.abs(p.x+27-s.x)<52&&Math.abs(p.y+48-s.y)<70){s.got=true;prog.points+=5;saveProg();showInfo(s.idx)}});
- flags.forEach(fl=>{fl.x+=fl.vx;fl.vy+=.20;fl.y+=fl.vy;fl.rot+=fl.face*.14;fl.life--;
-  villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+26))<46&&fl.y>v.y-70&&fl.y<v.y+v.h+10){v.fleeing=true;v.dir=fl.face;v.frase='Ai! A bandeira do Sul!';prog.points+=10;saveProg();fl.dead=true}})});
+ stars.forEach(s=>{if(!s.got&&Math.abs(p.x+31-s.x)<(phaseMode=='foot'?52:86)&&Math.abs(p.y+55-s.y)<(phaseMode=='foot'?70:105)){s.got=true;prog.points+=5;saveProg();showInfo(s.idx)}});
+ flags.forEach(fl=>{fl.x+=fl.vx;fl.vy+=fl.kind=='bomb'?.34:fl.kind=='shell'?.035:.20;fl.y+=fl.vy;fl.rot+=fl.face*(fl.kind=='bomb'?.05:.14);fl.life--;
+  if(fl.kind=='bomb'||fl.kind=='shell'){
+   const hit=villains.some(v=>v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+v.w/2))<v.w/2+24&&fl.y>v.y-16&&fl.y<v.y+v.h+16);
+   if(hit||fl.y>=466||fl.life<=0){explodeAt(fl.x,Math.min(fl.y,466),fl.kind=='bomb'?185:165,fl.face,fl.kind=='bomb'?'Ai! Bombardeio do Sul!':'Basta de Brasília!');fl.dead=true}
+  }else villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+v.w/2))<Math.max(46,v.w/2)&&fl.y>v.y-70&&fl.y<v.y+v.h+10){hitVillain(v,fl.face,'Ai! A bandeira do Sul!',1);fl.dead=true}})});
  flags=flags.filter(fl=>!fl.dead&&fl.life>0&&fl.y<560&&fl.x>-120&&fl.x<2850);
+ // tiros inimigos (infantaria, artilharia, blindado e força aérea)
+ enemyShots.forEach(sh=>{sh.x+=sh.vx;sh.vy+=sh.g||0;sh.y+=sh.vy;sh.life--;
+  if(Math.abs(sh.x-(p.x+31))<(phaseMode=='foot'?34:78)&&sh.y>p.y-6&&sh.y<p.y+p.h+8){damagePlayer(sh.x);sh.dead=true}
+  if(sh.y>=468){if(sh.kind=='shell')blasts.push({x:sh.x,y:466,t:0,face:1});sh.dead=true}});
+ enemyShots=enemyShots.filter(sh=>!sh.dead&&sh.life>0&&sh.x>-160&&sh.x<2850&&sh.y<560);
  rockets.forEach(r=>{r.x+=r.vx;r.life--;if(Math.random()<.8)dust.push({x:r.x-r.face*55,y:r.y+8,vx:-r.face*1.4,vy:(Math.random()-.5)*.8,r:5+Math.random()*7,a:.5});
-  let hit=false;villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs(r.x-(v.x+26))<58&&r.y>v.y-80&&r.y<v.y+v.h)hit=true});
+  let hit=false;villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs(r.x-(v.x+v.w/2))<Math.max(58,v.w/2)&&r.y>v.y-80&&r.y<v.y+v.h)hit=true});
   if(hit||r.life<=0||r.x<0||r.x>2620){blasts.push({x:r.x,y:r.y,t:0,face:r.face});r.dead=true;
-   villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs((v.x+26)-r.x)<190){v.fleeing=true;v.dir=r.face;v.frase='Basta de Brasília!';prog.points+=10;saveProg()}})}});
+   villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs((v.x+v.w/2)-r.x)<190)hitVillain(v,r.face,'Basta de Brasília!',1)})}});
  rockets=rockets.filter(r=>!r.dead);blasts=blasts.filter(b=>b.t<42);blasts.forEach(b=>b.t++);
  if(herd){herd.x+=8.5;herd.dist+=8.5;if(Math.random()<.7)dust.push({x:herd.x+Math.random()*520,y:468,vx:-1-Math.random()*2,vy:-.4-Math.random(),r:5+Math.random()*9,a:.5});
-  villains.forEach(v=>{if(v.alive&&!v.fleeing&&v.x<herd.x+560&&v.x>herd.x-60){v.fleeing=true;v.dir=1;v.frase='Ai! A manada do gaudério!';prog.points+=10;saveProg()}});
+  villains.forEach(v=>{if(v.alive&&!v.fleeing&&v.kind!='enemyHeli'&&v.x<herd.x+560&&v.x>herd.x-60)hitVillain(v,1,'Ai! A manada do gaudério!',1)});
   if(herd.x>2850)herd=null}
  villains.forEach(v=>{if(!v.alive)return;
-  if(v.fleeing){v.x+=v.dir*5.2;v.dist+=5.2;if(v.x<-180||v.x>2780)v.alive=false;return}
-  v.x+=v.dir*v.vel;v.dist+=v.vel;if(v.x<v.min||v.x>v.max)v.dir*=-1;
-  if(Math.abs(p.x+31-(v.x+26))<48&&p.y+p.h>v.y&&p.y<v.y+v.h){
-   if(vehicle=='tank'){v.fleeing=true;v.dir=p.face;v.frase='Basta de Brasília!';prog.points+=10;saveProg();if(!blasts.some(b=>b.t<14))blasts.push({x:v.x+26,y:v.y+10,t:0,face:p.face})}
-   else if(vehicle=='heli'){}
-   else if(p.vy>2&&p.y+p.h<v.y+42){v.fleeing=true;v.dir=p.face;v.frase='Ai! A bandeira do Sul!';prog.points+=10;saveProg();p.vy=-11}
-   else if(Date.now()>invuln){hearts--;invuln=Date.now()+1800;p.vx=-p.face*3;if(hearts<=0){hearts=5;p.x=60;p.y=300;p.vx=0}}}});
+  if(v.fleeing){v.x+=v.dir*5.2;v.dist+=5.2;if(v.x<-220||v.x>2820)v.alive=false;return}
+  if(v.kind!='artillery'){v.x+=v.dir*v.vel;v.dist+=v.vel;if(v.x<v.min||v.x>v.max)v.dir*=-1}
+  if(v.kind=='enemyHeli')v.y=v.baseY+Math.sin(frameNo/38+v.ph)*22;
+  // exército inimigo atira quando o jogador está no alcance
+  if((v.kind=='soldier'||v.kind=='artillery'||v.kind=='enemyTank'||v.kind=='enemyHeli')&&Math.abs(p.x-v.x)<980){
+   v.shootCd--;if(v.shootCd<=0){enemyShoot(v);v.shootCd=v.kind=='artillery'?190+Math.random()*90:v.kind=='soldier'?150+Math.random()*110:165+Math.random()*90}}
+  const overlap=Math.abs(p.x+31-(v.x+v.w/2))<(phaseMode=='foot'?48:105)&&p.y+p.h>v.y+8&&p.y<v.y+v.h-4;
+  if(overlap){
+   if(vehicle=='tank'&&(v.kind=='enemyTank'||v.kind=='enemyHeli')){if(Date.now()>invuln){hitVillain(v,p.face,'Basta de Brasília!',1);damagePlayer(v.x+v.w/2)}}
+   else if(vehicle=='tank'){hitVillain(v,p.face,'Basta de Brasília!',1);if(!blasts.some(b=>b.t<14))blasts.push({x:v.x+v.w/2,y:v.y+10,t:0,face:p.face})}
+   else if(vehicle=='heli'){if(v.kind=='enemyHeli')damagePlayer(v.x+v.w/2)}
+   else if(p.vy>2&&p.y+p.h<v.y+42){hitVillain(v,p.face,'Ai! A bandeira do Sul!',1);p.vy=-11}
+   else damagePlayer(v.x+v.w/2)}});
  if(p.ground&&Math.abs(p.vx)>2&&Math.random()<.45)dust.push({x:p.x+31-p.face*22,y:p.y+p.h-2,vx:-p.face*(.6+Math.random()),vy:-.3-Math.random()*.7,r:3+Math.random()*6,a:.42});
  dust=dust.filter(d=>d.a>0);dust.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.r+=.35;d.a-=.018});
  const cam=Math.max(0,Math.min(2600-VW,p.x-VW*.36)),got=stars.filter(s=>s.got).length;
- hud.textContent=showToast||`⭐ ${got}/3 · ❤️ ${hearts} · 🏆 ${prog.points} pts · ★ ${prog.flagsAmmo} · 🐂 ${prog.herds} · 🚀 ${prog.shots} · 🛡️ ${prog.tanks} · ${vehicle=='heli'?'🚁 Voando! Segure ⬆ para subir':vehicle=='tank'?'🛡️ No tanque! A multidão foge de encostar':vehicle=='horse'?'🐎 A cavalo! M solta a manada':(got<3?'Jogue bandeiras ★ nos militantes para fazê-los fugir!':'Chegue à bandeira azul! 🏁')}`;
+ hud.textContent=showToast||`⭐ ${got}/3 · ❤️ ${hearts} · 🏆 ${prog.points} pts · ★ ${prog.flagsAmmo} · 🐂 ${prog.herds} · 🚀 ${prog.shots} · 🛡️ ${prog.tanks} · ${vehicle=='heli'?'🚁 Fase aérea! ⬆ sobe, 💣 Bomba bombardeia os militantes':vehicle=='tank'?'🛡️ Fase de blindado! 💥 Canhão contra infantaria, artilharia e força aérea':vehicle=='horse'?'🐎 Fase a cavalo! Galope e salte as cercas com ⬆':(got<3?'Jogue bandeiras ★ nos militantes para fazê-los fugir!':'Chegue à bandeira azul! 🏁')}`;
  ctx.clearRect(0,0,VW,540);
  if(bg.complete&&bg.naturalWidth){ // UMA paisagem única por fase: sem repetir, sem emenda
   const bgW=Math.round(VW*1.45),maxCam=Math.max(1,2600-VW),bx=-Math.round((cam/maxCam)*(bgW-VW));
@@ -296,12 +374,35 @@ function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=p
   ctx.fillStyle=pg;ctx.beginPath();ctx.roundRect(px,pl.y,pl.w,pl.h,8);ctx.fill();
   ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(px,pl.y,pl.w,7,4);ctx.fill();
   if(pl.h>30){ctx.fillStyle='rgba(255,255,255,.16)';for(let sx=px+18;sx<px+pl.w-10;sx+=46)ctx.fillRect(sx,pl.y+22,22,5)}});
+ // cenário adaptado ao modo da fase
+ if(phaseMode=='heli'){ctx.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<7;i++){const cx=((i*430-cam*.35)%(VW+360)+VW+360)%(VW+360)-180,cy=86+(i%3)*54;ctx.beginPath();ctx.ellipse(cx,cy,72,20,0,0,7);ctx.ellipse(cx+44,cy+5,52,16,0,0,7);ctx.fill()}
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.setLineDash([16,14]);ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,252);ctx.lineTo(VW,252);ctx.stroke();ctx.setLineDash([])}
+ if(phaseMode=='tank'){ctx.fillStyle='rgba(60,52,38,.28)';ctx.fillRect(0,438,VW,102);
+  for(let i=0;i<6;i++){const sx=((i*520-cam*.6)%(VW+300)+VW+300)%(VW+300)-150;ctx.fillStyle='rgba(70,70,70,.20)';ctx.beginPath();ctx.ellipse(sx,150+(i%3)*70,86,30,0,0,7);ctx.fill()}}
+ if(phaseMode=='horse'){ctx.fillStyle='rgba(46,125,50,.20)';ctx.fillRect(0,438,VW,102)}
+ obstacles.forEach(o=>{const ox=o.x-cam;if(ox+o.w<-30||ox>VW+30)return;
+  if(o.broken){ctx.fillStyle='rgba(90,70,45,.75)';ctx.beginPath();ctx.ellipse(ox+o.w/2,466,o.w/2,13,0,0,7);ctx.fill();return}
+  if(o.kind=='fence'){ctx.fillStyle='#7a4a21';[8,o.w/2-5,o.w-16].forEach(dx=>ctx.fillRect(ox+dx,o.y,9,o.h));ctx.fillRect(ox,o.y+8,o.w,9);ctx.fillRect(ox,o.y+30,o.w,9);ctx.fillStyle='#a06a35';ctx.fillRect(ox,o.y+8,o.w,3)}
+  else if(o.kind=='log'){ctx.fillStyle='#6d4520';ctx.beginPath();ctx.roundRect(ox,o.y+18,o.w,34,17);ctx.fill();ctx.fillStyle='#c99a5b';ctx.beginPath();ctx.ellipse(ox+12,o.y+35,10,15,0,0,7);ctx.fill();ctx.strokeStyle='#8a5a2b';ctx.beginPath();ctx.ellipse(ox+12,o.y+35,5,8,0,0,7);ctx.stroke()}
+  else{for(let r=0;r<3;r++)for(let c=0;c<4;c++){ctx.fillStyle=r%2?'#8a7a52':'#a08c5e';ctx.beginPath();ctx.roundRect(ox+4+c*28+(r%2)*12,o.y+4+r*15,34,16,8);ctx.fill();ctx.strokeStyle='rgba(60,48,28,.5)';ctx.stroke()}}});
  stars.forEach(s=>{if(s.got)return;const bob=Math.sin(Date.now()/300+s.x)*7;ctx.save();ctx.shadowColor='#ffd94d';ctx.shadowBlur=22;ctx.fillStyle='#ffd94d';ctx.strokeStyle='#b8860b';ctx.lineWidth=2;starPath(s.x-cam,s.y+bob,27);ctx.fill();ctx.stroke();ctx.restore()});
  // bandeira final azul, 3 estrelas brancas
- const fx=2480-cam;ctx.fillStyle='#eee';ctx.fillRect(fx,240,7,140);ctx.fillStyle='#083a9e';
- ctx.beginPath();ctx.moveTo(fx+7,244);ctx.quadraticCurveTo(fx+80,228,fx+140,252);ctx.quadraticCurveTo(fx+80,276,fx+7,292);ctx.closePath();ctx.fill();
- ctx.fillStyle='#fff';[[42,258],[66,272],[42,282]].forEach(([dx,dy])=>{starPath(fx+dx,dy,11);ctx.fill()});
- [...villains].sort((a,b)=>(a.lane||0)-(b.lane||0)).forEach(v=>{if(!v.alive)return;const vx=v.x-cam;if(vx<-180||vx>VW+180)return;const frames=AUX.militantes[v.tipo%AUX.militantes.length];
+ const fx=2480-cam,fy=phaseMode=='heli'?118:240;ctx.fillStyle='#eee';ctx.fillRect(fx,fy,7,phaseMode=='heli'?250:140);ctx.fillStyle='#083a9e';
+ ctx.beginPath();ctx.moveTo(fx+7,fy+4);ctx.quadraticCurveTo(fx+80,fy-12,fx+140,fy+12);ctx.quadraticCurveTo(fx+80,fy+36,fx+7,fy+52);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff';[[42,fy+18],[66,fy+32],[42,fy+42]].forEach(([dx,dy])=>{starPath(fx+dx,dy,11);ctx.fill()});
+ if(phaseMode=='heli'){ctx.strokeStyle='#ffd94d';ctx.lineWidth=6;ctx.beginPath();ctx.arc(fx+70,255,58,0,7);ctx.stroke()}
+ [...villains].sort((a,b)=>(a.lane||0)-(b.lane||0)).forEach(v=>{if(!v.alive)return;const vx=v.x-cam;if(vx<-320||vx>VW+320)return;
+  const label=(txt,x,y)=>{ctx.font='900 14px system-ui';const tw=ctx.measureText(txt).width+18;ctx.fillStyle='rgba(70,64,40,.92)';ctx.beginPath();ctx.roundRect(x-tw/2,y-15,tw,24,8);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,x,y+2);ctx.textAlign='left'};
+  if(v.kind=='enemyTank'||v.kind=='enemyHeli'){
+   const arr=v.kind=='enemyTank'?AUX.tanque:AUX.helicoptero,vf=arr[Math.floor((v.kind=='enemyHeli'?Date.now()/70:v.dist/17))%arr.length];
+   if(vf.complete&&vf.naturalWidth){const ww=252,hh=ww*vf.naturalHeight/vf.naturalWidth,cx=vx+v.w/2,by=v.kind=='enemyTank'?472:v.y+v.h;
+    if(v.kind=='enemyTank'){ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(cx,474,96,9,0,0,7);ctx.fill()}
+    ctx.save();ctx.translate(cx,by);ctx.scale(v.dir,1);try{ctx.filter='sepia(.65) hue-rotate(38deg) saturate(.75) brightness(.82)'}catch(e){}
+    ctx.drawImage(vf,-ww/2,-hh,ww,hh);ctx.restore();
+    label(v.kind=='enemyTank'?'🛡️ BLINDADO INIMIGO':'🚁 FORÇA AÉREA',cx,by-hh-16);
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-42,by-hh-8,84,8);ctx.fillStyle='#e53935';ctx.fillRect(cx-42,by-hh-8,84*Math.max(0,v.hp)/(v.kind=='enemyTank'?3:2),8)}
+   return}
+  const frames=AUX.militantes[v.tipo%AUX.militantes.length];
   // ciclo de protesto sincronizado com a distancia: marchar, erguer cartaz/punho, marchar, gesticular
   const passo=Math.floor(v.dist/(v.fleeing?11:13)+v.ph)%frames.length;
   const fr=Array.isArray(frames)?frames[passo]:frames;
@@ -311,7 +412,16 @@ function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=p
    const bob=-Math.abs(Math.sin(fase*Math.PI))*(v.fleeing?6:3.2)-(enfase?3:0);
    const tilt=Math.sin(fase*Math.PI)*.018+(enfase?.02:0);
    ctx.fillStyle='rgba(0,0,0,'+(.20+lane*.05)+')';ctx.beginPath();ctx.ellipse(vx+26,groundY+3,ww*.30,6+lane,0,0,7);ctx.fill();
-   ctx.save();ctx.globalAlpha=.88+lane*.06;ctx.translate(vx+26,groundY+bob);ctx.rotate(tilt*v.dir);ctx.scale(v.dir,1);ctx.drawImage(fr,-ww/2,-hh,ww,hh);ctx.restore();
+   ctx.save();ctx.globalAlpha=.88+lane*.06;ctx.translate(vx+26,groundY+bob);ctx.rotate(tilt*v.dir);ctx.scale(v.dir,1);
+   if(v.kind=='soldier'||v.kind=='artillery'){try{ctx.filter='sepia(.55) hue-rotate(45deg) saturate(.8) brightness(.9)'}catch(e){}}
+   ctx.drawImage(fr,-ww/2,-hh,ww,hh);ctx.restore();
+   if(v.kind=='soldier'){const hx=vx+26,hy=groundY+bob-hh+16;ctx.fillStyle='#4b5d23';ctx.beginPath();ctx.arc(hx,hy,25,Math.PI,0);ctx.fill();ctx.fillRect(hx-29,hy-3,58,7);
+    ctx.strokeStyle='#263238';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(hx-8,groundY-92);ctx.lineTo(hx+v.dir*58,groundY-118);ctx.stroke();
+    ctx.font='900 12px system-ui';ctx.fillStyle='#37451a';ctx.textAlign='center';ctx.fillText('INFANTARIA',hx,groundY-hh-8);ctx.textAlign='left'}
+   if(v.kind=='artillery'){const cx=vx+26;ctx.fillStyle='#455a2a';ctx.beginPath();ctx.roundRect(cx-58,groundY-48,116,34,10);ctx.fill();
+    ctx.strokeStyle='#2f3d1c';ctx.lineWidth=15;ctx.beginPath();ctx.moveTo(cx,groundY-48);ctx.lineTo(cx+v.dir*92,groundY-104);ctx.stroke();
+    ctx.fillStyle='#263238';[-36,36].forEach(dx=>{ctx.beginPath();ctx.arc(cx+dx,groundY-12,17,0,7);ctx.fill();ctx.fillStyle='#90a4ae';ctx.beginPath();ctx.arc(cx+dx,groundY-12,6,0,7);ctx.fill();ctx.fillStyle='#263238'});
+    ctx.font='900 12px system-ui';ctx.fillStyle='#37451a';ctx.textAlign='center';ctx.fillText('ARTILHARIA',cx,groundY-hh-8);ctx.textAlign='left'}
    const showBalloon=(v.fleeing&&lane>=0)||((passo===3||passo===7)&&lane>=0);
    if(showBalloon){ctx.font='bold 15px system-ui';const tw=ctx.measureText(v.frase).width+22,bx=Math.max(6,Math.min(VW-tw-6,vx+26-tw/2)),by=groundY-hh-58;
     ctx.fillStyle='#ffffffee';ctx.strokeStyle='#08306e';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,tw,34,14);ctx.fill();ctx.stroke();
@@ -331,9 +441,21 @@ function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=p
  blasts.forEach(b=>{const bx=b.x-cam,k=b.t/42;ctx.save();ctx.globalAlpha=1-k;ctx.strokeStyle='#ffd94d';ctx.lineWidth=7*(1-k)+2;ctx.beginPath();ctx.arc(bx,b.y,24+k*130,0,7);ctx.stroke();
   ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(bx,b.y,34*(1-k)+8,0,7);ctx.fill();
   ctx.font='900 '+(24+k*10)+'px system-ui';ctx.fillStyle='#083a9e';ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.textAlign='center';ctx.strokeText('Basta de Brasília!',bx,b.y-56-k*34);ctx.fillText('Basta de Brasília!',bx,b.y-56-k*34);ctx.restore()});
- flags.forEach(fl=>{const fx2=fl.x-cam;ctx.save();ctx.translate(fx2,fl.y);ctx.rotate(fl.rot);ctx.scale(fl.face,1);
-  ctx.fillStyle='#eee';ctx.fillRect(-2,-24,4,48);ctx.fillStyle='#083a9e';ctx.beginPath();ctx.moveTo(2,-24);ctx.quadraticCurveTo(28,-30,48,-18);ctx.quadraticCurveTo(28,-6,2,-2);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#fff';[[16,-17],[27,-10],[16,-6]].forEach(([dx,dy])=>{starPath(dx,dy,5);ctx.fill()});ctx.restore()});
+ flags.forEach(fl=>{const fx2=fl.x-cam;ctx.save();ctx.translate(fx2,fl.y);
+  if(fl.kind=='bomb'){ctx.rotate(Math.atan2(fl.vy,Math.max(1,Math.abs(fl.vx)))*.55);ctx.fillStyle='#37474f';ctx.beginPath();ctx.ellipse(0,0,17,27,0,0,7);ctx.fill();
+   ctx.fillStyle='#083a9e';ctx.fillRect(-17,-8,34,15);ctx.fillStyle='#fff';starPath(0,0,8);ctx.fill();
+   ctx.fillStyle='#546e7a';ctx.beginPath();ctx.moveTo(-6,-24);ctx.lineTo(-24,-42);ctx.lineTo(-2,-34);ctx.lineTo(4,-44);ctx.lineTo(10,-25);ctx.closePath();ctx.fill()}
+  else if(fl.kind=='shell'){ctx.scale(fl.face,1);ctx.fillStyle='#263238';ctx.beginPath();ctx.ellipse(0,0,24,9,0,0,7);ctx.fill();
+   ctx.fillStyle='#ffd94d';ctx.beginPath();ctx.moveTo(-24,0);ctx.lineTo(-48,-9);ctx.lineTo(-40,0);ctx.lineTo(-48,9);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#fff';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.fillText('★',2,4);ctx.textAlign='left'}
+  else{ctx.rotate(fl.rot);ctx.scale(fl.face,1);ctx.fillStyle='#eee';ctx.fillRect(-2,-24,4,48);ctx.fillStyle='#083a9e';ctx.beginPath();ctx.moveTo(2,-24);ctx.quadraticCurveTo(28,-30,48,-18);ctx.quadraticCurveTo(28,-6,2,-2);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#fff';[[16,-17],[27,-10],[16,-6]].forEach(([dx,dy])=>{starPath(dx,dy,5);ctx.fill()})}
+  ctx.restore()});
+ enemyShots.forEach(sh=>{const sx=sh.x-cam;ctx.save();ctx.translate(sx,sh.y);ctx.rotate(Math.atan2(sh.vy,sh.vx));
+  ctx.fillStyle=sh.kind=='shell'?'#263238':'#ffecb3';ctx.strokeStyle='#e65100';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,sh.kind=='shell'?17:11,sh.kind=='shell'?7:4,0,0,7);ctx.fill();ctx.stroke();ctx.restore()});
+ if(modeBannerT>0&&modeBanner){ctx.save();ctx.globalAlpha=Math.min(1,modeBannerT/45);ctx.font='900 25px system-ui';const tw=Math.min(VW-24,ctx.measureText(modeBanner).width+44);
+  ctx.fillStyle='rgba(8,48,110,.94)';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect((VW-tw)/2,58,tw,54,16);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(modeBanner,VW/2,93,tw-24);ctx.restore()}
  const F=FRAMES[char];let fr=F.idle,bob=0,tilt=0;
  if(!p.ground)fr=p.vy<0?F.jump:F.fall;
  else if(Math.abs(p.vx)>.4){fr=F.walk[Math.floor(p.dist/14)%F.walk.length];bob=-Math.abs(Math.sin(p.dist/14*Math.PI))*3.4;tilt=Math.sin(p.dist/14*Math.PI)*.028+Math.min(.06,Math.abs(p.vx)*.008)}
