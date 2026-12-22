@@ -35,7 +35,8 @@ mascote do mapa PR/SC/RS como guia da jornada.
   1992 em Laguna, impostos, cultura sulista, autonomia…).
 - **Vilões:** uma **multidão variada de militantes contra o movimento** —
   homens, mulheres, jovens e idosos, todos diferentes (sem nome de partido) —
-  marcha em protesto pelas fases — marchando, erguendo o cartaz e o punho,
+  marcha em protesto pelas fases com **caminhada natural de pessoa de verdade**
+  (ciclo de 16 quadros sincronizado com a passada, sem deslizar) — marchando, erguendo o cartaz e o punho,
   gesticulando e gritando — com cartazes “CONTRA O SUL!” e balõezinhos como
   “Abaixo o movimento!”. A arma secreta do Sulista e da Sulista é **jogar
   bandeiras azuis do movimento** neles (botão ★ Bandeira ou tecla F/X):
