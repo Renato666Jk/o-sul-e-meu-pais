@@ -38,8 +38,8 @@ body.playing canvas{flex:none;width:100%;height:auto;aspect-ratio:16/9;max-heigh
 #infoCard button{width:100%;margin:8px 0 0;background:#083a9e;color:#fff}
 body.playing #hud{margin:4px 0;text-align:center;font-size:16px;flex:none}
 body.playing .controls{flex:none;margin-top:2px;padding-bottom:env(safe-area-inset-bottom)}
-body.playing .controls button{font-size:11px;padding:4px 4px;min-width:0;min-height:48px;background:#ffffffb8;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;overflow:hidden}
-body.playing .controls .ic{font-size:18px;line-height:1}
+body.playing .controls button{flex:0 0 auto;font-size:10px;padding:3px 2px;min-width:0;min-height:44px;background:#ffffffa8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;overflow:hidden}
+body.playing .controls .ic{font-size:16px;line-height:1}
 body.playing #bL,body.playing #bR{font-size:22px}
 body.playing #game>p:last-child{display:none}
 body.playing #quiz{max-height:58dvh;overflow-y:auto;margin:6px 0}
@@ -64,11 +64,11 @@ body.playing #quiz .guide img{height:64px!important}
  body.playing #hud{font-size:15px}
  body.playing .controls{display:flex;gap:6px;width:100%;align-items:flex-end}
  body.playing .controls>div{display:flex;gap:6px;margin-right:auto}
- body.playing #bL,body.playing #bR{width:46px}
- body.playing #bF,body.playing #bM,body.playing #bB,body.playing #bT{width:58px}
- body.playing #bJ{width:62px;height:54px}
- body.playing .controls button{min-width:0;width:100%;margin:0;padding:4px 1px;font-size:11px;min-height:50px;height:50px}
- body.playing .controls .ic{font-size:20px}
+ body.playing #bL,body.playing #bR{width:42px}
+ body.playing #bF,body.playing #bM,body.playing #bB,body.playing #bT{width:50px}
+ body.playing #bJ{width:54px;height:50px}
+ body.playing .controls button{min-width:0;margin:0;padding:3px 1px;font-size:9px;min-height:46px;height:46px}
+ body.playing .controls .ic{font-size:17px}
  body.playing #bL,body.playing #bR{font-size:20px}
  #infoCard p{font-size:16px}
 }
@@ -80,10 +80,10 @@ body.playing #quiz .guide img{height:64px!important}
  body.playing canvas{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;margin:0}
  body.playing .controls{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none;display:flex;align-items:flex-end;gap:8px}
  body.playing .controls>div{display:flex;gap:8px;margin-right:auto}
- body.playing .controls button{pointer-events:auto;background:#ffffffa8;font-size:10px;padding:3px 1px;width:56px;height:46px;min-height:46px;margin:0;box-shadow:0 4px 16px #0007}
- body.playing .controls .ic{font-size:19px}
- body.playing #bL,body.playing #bR{width:48px;height:48px;font-size:18px}
- body.playing #bJ{width:62px;height:52px}
+ body.playing .controls button{pointer-events:auto;background:#ffffff99;font-size:9px;padding:2px 1px;width:50px;height:42px;min-height:42px;margin:0;box-shadow:0 3px 12px #0006}
+ body.playing .controls .ic{font-size:16px}
+ body.playing #bL,body.playing #bR{width:44px;height:44px;font-size:17px}
+ body.playing #bJ{width:54px;height:48px}
  #infoCard{inset:auto 12px 84px 12px;max-height:62dvh;overflow-y:auto}
  body.playing.quizzing #stage,body.playing.quizzing .controls{display:none!important}
  body.playing.quizzing #quiz{position:fixed;inset:0;z-index:4;max-height:none;margin:0;border-radius:0;overflow-y:auto}
@@ -110,9 +110,9 @@ body.playing #quiz .guide img{height:64px!important}
 
 <section id="loja" class="hidden"><h2>🛒 Loja do Sul</h2>
 <div class="card"><p class="points">🏆 Seus pontos: <span id="shopPoints">0</span></p>
-<p>Ganhe pontos coletando estrelas (+5), fazendo militantes fugirem (+10), acertando o quiz (+10) e concluindo fases (+20). <b>Bandeira, manada, bazuca e blindado só aparecem na fase depois de comprados aqui.</b> Veículo ativo para a próxima fase: <b id="shopActive">nenhum — começa a pé</b></p>
+<p>Ganhe pontos coletando estrelas (+5), fazendo militantes fugirem (+10), acertando o quiz (+10) e concluindo fases (+20). <b>A bandeira ★ é a defesa básica e já vem desde o início de cada fase.</b> Manada, bazuca e blindado só aparecem na fase depois de comprados aqui. Veículo ativo para a próxima fase: <b id="shopActive">nenhum — começa a pé</b></p>
 <div class="shopItem"><div style="font-size:90px;line-height:1;padding:10px 26px;background:#083a9e;border-radius:14px">★</div><div style="flex:1;min-width:240px">
-<h3>★ Bandeiras do Sul — 20 pontos</h3><p>Pacote com <b>10 bandeiras</b> azuis de três estrelas para jogar nos militantes e fazê-los fugir. Sem bandeira comprada, o botão não aparece na fase.</p>
+<h3>★ Bandeiras do Sul — 20 pontos</h3><p>Você já começa <b>cada fase com pelo menos 30 bandeiras</b> para se defender. Este pacote adiciona <b>10 bandeiras extras</b> azuis de três estrelas para jogar nos militantes e fazê-los fugir.</p>
 <p><b>Bandeiras guardadas:</b> <span id="shopFlags">0</span></p><button onclick="buyItem('flag')">Comprar 10 bandeiras por 20 pontos</button></div></div>
 <div class="shopItem"><img id="shopHorse" alt="Cavalo do Sul"><div style="flex:1;min-width:240px">
 <h3>🐎 Cavalo do Sul — 30 pontos</h3>
@@ -211,11 +211,11 @@ function showMap(){hideAll();mapa.classList.remove('hidden');grid.innerHTML='';
 // --- plataforma ---
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let VW=960;function fitCanvas(){VW=innerHeight>innerWidth?(innerWidth<760?600:960):Math.max(760,Math.min(1500,Math.round(540*innerWidth/innerHeight)));if(cv.width!==VW)cv.width=VW}addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));fitCanvas();let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0;const FRASES=['Abaixo o movimento!','O Sul não pode se separar!','Somos contra!','Não à separação!','Fora, separatistas!','Contra o Sul!'];const FRAMES={};for(const c in DATA.spr){FRAMES[c]={};for(const k in DATA.spr[c]){const v=DATA.spr[c][k];FRAMES[c][k]=Array.isArray(v)?v.map(s=>{const i=new Image();i.src=s;return i}):(()=>{const i=new Image();i.src=v;return i})()}}
 const AUX={};for(const k in DATA.aux){const v=DATA.aux[k];const mk=x=>{const i=new Image();i.src=x;return i};AUX[k]=Array.isArray(v)?v.map(x=>Array.isArray(x)?x.map(mk):mk(x)):mk(v)}
-function updateControls(){bF.style.display=prog.flagsAmmo>0?'':'none';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';bT.style.display=(prog.tanks>0&&!vehicle)?'':'none'}
+function updateControls(){bF.style.display='';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';bT.style.display=(prog.tanks>0&&!vehicle)?'':'none'}
 function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();game.classList.remove('hidden');game.style.display='block';document.body.classList.add('playing');fitCanvas();
  gTitle.textContent=`Fase ${f.n} — ${f.cidade} (${f.uf})${f.capital?' ★ Capital':''}`;gFact.innerHTML='<b>Guia do Sul:</b> '+f.fato+'<br><small>'+GUIA[(f.n-1)%GUIA.length]+'</small>';
  quiz.classList.add('hidden');quiz.innerHTML='';won=false;bg.src=arte(f);
- hearts=5;paused=false;invuln=0;flags=[];flagCooldown=0;riding=false;vehicle=null;herd=null;dust=[];rockets=[];blasts=[];bazookaFx=0;vehicle=null;if(prog.activeVehicle=='tank'&&prog.tanks>0){prog.tanks--;vehicle='tank'}else if(prog.activeVehicle=='heli'&&prog.helis>0){prog.helis--;vehicle='heli'}else if(prog.activeVehicle=='horse'&&prog.horses>0){prog.horses--;vehicle='horse'}prog.activeVehicle='';riding=!!vehicle;saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
+ hearts=5;paused=false;invuln=0;flags=[];flagCooldown=0;riding=false;vehicle=null;herd=null;dust=[];rockets=[];blasts=[];bazookaFx=0;vehicle=null;if(prog.activeVehicle=='tank'&&prog.tanks>0){prog.tanks--;vehicle='tank'}else if(prog.activeVehicle=='heli'&&prog.helis>0){prog.helis--;vehicle='heli'}else if(prog.activeVehicle=='horse'&&prog.horses>0){prog.horses--;vehicle='horse'}prog.activeVehicle='';riding=!!vehicle;prog.flagsAmmo=Math.max(30,prog.flagsAmmo||0);saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
  const tipo=f.n%5; plats=[{x:0,y:470,w:2600,h:70}];
  if(tipo==0){for(let i=0;i<8;i++)plats.push({x:300+i*265,y:410-(i%4)*55,w:170,h:22})} // escada
  else if(tipo==1){for(let i=0;i<6;i++)plats.push({x:320+i*360,y:360-((i*83)%150),w:250,h:22})} // pontes longas
@@ -237,7 +237,7 @@ function starPath(x,y,r){ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/
 function loop(){raf=requestAnimationFrame(loop);if(!cur||paused)return;const p=player;
  const L=keys.ArrowLeft||keys.a||keys.btnL,R=keys.ArrowRight||keys.d||keys.btnR,J=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ,THROW=keys.f||keys.x||keys.btnF;
  if(flagCooldown>0)flagCooldown--;
- if(THROW&&!p.throwHeld&&flagCooldown<=0){if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();flags.push({x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});flagCooldown=16;updateControls()}else{showToast='Sem bandeiras: compre na Loja do Sul por 20 pontos.';setTimeout(()=>showToast='',2600);flagCooldown=20}}p.throwHeld=!!THROW;
+ if(THROW&&!p.throwHeld&&flagCooldown<=0){if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();flags.push({x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});flagCooldown=16;updateControls()}else{showToast='Bandeiras acabaram nesta fase: compre extras na Loja do Sul ou reinicie a fase para voltar com 30.';setTimeout(()=>showToast='',2600);flagCooldown=20}}p.throwHeld=!!THROW;
  const HERD=keys.m||keys.btnM;
  if(HERD&&!p.herdHeld&&!herd){if(prog.horseOwned&&prog.herds>0){prog.herds--;saveProg();updateControls();herd={x:p.x-900,dist:0,dir:1};showToast='🐂 Ataque do gaudério! A manada vem aí!'}else showToast=prog.horseOwned?'Sem manada guardada: compre na Loja do Sul por 60 pontos.':'🔒 A manada só desbloqueia depois de comprar o cavalo na loja.';setTimeout(()=>showToast='',2600)}
  p.herdHeld=!!HERD;

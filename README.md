@@ -39,7 +39,9 @@ mascote do mapa PR/SC/RS como guia da jornada.
   gesticulando e gritando — com cartazes “CONTRA O SUL!” e balõezinhos como
   “Abaixo o movimento!”. A arma secreta do Sulista e da Sulista é **jogar
   bandeiras azuis do movimento** neles (botão ★ Bandeira ou tecla F/X):
-  quem é atingido **foge** da fase. Encostar de lado tira coração.
+  quem é atingido **foge** da fase. Encostar de lado tira coração. O jogador
+  **começa cada fase com pelo menos 30 bandeiras** e o botão pequeno
+  ★ Bandeira fica sempre visível; a loja vende pacotes extras.
 - **Pontos e Loja do Sul:** colete estrelas (+5), faça militantes fugirem
   com bandeiras (+10), acerte o quiz (+10) e conclua fases (+20). O
   **cavalo não aparece solto na fase**: ele só pode ser **comprado na
