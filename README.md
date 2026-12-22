@@ -37,8 +37,12 @@ mascote do mapa PR/SC/RS como guia da jornada.
   homens, mulheres, jovens e idosos, todos diferentes (sem nome de partido) —
   marcha em protesto pelas fases com **caminhada natural de pessoa de verdade**
   (ciclo de 16 quadros sincronizado com a passada, sem deslizar) — marchando, erguendo o cartaz e o punho,
-  gesticulando e gritando — com cartazes “CONTRA O SUL!” e balõezinhos como
-  “Abaixo o movimento!”. A arma secreta do Sulista e da Sulista é **jogar
+  gesticulando e gritando — com placas legíveis desenhadas em canvas
+  (“CONTRA O SUL!”, “NÃO PASSARÁ!”, “PAREM O PROJETO!”, “BLOQUEIO!”,
+  “SOMOS CONTRA!”), sempre retas e sem espelhar quando o militante vira,
+  e balõezinhos como “Abaixo o movimento!”. São **6 militantes por fase**,
+  todos na **mesma altura do jogador**, com os pés no mesmo chão,
+  espaçados para pular/desviar e patrulhando com pausas. A arma secreta do Sulista e da Sulista é **jogar
   bandeiras azuis do movimento** neles (botão ★ Bandeira ou tecla F/X):
   quem é atingido **foge** da fase. Encostar de lado tira coração. O jogador
   **começa cada fase com pelo menos 30 bandeiras** e o botão pequeno
