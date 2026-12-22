@@ -29,7 +29,7 @@ mascote do mapa PR/SC/RS como guia da jornada.
   animação de caminhada, pulo e queda.
 - **Mascote guia:** o mascote azul do mapa dos três estados apresenta cada
   cidade, acompanha o quiz e conta o que o movimento defende.
-- **Plataforma:** em cada fase, colete as **3 estrelas** e chegue à bandeira
+- **Plataforma:** em cada fase, colete as **5 estrelas** e chegue à bandeira
   azul. A cada estrela coletada, aparece um cartão com uma informação sobre
   o movimento e o que ele defende (autodeterminação, bandeira, fundação em
   1992 em Laguna, impostos, cultura sulista, autonomia…).
@@ -117,3 +117,23 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
 - Fim do efeito fantasma: removidos os quadros intermediários fundidos da animação.
 - Física em passo fixo de 60Hz (tela de 120Hz não acelera o jogo) e avatar em velocidade natural.
 - Chefão 👑 nas fases de capital (Curitiba, Florianópolis, Porto Alegre): 5 bandeiras para derrotar.
+
+## Novidades da v19
+
+- **Helicóptero estável, sem tremer:** o avatar vai **dentro** do
+  helicóptero (não aparece em cima), com balanço lento e rotor animado.
+- **Blindado:** o avatar vai dentro, **só a cabeça aparecendo** na torre —
+  quem se move é o blindado. Estrelas **à altura do blindado**, canhão com
+  **mira para cima (⬆/W) e para baixo (⬇/S)** e **metralhadora (🔫/G,
+  segurar)** além do canhão.
+- **Cavalo** com galope suave, sem rigidez. **Três efeitos de manada**
+  equipáveis na loja (teclas 1/2/3 na fase): **1 Gaudério** (reta),
+  **2 Cerco** (dos dois lados) e **3 Relâmpago** (rápida, saltando).
+- **Equipar/desequipar por fase** na loja e no mapa, antes de entrar.
+- **5 estrelas por fase** e **chefões mais agressivos em cada modo**:
+  a pé/cavalo, o líder da **mega multidão** avança contra o jogador;
+  de blindado, o chefão é um **esquadrão de 5 blindados com multidão**;
+  de helicóptero, **multidão embaixo + 2 helicópteros atacando +
+  morteiros + baterias antiaéreas**; a cavalo, a multidão manda a
+  **manada do mal** contra o avatar. A bandeira final só libera depois de
+  derrotar o chefão da fase.
