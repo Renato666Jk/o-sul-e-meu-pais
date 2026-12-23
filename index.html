@@ -31,7 +31,7 @@ body.playing #gTitle{font-size:19px;margin:2px 0;text-align:center}
 body.playing #game .guide{gap:8px;flex:none}
 body.playing #game .guide img{height:64px!important}
 body.playing #gFact{font-size:14px;padding:8px 10px;max-height:17dvh;overflow-y:auto;line-height:1.35}
-body.playing canvas{flex:none;width:100%;height:auto;aspect-ratio:16/9;max-height:52dvh;object-fit:contain;background:#79b6f2;margin:auto 0}
+body.playing canvas{flex:none;width:min(100%,calc(52dvh*16/9));height:auto;aspect-ratio:16/9;max-height:52dvh;object-fit:fill;background:#79b6f2;margin:auto}
 #stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
 #infoCard{position:absolute;inset:auto 8px 8px 8px;background:#fff;color:#08306e;border:4px solid #ffd94d;border-radius:18px;padding:12px;box-shadow:0 10px 30px #000a;z-index:5}
 #infoCard h3{margin:0 0 6px;color:#083a9e}#infoCard p{margin:4px 0;font-size:17px;line-height:1.4}
@@ -60,7 +60,7 @@ body.playing #quiz .guide img{height:64px!important}
  body.playing #gTitle{font-size:17px}
  body.playing #game .guide img{height:48px!important}
  body.playing #gFact{max-height:13dvh;font-size:13px}
- body.playing canvas{aspect-ratio:10/9;max-height:54dvh}
+ body.playing canvas{width:min(100%,calc(54dvh*10/9));aspect-ratio:10/9;max-height:54dvh}
  body.playing #hud{font-size:15px}
  body.playing .controls{display:flex;gap:6px;width:100%;align-items:flex-end}
  body.playing .controls>div{display:flex;gap:6px;margin-right:auto}
@@ -77,7 +77,7 @@ body.playing #quiz .guide img{height:64px!important}
  body.playing .wrap{padding:0}
  body.playing #gTitle,body.playing #game .guide,body.playing #hud,body.playing .kbdHint,body.playing #mapBtn{display:none!important}
  body.playing #stage{position:fixed;inset:0;z-index:1}
- body.playing canvas{width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;border:0;border-radius:0;margin:0}
+ body.playing canvas{width:100dvw;height:100dvh;max-height:none;aspect-ratio:auto;object-fit:fill;border:0;border-radius:0;margin:0}
  body.playing .controls{position:fixed;left:0;right:0;bottom:0;z-index:3;margin:0;padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none;display:flex;align-items:flex-end;gap:8px}
  body.playing .controls>div{display:flex;gap:8px;margin-right:auto}
  body.playing .controls button{pointer-events:auto;background:#ffffff99;font-size:9px;padding:2px 1px;width:50px;height:42px;min-height:42px;margin:0;box-shadow:0 3px 12px #0006}
@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v32</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v33</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -244,7 +244,19 @@ function showMap(){hideAll();mapa.classList.remove('hidden');grid.innerHTML='';m
  b.innerHTML=`<img src="${arte(f)}" alt=""><div><b>${f.n}. ${f.cidade} — ${f.uf}</b>${f.capital?'<br><span class="cap">★ CAPITAL</span>':''}<br><small>${prog.done.includes(f.n)?'✅ concluída':(f.n>prog.unlocked?'🔒 bloqueada':'▶ jogar')}</small></div>`;
  b.onclick=()=>{if(f.n<=prog.unlocked)start(f)};grid.appendChild(b)});window.scrollTo(0,0)}
 // --- plataforma ---
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false});let VW=960;function fitCanvas(){VW=innerHeight>innerWidth?(innerWidth<760?600:960):Math.max(760,Math.min(1200,Math.round(540*innerWidth/innerHeight)));if(cv.width!==VW)cv.width=VW}addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));fitCanvas();
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false});let VW=960;
+function fitCanvas(){ // v33: VW casa com a proporcao REAL do canvas na tela
+ // (antes o clamp 760-1200 nao batia com celular deitado/browser: faixas
+ // azuis nas laterais e fase parecendo cortada). Sem letterbox, sem corte.
+ const r=cv.getBoundingClientRect(),cw=r.width||innerWidth,ch=r.height||innerHeight;
+ const ratio=Math.max(.85,Math.min(2.75,cw/Math.max(1,ch)));
+ VW=Math.max(600,Math.min(1485,Math.round(540*ratio)));
+ if(cv.width!==VW)cv.width=VW;
+ cv.dataset.view=VW+'x540'}
+function cameraX(){const anchor=VW<760?.42:.40; // margem p/ veiculo/apoio nao cortarem na esquerda
+ return Math.max(0,Math.min(WORLD_W-VW,player.x+31-VW*anchor))}
+addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));
+if(window.visualViewport)visualViewport.addEventListener('resize',fitCanvas);fitCanvas();
 // v31 PERFORMANCE: ctx.filter a cada quadro em sprite grande derrubava o FPS
 // do celular (camera lenta). O tingimento e feito UMA vez e guardado em cache.
 const _tintCache=new Map();
@@ -279,69 +291,101 @@ const AUX={};for(const k in DATA.aux){if(k=='signAnchors')continue;const v=DATA.
 
 // --- SOM DE BATALHA (v23): trilha e efeitos 100% sintetizados aqui (WebAudio),
 // composicao original estilo arcade de guerra, sem nenhum audio copiado. ---
-let AC=null,masterGain=null,musicGain=null,sfxGain=null,noiseBuf=null;
+let AC=null,masterGain=null,musicGain=null,sfxGain=null,noiseBuf=null,musicBus=null;
 let soundOn=localStorage.getItem('sulSound')!=='off',musicTimer=null,musicStep=0,nextNoteT=0,lastSfx={};
 function audioInit(){
  if(AC||typeof AudioContext==='undefined')return;
  try{AC=new AudioContext()}catch(e){return}
- masterGain=AC.createGain();masterGain.gain.value=soundOn?1:0;masterGain.connect(AC.destination);
- musicGain=AC.createGain();musicGain.gain.value=.34;musicGain.connect(masterGain);
- sfxGain=AC.createGain();sfxGain.gain.value=.9;sfxGain.connect(masterGain);
+ // v33 anti-chiado: limiter + ganho seguro + filtro que tira o agudo
+ // aspero do ruido branco. Antes tudo somava sem teto e clipava/chiava.
+ const limiter=AC.createDynamicsCompressor();
+ limiter.threshold.value=-12;limiter.knee.value=18;limiter.ratio.value=12;
+ limiter.attack.value=.003;limiter.release.value=.18;limiter.connect(AC.destination);
+ masterGain=AC.createGain();masterGain.gain.value=soundOn?.82:0;masterGain.connect(limiter);
+ const deHiss=AC.createBiquadFilter();deHiss.type='lowpass';deHiss.frequency.value=7200;deHiss.Q.value=.4;
+ deHiss.connect(masterGain);musicBus=deHiss;
+ musicGain=AC.createGain();musicGain.gain.value=.30;musicGain.connect(musicBus);
+ sfxGain=AC.createGain();sfxGain.gain.value=.72;sfxGain.connect(musicBus);
+ // ruido ROSA (energia cai nos agudos), nao branco: sem o chiado constante
  noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
- const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const d=noiseBuf.getChannelData(0);let b0=0,b1=0,b2=0;
+ for(let i=0;i<d.length;i++){const w=Math.random()*2-1;
+  b0=.997*b0+.029*w;b1=.985*b1+.032*w;b2=.95*b2+.048*w;
+  d[i]=Math.max(-1,Math.min(1,(b0+b1+b2+w*.05)*3.2))}
 }
 function toggleSound(){soundOn=!soundOn;localStorage.setItem('sulSound',soundOn?'on':'off');
  const b=document.getElementById('btnSound');if(b)b.textContent=soundOn?'🔊 Som de batalha: ligado':'🔇 Som de batalha: desligado';
- audioInit();if(AC){if(AC.state==='suspended')AC.resume();masterGain.gain.value=soundOn?1:0;
+ audioInit();if(AC){if(AC.state==='suspended')AC.resume();masterGain.gain.setTargetAtTime(soundOn?.82:0,AC.currentTime,.03);
   if(soundOn&&cur&&!paused)startMusic();if(soundOn)sfx('star')}}
-function tone(freq,t0,dur,type,vol,dest,slideTo){
+function tone(freq,t0,dur,type,vol,dest,slideTo,cutoff){
  if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();
  o.type=type||'square';o.frequency.setValueAtTime(freq,t0);
  if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t0+dur);
- g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
- o.connect(g);g.connect(dest||sfxGain);o.start(t0);o.stop(t0+dur+.02)}
+ // ataque curto e suave: nota sem clique/chiado de transiente
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t0+.008);
+ g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ if(cutoff){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=cutoff;f.Q.value=.7;
+  o.connect(f);f.connect(g)}else o.connect(g);
+ g.connect(dest||sfxGain);o.start(t0);o.stop(t0+dur+.03)}
 function noiseHit(t0,dur,vol,filterType,freq,dest){
  if(!AC)return;const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
- const f=AC.createBiquadFilter();f.type=filterType||'lowpass';f.frequency.value=freq||1200;
- const g=AC.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
- src.connect(f);f.connect(g);g.connect(dest||sfxGain);src.start(t0);src.stop(t0+dur+.02)}
+ const f=AC.createBiquadFilter();f.type=filterType||'lowpass';f.frequency.value=freq||1200;f.Q.value=.6;
+ const g=AC.createGain();g.gain.setValueAtTime(.0001,t0);
+ g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t0+.006);
+ g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ src.connect(f);f.connect(g);g.connect(dest||sfxGain);src.start(t0);src.stop(t0+dur+.03)}
 const mf=m=>440*Math.pow(2,(m-69)/12);
-// riff original: 4 compassos (Am Am F E), baixo pulsante + lead curto
-const BASS_ROOTS=[33,33,29,28]; // A1 A1 F1 E1 (MIDI)
-const LEAD=[0,0,12,0, 15,0,12,0, 10,0,12,0, 7,0,10,12,
-            0,0,12,0, 15,0,17,15, 12,0,10,0, 12,0,0,0,
-            0,0,12,0, 17,0,15,12, 10,0,12,0, 15,0,12,10,
-            0,0,11,0, 14,0,11,0, 8,0,11,14, 16,0,0,0];
+// v33: trilha ORIGINAL estilo arcade run-and-gun militar (clima Metal Slug,
+// composicao propria, nenhum audio/melodia copiado): groove funk de guerra
+// com baixo sincopado, metais em stabs, guitarra abafada e bateria seca.
+// Sem prato chiando: chimbal curto e baixo, caixa com corpo, tudo filtrado.
+const BASS_ROOTS=[33,33,29,31]; // A A F G (MIDI)
+const BASS_LINE=[0,-1,0,-1,12,-1,0,-1, 0,-1,3,-1,5,-1,3,0,
+                 0,-1,0,-1,12,-1,0,-1, 10,-1,7,-1,5,3,0,-1,
+                 0,-1,0,-1,12,-1,0,-1, 0,-1,3,-1,5,-1,7,10,
+                 0,-1,0,-1,12,-1,0,-1, 14,-1,12,-1,10,7,5,3];
+const LEAD=[12,0,0,15, 0,12,0,0, 19,0,15,12, 0,0,10,0,
+            12,0,0,15, 0,17,0,15, 12,0,0,0, 10,0,12,0,
+            12,0,0,15, 0,12,0,0, 20,0,19,15, 12,0,15,0,
+            19,0,17,15, 12,0,10,12, 7,0,10,0, 12,0,0,0];
+const STAB={6:0,14:0,22:3,30:0,38:0,46:5,54:7,62:10}; // metais fora do tempo
 function scheduleStep(step,t){
  const bar=Math.floor(step/16)%4,st=step%16,root=BASS_ROOTS[bar];
  const war=(phaseMode=='tank'||phaseMode=='heli');
- // bateria de guerra: bumbo dobrado, caixa militar, chimbal fechado, tons no fim do compasso
- if(st%4===0||st===7||st===10)tone(135,t,.18,'sine',1,musicGain,40);
- if(st===4||st===12){noiseHit(t,.16,.62,'bandpass',1900,musicGain);tone(210,t,.07,'triangle',.25,musicGain,150)}
- if(st%2===0)noiseHit(t,.03,st%4===2?.24:.13,'highpass',7600,musicGain);
- if(st%4===3)noiseHit(t,.045,.18,'highpass',6400,musicGain);
- if(bar===3&&st>=12)tone(mf(43-(st-12)*3),t,.14,'sine',.55,musicGain,mf(36-(st-12)*3)); // virada de tons
- // baixo de guerra pulsante (semicolcheias graves + oitava)
- tone(mf(root+12+(st%4===2?12:0)),t,.10,'sawtooth',st%2?.16:.34,musicGain);
- if(st%8===0)tone(mf(root),t,.34,'sine',.5,musicGain); // sub grave
- // metais/guitarra: riff menor com quinta, mais agressivo
+ // bateria seca e com corpo (sem chiado): bumbo, caixa, chimbal curto/baixinho
+ if(st===0||st===7||st===8||st===10)tone(128,t,.16,'sine',.9,musicGain,42); // bumbo funk
+ if(st===4||st===12){noiseHit(t,.11,.30,'bandpass',1500,musicGain);tone(190,t,.06,'triangle',.18,musicGain,135)} // caixa
+ if(st%2===0)noiseHit(t,.022,st%4===2?.055:.035,'bandpass',6200,musicGain); // chimbal fechado, discreto
+ if(st===14)noiseHit(t,.035,.06,'bandpass',5200,musicGain); // abertura curta
+ if(bar===3&&st>=12)tone(mf(45-(st-12)*2),t,.13,'triangle',.34,musicGain,mf(38-(st-12)*2),900); // virada de tons
+ // baixo sincopado com filtro (redondo, sem serra aspera)
+ const bl=BASS_LINE[step%64];
+ if(bl>=0)tone(mf(root+12+bl),t,.13,'sawtooth',.30,musicGain,null,760);
+ if(st===0)tone(mf(root),t,.30,'sine',.34,musicGain); // sub de apoio
+ // guitarra abafada (chord chops) nos contratempos
+ if(st===2||st===6||st===11||st===14){
+  [0,3,7].forEach(iv=>tone(mf(root+24+iv),t,.055,'square',.045,musicGain,null,1500))}
+ // metais em stab (ataque de trompete sintetizado, filtrado)
+ const stab=STAB[step%64];
+ if(stab!==undefined)[0,7,12].forEach(iv=>tone(mf(root+36+stab+iv),t,.16,'sawtooth',.075,musicGain,null,2600));
+ // lead heroico curto, chamada e resposta
  const lead=LEAD[step%64];
- if(lead){tone(mf(root+36+lead),t,.12,'square',.15,musicGain);tone(mf(root+43+lead),t,.10,'sawtooth',.07,musicGain)}
- if(st===0){[0,3,7].forEach(iv=>tone(mf(root+36+iv),t,.5,'sawtooth',.055,musicGain))} // acorde de guerra
- if(war&&st===14)tone(mf(root+43),t,.22,'sawtooth',.12,musicGain);
+ if(lead){tone(mf(root+36+lead),t,.13,'square',.105,musicGain,null,3200);
+  tone(mf(root+24+lead),t,.11,'triangle',.07,musicGain,null,1800)}
+ if(war&&st===15)tone(mf(root+43),t,.18,'sawtooth',.07,musicGain,null,2200); // tensao no veiculo
 }
 let engineNodes=null,lastGallop=0;
 function engineSound(){ // som dos veiculos: blindado andando, rotor do heli, galope do cavalo
  if(!AC||!soundOn||!cur)return;
- if(!engineNodes){const g=AC.createGain();g.gain.value=0;g.connect(masterGain);
+ if(!engineNodes){const g=AC.createGain();g.gain.value=0;g.connect(musicBus||masterGain);
   const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
   const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=220;
   const osc=AC.createOscillator();osc.type='sawtooth';osc.frequency.value=36;
   const og=AC.createGain();og.gain.value=.5;src.connect(f);f.connect(g);osc.connect(og);og.connect(g);
   src.start();osc.start();engineNodes={g,f,osc}}
  const sp=player?Math.abs(player.vx):0,t=AC.currentTime;let vol=0,freq=220,oscF=36;
- if(phaseMode=='tank'){vol=.10+Math.min(.20,sp*.045);freq=180+sp*55;oscF=32+sp*5} // esteira/motor diesel
- else if(phaseMode=='heli'){vol=.13;freq=900;oscF=58} // rotor cortando o ar
+ if(phaseMode=='tank'){vol=.045+Math.min(.075,sp*.02);freq=150+sp*34;oscF=32+sp*5} // esteira/motor diesel
+ else if(phaseMode=='heli'){vol=.038;freq=520;oscF=54} // rotor cortando o ar
  engineNodes.g.gain.setTargetAtTime(paused?0:vol,t,.12);
  engineNodes.f.frequency.setTargetAtTime(freq,t,.12);
  engineNodes.osc.frequency.setTargetAtTime(oscF,t,.12);
@@ -353,7 +397,7 @@ function startMusic(){
  if(AC.state==='suspended')AC.resume();
  if(musicTimer)return;
  musicStep=0;nextNoteT=AC.currentTime+.06;
- const stepDur=60/152/4; // 152 BPM, marcha de guerra
+ const stepDur=60/138/4; // 138 BPM, groove arcade militar
  musicTimer=setInterval(()=>{
   if(!AC)return;
   while(nextNoteT<AC.currentTime+.18){
@@ -370,11 +414,11 @@ function sfx(name){
  const throttle={mg:.05,explosion:.12,cannon:.08}[name]||0;
  if(throttle&&lastSfx[name]&&now-lastSfx[name]<throttle)return;
  lastSfx[name]=now;
- if(name=='mg'){noiseHit(now,.07,.35,'highpass',2500);tone(220,now,.05,'square',.12,sfxGain,90)}
+ if(name=='mg'){noiseHit(now,.055,.16,'bandpass',1700);tone(190,now,.045,'square',.07,sfxGain,85,1400)}
  else if(name=='cannon'){tone(95,now,.34,'sine',.95,sfxGain,34);noiseHit(now,.28,.6,'lowpass',900)}
  else if(name=='explosion'){tone(70,now,.55,'sine',1,sfxGain,28);noiseHit(now,.5,.8,'lowpass',700)}
  else if(name=='bombDrop'){tone(1500,now,.85,'sine',.16,sfxGain,420)} // assobio da bomba caindo
- else if(name=='flag'){noiseHit(now,.16,.22,'bandpass',1200)}
+ else if(name=='flag'){noiseHit(now,.13,.11,'bandpass',950)}
  else if(name=='bazooka'){noiseHit(now,.45,.55,'bandpass',800);tone(180,now,.4,'sawtooth',.2,sfxGain,60)}
  else if(name=='jump'){tone(320,now,.16,'square',.14,sfxGain,640)}
  else if(name=='star'){[76,79,84,88].forEach((m,i)=>tone(mf(m),now+i*.07,.16,'square',.18))}
@@ -452,10 +496,10 @@ function supportOffset(kind,idx){ // v32: formacao VISIVEL na tela do celular
 function spawnSupport(){
  supportUnits=[];
  // v32: apoio nasce VISIVEL ao lado do jogador e a formacao continua visivel.
- if(phaseMode=='horse')for(let i=0;i<3;i++)supportUnits.push({kind:'supporter',idx:i,x:300+i*150,y:GROUND_Y,vx:0,face:1,dist:i*37,cd:0,aim:0});
- if(prog.supportHeliOwned&&prog.supportHeliEquipped)supportUnits.push({kind:'allyHeli',idx:0,x:380,y:128,vx:0,face:1,dist:0,cd:40,aim:0});
- if(prog.supportDronesOwned&&prog.supportDronesEquipped)for(let i=0;i<3;i++)supportUnits.push({kind:'allyDrone',idx:i,x:300+i*95,y:104+i*48,vx:0,vy:0,face:1,dist:i*53,cd:0,respawn:0,target:null});
- if(prog.supportTanksOwned&&prog.supportTanksEquipped)for(let i=0;i<2;i++)supportUnits.push({kind:'allyTank',idx:i,x:420+i*260,y:GROUND_Y,vx:0,face:1,dist:i*91,cd:55+i*50,aim:-.05});
+ if(phaseMode=='horse')for(let i=0;i<3;i++)supportUnits.push({kind:'supporter',idx:i,x:250-i*20,y:GROUND_Y,vx:0,face:1,dist:i*37,cd:0,aim:0});
+ if(prog.supportHeliOwned&&prog.supportHeliEquipped)supportUnits.push({kind:'allyHeli',idx:0,x:220,y:128,vx:0,face:1,dist:0,cd:40,aim:0});
+ if(prog.supportDronesOwned&&prog.supportDronesEquipped)for(let i=0;i<3;i++)supportUnits.push({kind:'allyDrone',idx:i,x:230+i*70,y:104+i*48,vx:0,vy:0,face:1,dist:i*53,cd:0,respawn:0,target:null});
+ if(prog.supportTanksOwned&&prog.supportTanksEquipped)for(let i=0;i<2;i++)supportUnits.push({kind:'allyTank',idx:i,x:230-i*10,y:GROUND_Y,vx:0,face:1,dist:i*91,cd:55+i*50,aim:-.05});
  if(supportUnits.length){showToast='🤝 Apoio EQUIPADO e na fase: '+supportUnits.length+' unidade(s) com você!';setTimeout(()=>showToast='',2600)}
 }
 function nearestEnemy(x,y,range){
@@ -557,7 +601,7 @@ function drawRealDrone(cx,cy,dir,ally,phase){
  ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(-24,-10,1.2,0,7);ctx.fill();
  ctx.restore()}
 function drawSupport(cam){
- const label=(txt,x,y)=>{ctx.font='900 13px system-ui';const tw=ctx.measureText(txt).width+16;
+ const label=(txt,x,y)=>{ctx.font='900 13px system-ui';const tw=ctx.measureText(txt).width+16;x=Math.max(tw/2+6,Math.min(VW-tw/2-6,x));
   ctx.fillStyle='rgba(8,58,158,.92)';ctx.beginPath();ctx.roundRect(x-tw/2,y-13,tw,22,8);ctx.fill();
   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,x,y+2);ctx.textAlign='left'};
  // frota/tropa por terra primeiro, depois o apoio aereo (atras do jogador)
@@ -671,7 +715,7 @@ function explodeAt(x,y,r,dir,frase,dmg){sfx('explosion');
 function damagePlayer(fromX){
  if(Date.now()<invuln||won)return;sfx('hurt');hearts--;invuln=Date.now()+(phaseMode=='heli'?2200:1600);if(player)player.vx=phaseMode=='heli'?player.face*Math.max(5.5,Math.abs(player.vx)*.82):(player.x<fromX?-3.4:3.4); // heli nao perde o embalo ao levar tiro
  showToast='💥 Você foi atingido! ❤️ '+Math.max(0,hearts);setTimeout(()=>showToast='',1800);
- if(hearts<=0){hearts=5;player.x=60;player.y=phaseMode=='heli'?230:GROUND_Y-CHARACTER_HEIGHT;player.vx=0;player.vy=0;showToast='Você voltou ao início da fase. Tente de novo!';setTimeout(()=>showToast='',2600)}
+ if(hearts<=0){hearts=5;player.x=360;player.y=phaseMode=='heli'?230:GROUND_Y-CHARACTER_HEIGHT;player.vx=0;player.vy=0;showToast='Você voltou ao início da fase. Tente de novo!';setTimeout(()=>showToast='',2600)}
 }
 function enemyShoot(v,spread){
  const p=player,tx=p.x+p.w/2,ty=p.y+(phaseMode=='heli'?45:CHARACTER_HEIGHT/2),sx=v.x+v.w/2,sy=v.y+(v.kind=='artillery'||v.kind=='mortar'?26:v.kind=='aa'?18:v.kind=='enemyTank'?34:(v.kind=='enemyHeli'||v.kind=='blackHawk')?72:34);
@@ -688,7 +732,7 @@ function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();gam
  prog.activeVehicle='';prog.lastVehicle=vehicle||'';riding=!!vehicle;prog.flagsAmmo=Math.max(30,prog.flagsAmmo||0);saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
  setupPhaseMode(false); // o veículo escolhido adapta a fase inteira
  gTitle.textContent+=phaseMode=='foot'?'':' — '+MODE_INFO[phaseMode].nome;
- player={x:60,y:vehicle=='heli'?230:GROUND_Y-CHARACTER_HEIGHT,vx:0,vy:0,w:CHARACTER_WIDTH,h:CHARACTER_HEIGHT,ground:false,face:1,dist:0,squash:0,wasGround:false};window.scrollTo(0,0);
+ player={x:360,y:vehicle=='heli'?230:GROUND_Y-CHARACTER_HEIGHT,vx:0,vy:0,w:CHARACTER_WIDTH,h:CHARACTER_HEIGHT,ground:false,face:1,dist:0,squash:0,wasGround:false};window.scrollTo(0,0);
  cancelAnimationFrame(raf);lastTs=0;accMs=0;raf=requestAnimationFrame(loop);startMusic()}
 let AIM_UP_HORSE=false;
 // metralhadora realista/3D (v27): aco escovado com luz/sombra, cano com
@@ -1052,14 +1096,14 @@ function stepGame(){const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;
  if(vehicle=='heli'){const _up=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ;p.vy+=((_up?-6.4:HELI_DOWN?5.4:0)-p.vy)*(_up||HELI_DOWN?.18:.32);p.ground=false} // ESTABILIZADO: segurar sobe, soltar flutua (hover), Descer desce — sem tremer nem cair sozinho
  else{if(vehicle!='tank'&&jumpBuf>0&&(p.ground||coyote>0)){sfx('jump');p.vy=vehicle=='horse'?-15.5:-14;p.ground=false;coyote=0;jumpBuf=0}
  if(!J&&p.vy<-5)p.vy+=.55; // pulo curto soltando o botão
- p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(10,Math.min(WORLD_W-60,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(58,Math.min(335,p.y));p.ground=false;
+ p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(vehicle=='heli'?190:vehicle=='tank'?185:vehicle=='horse'?145:42,Math.min(WORLD_W-220,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(58,Math.min(335,p.y));p.ground=false;
  if(vehicle!='heli')plats.forEach(pl=>{if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=pl.y&&p.y+p.h<=pl.y+34&&p.vy>=0){p.y=pl.y-p.h;p.vy=0;p.ground=true}});
  // obstáculos do modo: cavalo salta cercas; blindado esmaga barricadas
  obstacles.forEach(o=>{if(o.broken)return;const overlap=p.x+p.w>o.x+8&&p.x<o.x+o.w-8&&p.y+p.h>o.y+16;
   if(overlap&&phaseMode=='tank'){o.broken=true;explodeAt(o.x+o.w/2,o.y+16,90,p.face,'Basta de Brasília!');showToast='🛡️ Barricada esmagada! Basta de Brasília!';setTimeout(()=>showToast='',1600)}
   else if(overlap&&phaseMode=='horse'&&p.ground){p.x=o.x-p.w-2;p.vx=0;if(frameNo%90<2){showToast='🐎 Salte a cerca com ⬆ Pular!';setTimeout(()=>showToast='',1500)}}});
  if(p.ground&&!p.wasGround)p.squash=1;p.wasGround=p.ground;if(p.squash>0)p.squash=Math.max(0,p.squash-.12);p.dist+=Math.abs(p.vx);
- if(p.y>560){p.x=Math.max(10,p.x-260);p.y=300;p.vy=0}
+ if(p.y>560){p.x=Math.max(360,p.x-260);p.y=300;p.vy=0}
  stars.forEach(s=>{if(!s.got&&Math.abs(p.x+31-s.x)<(phaseMode=='foot'?52:86)&&Math.abs(p.y+CHARACTER_HEIGHT/2-s.y)<(phaseMode=='foot'?70:105)){s.got=true;sfx('star');prog.points+=5;saveProg();showInfo(s.idx)}});
  flags.forEach(fl=>{if(fl.kind=='bomb'){fl.vy=Math.min(11.5,fl.vy+.22);fl.vx*=.996}else fl.vy+=fl.kind=='shell'?.008:fl.kind=='mg'?.004:fl.kind=='grenade'?.34:.20;fl.x+=fl.vx;fl.y+=fl.vy;fl.rot+=fl.face*.14;fl.life--;
   if(fl.kind=='grenade'){const hitG=villains.find(v=>v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+v.w/2))<v.w/2+22&&fl.y>v.y-26&&fl.y<v.y+v.h+16);
@@ -1135,7 +1179,7 @@ function stepGame(){const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;
  if(dust.length>90)dust.splice(0,dust.length-90);dust=dust.filter(d=>d.a>0);dust.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.r+=.35;d.a-=.018});
 }
 function drawGame(){const p=player;if(!p||!cur)return;
- const cam=Math.max(0,Math.min(WORLD_W-VW,p.x-VW*.36)),got=stars.filter(s=>s.got).length;
+ const cam=cameraX(),got=stars.filter(s=>s.got).length;
  const _hud=showToast||`⭐ ${got}/5 · ❤️ ${hearts} · 🏆 ${prog.points} pts · ★ ${prog.flagsAmmo} · 🐂 ${prog.herds} · 🚀 ${prog.shots} · 🛡️ ${prog.tanks} · ${vehicle=='heli'?'🚁 Fase aérea longa! Segure Subir, solte p/ flutuar, Descer desce · 💥 Canhão + 🔫 Metralhadora + 💣 Bomba':vehicle=='tank'?'🛡️ Fase longa de blindado! ⬆⬇ miram · 💥 Canhão + 🔫 Metralhadora ao mesmo tempo':vehicle=='horse'?'🐎 Fase a cavalo! Galope e salte as cercas com ⬆':(villains.some(v=>v.boss&&v.alive&&!v.fleeing)?'👑 Derrote o chefão da fase!':got<5?'Jogue bandeiras ★ nos militantes para fazê-los fugir!':'Chegue à bandeira azul! 🏁')}${supportUnits.length?' · 🤝 Apoio: '+supportUnits.length:''}`;if(hud.textContent!==_hud)hud.textContent=_hud;
  ctx.imageSmoothingEnabled=true;try{ctx.imageSmoothingQuality='high'}catch(e){} // v32: inimigos realistas sem pixelar
  ctx.clearRect(0,0,VW,540);
@@ -1169,7 +1213,7 @@ function drawGame(){const p=player;if(!p||!cur)return;
  ctx.fillStyle='#fff';[[42,fy+18],[66,fy+32],[42,fy+42]].forEach(([dx,dy])=>{starPath(fx+dx,dy,11);ctx.fill()});
  if(phaseMode=='heli'){ctx.strokeStyle='#ffd94d';ctx.lineWidth=6;ctx.beginPath();ctx.arc(fx+70,255,58,0,7);ctx.stroke()}
  [...villains].forEach(v=>{if(!v.alive)return;const vx=v.x-cam;if(vx<-320||vx>VW+320)return;
-  const label=(txt,x,y)=>{ctx.font='900 14px system-ui';const tw=ctx.measureText(txt).width+18;ctx.fillStyle='rgba(70,64,40,.92)';ctx.beginPath();ctx.roundRect(x-tw/2,y-15,tw,24,8);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,x,y+2);ctx.textAlign='left'};
+  const label=(txt,x,y)=>{ctx.font='900 14px system-ui';const tw=ctx.measureText(txt).width+18;x=Math.max(tw/2+6,Math.min(VW-tw/2-6,x));ctx.fillStyle='rgba(70,64,40,.92)';ctx.beginPath();ctx.roundRect(x-tw/2,y-15,tw,24,8);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,x,y+2);ctx.textAlign='left'};
   if(v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'){
    const cx=vx+v.w/2;
    if(v.kind=='enemyTank'){const ww=v.leader?296:266,by=472; // no chao, sem voar/tremer

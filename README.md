@@ -18,6 +18,18 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v33
+
+- **Fases sem corte nas laterais**: o campo de visão agora casa com a
+  **proporção real da tela** (celular deitado, em pé ou navegador), sem as
+  faixas azuis laterais; o jogador nasce com margem, a câmera enquadra o
+  veículo/apoio inteiro e os rótulos não cortam nas bordas.
+- **Música sem chiado, mais arcade militar**: trilha original refeita em
+  groove funk de guerra a 138 BPM — baixo sincopado, metais em stabs,
+  guitarra abafada e bateria seca, no clima run-and-gun (composição própria
+  sintetizada, sem copiar melodia/áudio de outro jogo). Mix limpo com
+  limiter, ruído rosa filtrado e motor/tiros sem o agudo áspero.
+
 ## Novidades da v32
 
 - **Metralhadora mira nos inimigos**: do helicóptero, a metralhadora atira
