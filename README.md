@@ -18,6 +18,12 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v29
+
+- **Lagartas originais do blindado andando**: só a esteira do sprite
+  original se move (ciclo dos quadros conforme o deslocamento), com o casco
+  estável — **sem rodas nem sapatas desenhadas por cima**.
+
 ## Novidades da v28
 
 - **Helicóptero rápido e constante**: velocidade de cruzeiro bem maior e

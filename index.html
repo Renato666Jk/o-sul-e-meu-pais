@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v28</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v29</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -703,32 +703,15 @@ function drawSpriteTank(cx,by,w,dir,aim,enemy,leader,dist){
  ctx.fillStyle='rgba(0,0,0,.34)';ctx.beginPath();ctx.ellipse(cx,by+3,w*.46,9,0,0,7);ctx.fill();
  ctx.save();ctx.translate(cx,by);ctx.scale(dir,1);
  if(enemy){try{ctx.filter='sepia(.65) hue-rotate(38deg) saturate(.75) brightness(.72)'}catch(e){}}
- ctx.drawImage(im,-w/2,-h,w,h); // base fixa no chao, corpo estavel (sem bob/inclinacao)
- // RODAS + ESTEIRA ANDANDO com o deslocamento (v27): sapatas da esteira
- // passando embaixo e rodas girando (raios/hub desenhados sobre as rodas do
- // sprite, angulo = distancia/raio) — corpo continua estavel, sem tremer.
- const _d=dist||0;
- ctx.save();ctx.beginPath();ctx.rect(-w*.455,-h*.30,w*.91,h*.30);ctx.clip();
- ctx.strokeStyle='rgba(15,12,8,.78)';ctx.lineWidth=4;ctx.lineCap='round';
- for(let i=0;i<16;i++){const sx=-w*.47+(((i*w*.0625+_d)%(w*.94))+w*.94)%(w*.94);
-  ctx.beginPath();ctx.moveTo(sx,-h*.085);ctx.lineTo(sx+3,-h*.005);ctx.stroke()} // sapatas inferiores
- ctx.strokeStyle='rgba(230,220,200,.35)';ctx.lineWidth=1.6;
- for(let i=0;i<16;i++){const sx=-w*.47+(((i*w*.0625+_d)%(w*.94))+w*.94)%(w*.94);
-  ctx.beginPath();ctx.moveTo(sx+2,-h*.085);ctx.lineTo(sx+5,-h*.005);ctx.stroke()} // brilho da sapata
- ctx.restore();
- // rodas: [fracao x do centro, fracao y (de baixo), raio em fracao de w]
- [[-.385,.155,.052],[-.275,.105,.050],[-.165,.105,.052],[-.055,.105,.052],[.055,.105,.052],[.165,.105,.052],[.275,.135,.058],[.385,.115,.046]].forEach(([fx,fy,fr])=>{
-  const wx=w*fx,wy=-h*fy,wr=w*fr,ang=_d/Math.max(6,wr);
-  ctx.save();ctx.translate(wx,wy);
-  const grd=ctx.createRadialGradient(-wr*.35,-wr*.4,wr*.15,0,0,wr);
-  grd.addColorStop(0,enemy?'#7d8a6a':'#5b93c9');grd.addColorStop(.65,enemy?'#4c5a3e':'#2c5f96');grd.addColorStop(1,'#16222e');
-  ctx.fillStyle=grd;ctx.beginPath();ctx.arc(0,0,wr*.92,0,7);ctx.fill();
-  ctx.strokeStyle='rgba(10,16,24,.85)';ctx.lineWidth=2.4;ctx.stroke();
-  ctx.rotate(ang);ctx.strokeStyle='rgba(225,238,250,.88)';ctx.lineWidth=Math.max(2.2,wr*.17);ctx.lineCap='round';
-  for(let k=0;k<5;k++){const a=k*Math.PI*2/5;ctx.beginPath();ctx.moveTo(Math.cos(a)*wr*.22,Math.sin(a)*wr*.22);ctx.lineTo(Math.cos(a)*wr*.78,Math.sin(a)*wr*.78);ctx.stroke()} // raios girando
-  ctx.fillStyle='#d7e3ee';ctx.beginPath();ctx.arc(0,0,wr*.24,0,7);ctx.fill();
-  ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(0,0,wr*.11,0,7);ctx.fill();
-  ctx.restore()});
+ // LAGARTAS ORIGINAIS ANDANDO (v29): casco do quadro fixo (estavel, sem
+ // tremer) e SO a faixa da esteira/lagarta do sprite original ciclando os
+ // 4 quadros conforme o deslocamento. Nada desenhado por cima: sem rodas
+ // extras, sem sapatas inventadas — e a esteira do avatar original andando.
+ const _fi=Math.floor(Math.abs(dist||0)/14)%arr.length,tim=arr[_fi]||im;
+ ctx.save();ctx.beginPath();ctx.rect(-w/2,-h*.36,w,h*.36);ctx.clip();
+ ctx.drawImage(tim,-w/2,-h,w,h);ctx.restore(); // esteira original (quadro do ciclo)
+ ctx.save();ctx.beginPath();ctx.rect(-w/2,-h,w,h*.70);ctx.clip();
+ ctx.drawImage(im,-w/2,-h,w,h);ctx.restore(); // casco/torreta fixos por cima
  // torreta acompanha a mira atual (sobe automatica p/ helicoptero): canhao unico
  // (o canhao assado do sprite e apagado no build) girando a partir da torreta
  ctx.save();ctx.translate(w*.04,-h*.81);ctx.rotate(aim||0);
