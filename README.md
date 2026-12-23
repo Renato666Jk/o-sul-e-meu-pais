@@ -18,6 +18,17 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v26
+
+- **Movimentos certos nos veículos realistas**: helicóptero e blindado nos
+  sprites ilustrados, mas com o corpo **perfeitamente estável** — quadro único
+  nivelado, sem ciclar poses de nariz para cima/baixo, sem balanço, inclinação
+  ou tremida. Só a **hélice e o rotor de cauda giram**, a **esteira anda** e a
+  **torreta gira para a mira** (canhão único, sem duplicar).
+- **Inimigos iguais aos realistas**: helicópteros, Black Hawk, blindados e a
+  carreata (carro de som e carros) usam a mesma arte ilustrada dos veículos
+  do jogador, só mudando a cor — nada de desenho animado.
+
 ## Novidades da v25
 
 - **Visual anterior dos veículos restaurado**: helicóptero e blindado voltaram
