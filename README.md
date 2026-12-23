@@ -18,6 +18,14 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v35 — tela expandida sem espaçamento azul
+
+- **Tela expandida/deitada preenche a tela inteira**: o campo de visão
+  acompanha a proporção real do aparelho (celular 19,5:9/20:9, tablet ou
+  desktop em paisagem), sem faixas azuis nas pontas, sem corte e sem
+  esticar a cena — enxerga-se mais cenário nas laterais.
+- Em pé, o enquadramento continua o mesmo (600×540).
+
 ## Novidades da v34 — refatoração comercial
 
 - **Viewport virtual 1280×720** com escala por **DPR** (teto 2×) e
