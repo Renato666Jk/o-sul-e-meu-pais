@@ -18,6 +18,23 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v34 — refatoração comercial
+
+- **Viewport virtual 1280×720** com escala por **DPR** (teto 2×) e
+  **letterboxing**: a cena inteira sempre visível, sem corte nas laterais e
+  sem distorcer, em pé ou deitado.
+- **Loop com dt limitado** (máx. 100 ms / 6 passos de física): engasgo do
+  celular não vira salto nem câmera lenta.
+- **HUD e controles com safe-area** (notch/bordas), **multi-touch por
+  pointerId** (cada dedo segura seu botão: avançar + metralhadora juntos),
+  sprites/hitboxes normalizados e micro-animações de interface.
+- **Balões de fala no máximo 2 por vez**, sem sobreposição; **preloader**
+  dos assets críticos com barra de progresso.
+- **Áudio WebAudio com mute persistido** entre sessões e **save com
+  checksum** (save antigo continua valendo; save corrompido vai para backup
+  em vez de quebrar o jogo).
+- Nenhuma mecânica, fase ou item da loja foi removido.
+
 ## Novidades da v33
 
 - **Fases sem corte nas laterais**: o campo de visão agora casa com a
