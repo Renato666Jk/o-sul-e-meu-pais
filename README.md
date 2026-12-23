@@ -152,3 +152,17 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
   offline) e recarrega sozinho quando sai atualização.
 - **Carimbo de versão** no menu (“versão v20”) para conferir na tela se o
   aparelho já está na versão nova: as fases têm **5 estrelas** (★ x/5).
+
+## v21 — fase do helicóptero refeita (22/12/2026)
+
+- **Voo normal, sem tremer:** aceleração e subida/descida suaves, rotor como
+  borrão estável (sem linhas piscando) e o avatar **dentro** do helicóptero —
+  não aparece ninguém do lado de fora.
+- **Sem barrinhas:** a fase aérea não tem plataforma nenhuma, nem linha
+  tracejada nem nuvens desenhadas — céu limpo da paisagem, voo livre.
+- **Multidão grande e fase dinâmica:** 26 militantes ao longo da fase, com
+  **infantaria, artilharia, morteiros, blindados e baterias antiaéreas**
+  atirando para cima e **helicópteros inimigos** atacando no caminho.
+- **Chefão final Black Hawk:** no fim da fase, o helicóptero **Black Hawk**
+  americano, preto e bem maior, persegue o jogador atirando rajadas — só ele
+  bloqueia a bandeira final; derrube bombardeando de cima (6 bombas).
