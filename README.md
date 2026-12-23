@@ -18,6 +18,22 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v32
+
+- **Metralhadora mira nos inimigos**: do helicóptero, a metralhadora atira
+  **para baixo, em direção aos inimigos** no chão (mira automática no alvo à
+  frente; sem alvo, rajada para baixo na multidão — nunca reta por cima).
+  A cavalo e no blindado ela também mira no inimigo, e o traçante segue a
+  trajetória do tiro.
+- **Apoio solicitado aparece de verdade**: a formação de apoio (tropa a
+  cavalo, helicóptero extra, drones e frota de blindados) agora fica
+  **visível na tela** ao lado do jogador, em pé e deitado — antes ela se
+  acomodava atrás demais e saía da tela do celular. Apoio já comprado entra
+  equipado ao atualizar.
+- **Inimigos realistas sem pixelar**: sprites dos militantes/inimigos em
+  **resolução dobrada** e maior qualidade, no mesmo padrão realista do
+  helicóptero inimigo, com suavização de imagem em alta qualidade.
+
 ## Novidades da v31
 
 - **Sem câmera lenta de verdade**: a física roda em passos fixos, mas a tela
