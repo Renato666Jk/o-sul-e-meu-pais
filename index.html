@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v24</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v25</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -639,6 +639,38 @@ function drawRealCar(cx,by,w,dir,truck,hpFrac){
   ctx.fillStyle='#b0bec5';ctx.beginPath();ctx.arc(wx,-wr,wr*.26,0,7);ctx.fill()});
  ctx.restore();return h;
 }
+
+// ===== v25: VISUAL ANTERIOR restaurado (sprites ilustrados de helicoptero/blindado
+// como estavam antes) COM os movimentos atuais: quadros animados pelo deslocamento,
+// helice girando por cima, torreta acompanhando a mira, sem tremer.
+function drawSpriteHeli(cx,by,w,dir,black,rotorPhase,dist){
+ const arr=AUX.helicoptero,im=arr[Math.floor((dist||0)/46+rotorPhase/6)%arr.length];
+ if(!im||!im.complete||!im.naturalWidth)return drawRealHeli(cx,by,w,dir,black,rotorPhase);
+ const h=w*im.naturalHeight/im.naturalWidth;
+ ctx.save();ctx.translate(cx,by);ctx.scale(dir,1);
+ if(black){try{ctx.filter='grayscale(.92) brightness(.38) contrast(1.15)'}catch(e){}}
+ ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();
+ drawRotor(cx+dir*w*.05,by-h*.965,w*.50,rotorPhase); // helice girando, corpo estavel
+ return h;
+}
+function drawSpriteTank(cx,by,w,dir,aim,enemy,leader,dist){
+ const arr=AUX.tanque,im=arr[Math.floor(Math.abs(dist||0)/54)%arr.length];
+ if(!im||!im.complete||!im.naturalWidth)return drawRealTank(cx,by,w,dir,aim,enemy,leader,dist);
+ const h=w*im.naturalHeight/im.naturalWidth;
+ ctx.fillStyle='rgba(0,0,0,.34)';ctx.beginPath();ctx.ellipse(cx,by+3,w*.46,9,0,0,7);ctx.fill();
+ ctx.save();ctx.translate(cx,by);ctx.scale(dir,1);
+ if(enemy){try{ctx.filter='sepia(.65) hue-rotate(38deg) saturate(.75) brightness(.72)'}catch(e){}}
+ ctx.drawImage(im,-w/2,-h,w,h); // base fixa no chao, esteira animada pelos quadros
+ // torreta acompanha a mira atual (sobe automatica p/ helicoptero): canhao sobre o sprite
+ ctx.save();ctx.translate(-w*.06,-h*.80);ctx.rotate(aim||0);
+ ctx.fillStyle='#1d2126';ctx.beginPath();ctx.roundRect(0,-5,w*.40,10,5);ctx.fill();
+ ctx.fillStyle='#31363d';ctx.fillRect(w*.34,-8,w*.07,16); // freio de boca
+ ctx.fillStyle='#1d2126';ctx.fillRect(0,-14,w*.26,5); // metralhadora coaxial
+ ctx.restore();
+ if(leader){ctx.font='26px system-ui';ctx.textAlign='center';ctx.fillText('👑',-w*.08,-h-4);ctx.textAlign='left'}
+ ctx.restore();
+ return h;
+}
 function starPath(x,y,r){ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;ctx[k?'lineTo':'moveTo'](x+rr*Math.cos(a),y+rr*Math.sin(a))}ctx.closePath()}
 let lastTs=0,accMs=0;
 function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;return}
@@ -819,13 +851,13 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
   const label=(txt,x,y)=>{ctx.font='900 14px system-ui';const tw=ctx.measureText(txt).width+18;ctx.fillStyle='rgba(70,64,40,.92)';ctx.beginPath();ctx.roundRect(x-tw/2,y-15,tw,24,8);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,x,y+2);ctx.textAlign='left'};
   if(v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'){
    const cx=vx+v.w/2;
-   if(v.kind=='enemyTank'){const ww=v.leader?262:232,by=472; // no chao, sem voar/tremer
+   if(v.kind=='enemyTank'){const ww=v.leader?296:266,by=472; // no chao, sem voar/tremer
     const aimE=Math.max(-.9,Math.min(.25,Math.atan2(((p.y+40)-(by-ww*.46*.66)),Math.abs(p.x+31-(v.x+v.w/2)))*(p.x<v.x?1:1)));
-    const hh=drawRealTank(cx,by,ww,v.dir,v.dir<0?aimE:-aimE,true,v.leader,v.dist);
+    const hh=drawSpriteTank(cx,by,ww,v.dir,v.dir<0?aimE:-aimE,true,v.leader,v.dist);
     label(v.leader?'👑 CHEFÃO BLINDADO':'🛡️ BLINDADO INIMIGO',cx,by-hh-34);
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-42,by-hh-26,84,8);ctx.fillStyle='#e53935';ctx.fillRect(cx-42,by-hh-26,84*Math.max(0,v.hp)/(v.leader?7:3),8)}
-   else{const ww=v.kind=='blackHawk'?340:264,by=v.y+v.h+18;
-    const hh=drawRealHeli(cx,by,ww,v.dir,v.kind=='blackHawk',frameNo*1.05+v.ph*9);
+   else{const ww=v.kind=='blackHawk'?384:306,by=v.y+v.h+18;
+    const hh=drawSpriteHeli(cx,by,ww,v.dir,v.kind=='blackHawk',frameNo*1.05+v.ph*9,v.dist);
     label(v.kind=='blackHawk'?'👑 CHEFÃO BLACK HAWK':'🚁 FORÇA AÉREA',cx,by-hh-30);
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-42,by-hh-22,84,8);ctx.fillStyle='#e53935';ctx.fillRect(cx-42,by-hh-22,84*Math.max(0,v.hp)/(v.kind=='blackHawk'?6:3),8)}
    return}
@@ -949,15 +981,15 @@ if(v.kind=='evilBull'){const bf=AUX.boi[Math.floor(v.dist/24)%AUX.boi.length];
   if(vehicle=='heli'){
    // avatar DENTRO do helicoptero realista; corpo estavel, HELICE GIRANDO
    ctx.save();ctx.rotate(Math.max(-.02,Math.min(.025,p.vx*.0035)));
-   drawRealHeli(0,8,292,1,false,frameNo*1.12);
+   drawSpriteHeli(0,8,332,1,false,frameNo*1.12,p.dist);
    ctx.restore();
   }else if(vehicle=='tank'){
    // blindado realista ANDANDO NA TERRA (base fixa no chao, sem voar/tremer);
    // avatar dentro, so a cabeca na escotilha; torreta gira p/ mira automatica
-   const ww=286,hh=ww*.46;
+   const ww=322,hh=ww*.46;
    const head=F.idle,srcH=head.naturalHeight*.34,dw=46,dh=dw*(srcH/head.naturalWidth)*1.55;
-   ctx.drawImage(head,head.naturalWidth*.22,0,head.naturalWidth*.56,srcH,-dw/2+8,-hh-dh+30,dw,dh);
-   drawRealTank(0,2,ww,1,p.turretAng||-.05,false,false,p.dist);
+   const th=drawSpriteTank(0,2,ww,1,p.turretAng||-.05,false,false,p.dist);
+   ctx.drawImage(head,head.naturalWidth*.22,0,head.naturalWidth*.56,srcH,-dw/2-18,-th-dh+34,dw,dh); // so a cabeca na escotilha
   }else if(vehicle=='horse'){
    // galope suave: quadro troca mais devagar, corpo balança/inclina no ritmo,
    // cavaleiro acompanha o mesmo balanço (sem rigidez nem tremida)

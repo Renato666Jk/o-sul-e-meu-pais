@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v25
+
+- **Visual anterior dos veículos restaurado**: helicóptero e blindado voltaram
+  aos sprites ilustrados azuis de antes (jogador e inimigos; Black Hawk escuro),
+  mantendo os movimentos atuais — quadros animados pelo deslocamento, hélice
+  girando, torreta automática acompanhando a mira, sem tremer.
+
 ## Novidades da v24
 
 - **Blindado realista andando na terra**, sem voar nem tremer, com som de
