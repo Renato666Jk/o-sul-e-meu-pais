@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v21</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v22</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -121,16 +121,16 @@ body.playing #quiz .guide img{height:64px!important}
 <button id="buyHorseBtn" onclick="buyHorse()">Comprar cavalo por 30 pontos</button> <button class="alt" onclick="activateVehicle('horse')">🐎 Equipar cavalo p/ próxima fase</button> <button class="alt" onclick="unequipVehicle()">Desequipar</button>
 <p id="shopMsg"></p></div></div>
 <div class="shopItem"><img id="shopHeli" alt="Helicóptero do Sul"><div style="flex:1;min-width:240px">
-<h3>🚁 Helicóptero do Sul — 80 pontos</h3><p>Comprando, você ganha 1 voo guardado: ative aqui na loja para usar na próxima fase. <b>A fase vira aérea:</b> sem plataformas de pular, você voa o tempo todo, coleta as estrelas no céu e <b>bombardeia os militantes</b> com o botão 💣 Bomba (ou tecla F). Segure ⬆ para subir, solte para descer. Cuidado: multidão grande embaixo, infantaria, artilharia, morteiros, blindados e baterias antiaéreas atirando para cima, helicópteros inimigos — e no final o chefão <b>Black Hawk</b> americano para derrubar bombardeando de cima!</p>
+<h3>🚁 Helicóptero do Sul — 80 pontos</h3><p>Comprando, você ganha 1 voo guardado: ative aqui na loja para usar na próxima fase. <b>A fase vira aérea e longa:</b> sem plataformas de pular, voo <b>estabilizado, sem tremer</b> — segure ⬆ Subir para subir, solte e ele <b>flutua parado</b> (hover), ⬇ Descer para descer. Armas: <b>💥 Canhão (F)</b> e <b>🔫 Metralhadora (G, segurar)</b> contra helicópteros e <b>mini drones kamikaze</b>, e <b>💣 Bomba</b> para bombardear a multidão. Cuidado: multidão grande, carreata com carro de som protegida, infantaria, artilharia, morteiros, blindados, <b>Flak 88</b> e vários helicópteros inimigos — e no final o chefão <b>Black Hawk</b>!</p>
 <p><b>Voos guardados:</b> <span id="shopHelis">0</span></p><button onclick="buyItem('heli')">Comprar helicóptero por 80 pontos</button> <button class="alt" onclick="activateVehicle('heli')">🚁 Equipar p/ próxima fase</button> <button class="alt" onclick="unequipVehicle()">Desequipar</button><p><small>O avatar vai <b>dentro</b> do helicóptero (não aparece em cima) e o voo é estável, sem tremer.</small></p></div></div>
 <div class="shopItem"><img id="shopTank" alt="Tanque do Sul"><div style="flex:1;min-width:240px">
-<h3>🛡️ Blindado (tanque de guerra) do Sul — 120 pontos</h3><p>Comprando, você ganha 1 avanço de blindado guardado. Equipe aqui na loja para a próxima fase — ou aperte o botão 🛡️ Blindado durante a fase. <b>A fase vira campo de batalha:</b> infantaria, artilharia, força aérea e o <b>chefão de 5 blindados</b> com multidão. O avatar vai <b>dentro do blindado, só a cabeça aparecendo</b> na torre — quem se move é o blindado. Mire o canhão <b>para cima (⬆/W) e para baixo (⬇/S)</b>, atire com 💥 Canhão (F) e use a <b>🔫 Metralhadora (G, segurar)</b> além do canhão. As estrelas ficam à altura do blindado.</p>
+<h3>🛡️ Blindado (tanque de guerra) do Sul — 120 pontos</h3><p>Comprando, você ganha 1 avanço de blindado guardado. Equipe aqui na loja para a próxima fase — ou aperte o botão 🛡️ Blindado durante a fase. <b>A fase vira campo de batalha longo:</b> infantaria, artilharia, <b>Flak 88</b>, carreata com carro de som protegida militarmente, <b>vários helicópteros</b>, <b>mini drones kamikaze</b> e o <b>chefão de 5 blindados</b> com multidão. O avatar vai <b>dentro do blindado, só a cabeça aparecendo</b> na torre. Mire <b>para cima (⬆/W) e para baixo (⬇/S)</b> e atire <b>💥 Canhão (F) e 🔫 Metralhadora (G) ao mesmo tempo</b>, na multidão e nos helicópteros. As estrelas ficam à altura do blindado.</p>
 <p><b>Avanços guardados:</b> <span id="shopTanks">0</span></p><button onclick="buyItem('tank')">Comprar blindado por 120 pontos</button> <button class="alt" onclick="activateVehicle('tank')">🛡️ Equipar blindado p/ próxima fase</button> <button class="alt" onclick="unequipVehicle()">Desequipar</button></div></div>
 <div class="shopItem"><img id="shopBull" alt="Boi da manada do gaudério"><div style="flex:1;min-width:240px">
 <h3>🐂 Ataque do gaudério: manada de bois — 60 pontos</h3><p><b>Três efeitos de manada</b> (escolha o equipado; na fase, teclas 1/2/3 trocam): <b>1 Gaudério</b> — manada reta atravessando a fase; <b>2 Cerco</b> — duas manadas, uma de cada lado, fechando a multidão; <b>3 Relâmpago</b> — manada rápida saltando, com poeira. <b>Só desbloqueia depois de comprar o cavalo.</b> Na fase, aperte 🐂 Manada (ou M). Cuidado: a cavalo, a multidão manda a <b>manada do mal</b> contra você!</p><p>Efeito equipado: <b id="herdEffectName">1 · Gaudério</b></p><p><button class="alt" onclick="setHerdEffect(1)">1 Gaudério</button><button class="alt" onclick="setHerdEffect(2)">2 Cerco</button><button class="alt" onclick="setHerdEffect(3)">3 Relâmpago</button></p>
 <p><b>Manadas guardadas:</b> <span id="shopHerds">0</span> · <span id="herdLock"></span></p><button id="buyHerdBtn" onclick="buyItem('herd')">Comprar manada por 60 pontos</button></div></div>
 <div class="shopItem"><img id="shopBazooka" alt="Bazuca do Sul"><div style="flex:1;min-width:240px">
-<h3>🚀 Bazuca “Basta de Brasília” — 90 pontos</h3><p>Comprando, você ganha 5 tiros de foguete com a frase <b>“Basta de Brasília”</b> escrita no tiro. O impacto espanta um grupo inteiro de militantes, que fogem sem se machucar. Na fase, aperte 🚀 Bazuca (ou tecla B).</p>
+<h3>🚀 Bazuca “Basta de Brasília” — 90 pontos</h3><p>Comprando, você ganha 5 tiros de foguete com a frase <b>“Basta de Brasília”</b> escrita no tiro, <b>no tamanho do avatar</b> (não maior que ele). O impacto espanta um grupo inteiro de militantes. A pé ou a cavalo, vire para trás para atirar para trás e segure <b>Mirar ↑</b> para atirar para cima. Na fase, aperte 🚀 Bazuca (ou tecla B).</p>
 <p><b>Tiros guardados:</b> <span id="shopShots">0</span></p><button onclick="buyItem('bazooka')">Comprar bazuca por 90 pontos</button></div></div>
 </div>
 <p><button class="alt" onclick="backMenu()">← Voltar</button> <button onclick="showMap()">Mapa das fases ▶</button></p></section>
@@ -146,7 +146,7 @@ body.playing #quiz .guide img{height:64px!important}
 <div id="stage"><canvas id="cv" width="960" height="540"></canvas><div id="infoCard" class="hidden"></div></div>
 <p id="hud" style="font-weight:800"></p>
 <div class="controls"><div><button id="bL">◀</button><button id="bR">▶</button></div><button id="bF"><span class="ic">★</span><span>Bandeira</span></button><button id="bG" style="display:none"><span class="ic">🔫</span><span>Metralh.</span></button><button id="bM"><span class="ic">🐂</span><span>Manada</span></button><button id="bB"><span class="ic">🚀</span><span>Bazuca</span></button><button id="bT"><span class="ic">🛡️</span><span>Blindado</span></button><button id="bD" style="display:none"><span class="ic">⬇</span><span>Mirar ↓</span></button><button id="bJ"><span class="ic">⬆</span><span>Pular</span></button></div>
-<p class="kbdHint"><small>Teclado: setas ou A/D para andar, espaço/W para pular, F ou X para jogar a bandeira, M para soltar a manada de bois, B para atirar com a bazuca. Colete as 5 estrelas, derrote o chefão e chegue à bandeira azul. No blindado: ⬆/⬇ miram o canhão e G é a metralhadora. Teclas 1/2/3 trocam o efeito da manada. Cavalo, helicóptero, blindado e manada só comprando na Loja do Sul com pontos — e cada veículo adapta a fase: helicóptero bombardeia do céu, blindado enfrenta o exército inimigo e cavalo salta cercas no campo.</small></p>
+<p class="kbdHint"><small>Teclado: setas ou A/D para andar/virar, espaço/W para pular, F ou X para bandeira/canhão, G metralhadora (segurar), V bomba no helicóptero, M manada, B bazuca. Fases longas (2–3 min): colete as 5 estrelas, derrote o chefão e chegue à bandeira azul. A pé/a cavalo: atire para frente, para trás (virando) e para cima (Mirar ↑/Shift). No blindado: ⬆/⬇ miram e canhão + metralhadora atiram ao mesmo tempo. No helicóptero: segure Subir, solte para flutuar, Descer para descer. Teclas 1/2/3 trocam o efeito da manada.</small></p>
 <div id="quiz" class="card quiz hidden"></div>
 <p id="mapBtn"><button class="alt" onclick="showMap()">← Mapa</button></p></section>
 
@@ -213,7 +213,9 @@ function showMap(){hideAll();mapa.classList.remove('hidden');grid.innerHTML='';m
  b.innerHTML=`<img src="${arte(f)}" alt=""><div><b>${f.n}. ${f.cidade} — ${f.uf}</b>${f.capital?'<br><span class="cap">★ CAPITAL</span>':''}<br><small>${prog.done.includes(f.n)?'✅ concluída':(f.n>prog.unlocked?'🔒 bloqueada':'▶ jogar')}</small></div>`;
  b.onclick=()=>{if(f.n<=prog.unlocked)start(f)};grid.appendChild(b)});window.scrollTo(0,0)}
 // --- plataforma ---
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let VW=960;function fitCanvas(){VW=innerHeight>innerWidth?(innerWidth<760?600:960):Math.max(760,Math.min(1500,Math.round(540*innerWidth/innerHeight)));if(cv.width!==VW)cv.width=VW}addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));fitCanvas();let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0,phaseMode='foot',obstacles=[],enemyShots=[],frameNo=0,modeBanner='',modeBannerT=0,evilHerdDone=false,mgCooldown=0;const FRASES=['Abaixo o movimento!','O Sul não pode se separar!','Somos contra!','Não à separação!','Fora, separatistas!','Contra o Sul!'];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let VW=960;function fitCanvas(){VW=innerHeight>innerWidth?(innerWidth<760?600:960):Math.max(760,Math.min(1500,Math.round(540*innerWidth/innerHeight)));if(cv.width!==VW)cv.width=VW}addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));fitCanvas();let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,bombCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0,phaseMode='foot',obstacles=[],enemyShots=[],frameNo=0,modeBanner='',modeBannerT=0,evilHerdDone=false,mgCooldown=0;
+const WORLD_W=7200,FLAG_X=6880; // fases longas: 2-3 minutos com obstaculos e viloes
+const FRASES=['Abaixo o movimento!','O Sul não pode se separar!','Somos contra!','Não à separação!','Fora, separatistas!','Contra o Sul!'];
 // --- sistema de inimigos (militantes) v17 ---
 // CHARACTER_HEIGHT: altura visual do corpo (jogador e militantes), em px do canvas
 // interno (540 de altura) — ≈72px CSS num celular em paisagem.
@@ -230,13 +232,16 @@ function playerHitbox(){const p=player;if(!p)return{x:0,y:0,w:0,h:0};
  if(vehicle)return{x:p.x+p.w/2-72,y:p.y-6,w:144,h:CHARACTER_HEIGHT+12};
  return charHitbox(p.x+p.w/2,p.y+p.h)}const FRAMES={};for(const c in DATA.spr){FRAMES[c]={};for(const k in DATA.spr[c]){const v=DATA.spr[c][k];FRAMES[c][k]=Array.isArray(v)?v.map(s=>{const i=new Image();i.src=s;return i}):(()=>{const i=new Image();i.src=v;return i})()}}
 const AUX={};for(const k in DATA.aux){if(k=='signAnchors')continue;const v=DATA.aux[k];const mk=x=>{const i=new Image();i.src=x;return i};AUX[k]=Array.isArray(v)?v.map(x=>Array.isArray(x)?x.map(mk):mk(x)):mk(v)}
-function updateControls(){bF.style.display='';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';bT.style.display=(prog.tanks>0&&!vehicle)?'':'none';
- bG.style.display=phaseMode=='tank'?'':'none';bD.style.display=phaseMode=='tank'?'':'none';
- bF.innerHTML=phaseMode=='heli'?'<span class="ic">💣</span><span>Bomba</span>':phaseMode=='tank'?'<span class="ic">💥</span><span>Canhão</span>':'<span class="ic">★</span><span>Bandeira</span>';
+function updateControls(){bF.style.display='';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';
+ bT.style.display=(phaseMode=='heli'||(prog.tanks>0&&!vehicle))?'':'none';
+ bG.style.display=(phaseMode=='tank'||phaseMode=='heli')?'':'none';bD.style.display='';
+ bF.innerHTML=(phaseMode=='heli'||phaseMode=='tank')?'<span class="ic">💥</span><span>Canhão</span>':'<span class="ic">★</span><span>Bandeira</span>';
+ bT.innerHTML=phaseMode=='heli'?'<span class="ic">💣</span><span>Bomba</span>':'<span class="ic">🛡️</span><span>Blindado</span>';
+ bD.innerHTML=phaseMode=='tank'?'<span class="ic">⬇</span><span>Mirar ↓</span>':phaseMode=='heli'?'<span class="ic">⬇</span><span>Descer</span>':'<span class="ic">⬆</span><span>Mirar ↑</span>';
  bM.innerHTML='<span class="ic">🐂</span><span>Manada '+prog.herdEffect+'</span>';
  bJ.style.display='';bJ.innerHTML=phaseMode=='heli'?'<span class="ic">⬆</span><span>Subir</span>':phaseMode=='tank'?'<span class="ic">⬆</span><span>Mirar ↑</span>':'<span class="ic">⬆</span><span>Pular</span>'}
 // --- modos de fase por veículo: o item escolhido adapta a fase inteira ---
-const MODE_INFO={foot:{nome:'a pé',banner:'🚶 Fase a pé: 5 estrelas e o chefão da mega multidão!'},horse:{nome:'a cavalo',banner:'🐎 Fase a cavalo: salte as cercas — cuidado com a manada do mal!'},heli:{nome:'de helicóptero',banner:'🚁 Fase aérea: multidão, infantaria, artilharia, blindados, antiaéreas e o chefão Black Hawk no final!'},tank:{nome:'de blindado',banner:'🛡️ Fase de blindado: chefão de 5 blindados + multidão! ⬆⬇ miram, 🔫 metralhadora!'}};
+const MODE_INFO={foot:{nome:'a pé',banner:'🚶 Fase longa a pé: carreata, drones kamikaze e chefão da mega multidão!'},horse:{nome:'a cavalo',banner:'🐎 Fase longa a cavalo: salte as cercas — cuidado com a manada do mal e os drones!'},heli:{nome:'de helicóptero',banner:'🚁 Fase aérea longa: canhão + metralhadora + bomba contra drones, helicópteros e Flak 88!'},tank:{nome:'de blindado',banner:'🛡️ Fase longa de blindado: canhão e metralhadora ao mesmo tempo, p/ cima e p/ baixo!'}};
 function mkVillain(x,kind,extra){ // x = centro do personagem; pés em GROUND_Y
  extra=extra||{};const w=extra.w||HITBOX_W,h=extra.h||HITBOX_H;
  const v=Object.assign({x:x-w/2,y:GROUND_Y-h,w,h,dir:-1,min:x-80-w/2,max:x+80-w/2,alive:true,fleeing:false,
@@ -262,72 +267,91 @@ function spawnEnemies(count,kind,x0,x1,opts){
 function spawnMegaCrowd(x0,count,opts){ // mega multidão do chefão, placas em alturas alternadas
  for(let i=0;i<count;i++)villains.push(mkVillain(x0+i*96,'militant',Object.assign({dir:-1,min:x0+i*96-26,max:x0+i*96+26,vel:.55+((i*37)%50)/90,
   tipo:(i+cur.n)%8,placa:PLACAS[(i+cur.n)%PLACAS.length],placaCor:i%2,signDy:(i%2)*-34,frase:FRASES[(i+cur.n)%FRASES.length]},opts||{})))}
+function spawnDrone(x,y){villains.push(mkVillain(x,'drone',{y:y||150,w:54,h:36,baseY:y||150,dir:-1,min:-300,max:WORLD_W+300,vel:2.7,hp:1,score:15,frase:'Drone kamikaze!'}))}
+function spawnCarreata(x,escort){ // carreata: carro de som + carros, protegida militarmente
+ villains.push(mkVillain(x,'soundTruck',{y:352,w:250,h:118,dir:-1,min:x-520,max:x+520,vel:.5,hp:5,score:50,frase:'Carro de som contra o Sul!'}));
+ villains.push(mkVillain(x-330,'convoyCar',{y:398,w:170,h:72,dir:-1,min:x-850,max:x+190,vel:.5,hp:3,score:25,frase:'Carreata contra o Sul!'}));
+ villains.push(mkVillain(x+350,'convoyCar',{y:398,w:170,h:72,dir:-1,min:x-170,max:x+870,vel:.5,hp:3,score:25,frase:'Carreata contra o Sul!'}));
+ [x-560,x+580].forEach(sx=>villains.push(mkVillain(sx,'soldier',{dir:-1,min:sx-60,max:sx+60,vel:.8,frase:'Proteção militar da carreata!',shootCd:80+Math.random()*60,score:15})));
+ if(escort=='tank')villains.push(mkVillain(x+760,'enemyTank',{y:350,w:210,h:120,dir:-1,min:x+560,max:x+980,vel:.7,frase:'Blindado protegendo a carreata!',hp:3,shootCd:90,score:30}));
+ spawnMegaCrowd(x-180,3)}
 function spawnBoss(){ // chefão agressivo: líder da mega multidão, avança contra o jogador
- villains.push(mkVillain(2320,'boss',{w:56,h:104,dir:-1,min:1980,max:2420,vel:1.5,hp:cur.capital?10:8,score:60,boss:true,
+ villains.push(mkVillain(6520,'boss',{w:56,h:104,dir:-1,min:6120,max:6780,vel:1.5,hp:cur.capital?10:8,score:60,boss:true,
   placa:'NÃO PASSARÁ!',placaCor:1,frase:'Mega multidão, avancem! Não passarão!'}));
- spawnMegaCrowd(1960,5)}
+ spawnMegaCrowd(6060,6)}
 function setupPhaseMode(preserveStars){
  phaseMode=vehicle||'foot';obstacles=[];enemyShots=[];villains=[];flags=[];rockets=[];blasts=[];herd=null;evilHerdDone=false;
  const gotIdx=preserveStars?stars.filter(s=>s.got).map(s=>s.idx):[];
- const ground={x:0,y:GROUND_Y,w:2600,h:70};plats=[ground];
+ const ground={x:0,y:GROUND_Y,w:WORLD_W,h:70};plats=[ground];
  if(phaseMode=='heli'){
-  // fase aérea v21: NENHUMA plataforma nem barrinha (plats vazio, sem linha
-  // tracejada nem nuvens desenhadas); voo livre bombardeando uma multidão
-  // GRANDE, com infantaria, artilharia, morteiros, blindados e baterias
-  // antiaéreas atirando para cima, helicópteros inimigos no caminho e, no
-  // final da fase, o chefão Black Hawk americano (só ele bloqueia a bandeira)
+  // fase aérea longa: NENHUMA plataforma/barrinha; voo estabilizado (hover),
+  // canhão + metralhadora contra helicópteros/drones, bomba na multidão,
+  // infantaria/artilharia/morteiros/blindados/Flak 88, carreata protegida
+  // e chefão Black Hawk no final (só ele bloqueia a bandeira)
   plats=[];
-  stars=[{x:420,y:200},{x:860,y:140},{x:1300,y:220},{x:1740,y:150},{x:2180,y:215}];
-  [430,900,1370,1740].forEach(x=>spawnMegaCrowd(x,5)); // 20 militantes ao longo da fase
-  spawnMegaCrowd(1980,6); // mega multidão embaixo do Black Hawk
-  [650,1120,1590,2050].forEach(x=>villains.push(mkVillain(x,'soldier',{dir:-1,min:x,max:x,vel:0,frase:'Infantaria, fogo para cima!',shootCd:70+Math.random()*70,score:15})));
-  [800,1500].forEach(x=>villains.push(mkVillain(x,'artillery',{w:120,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Artilharia, fogo!',shootCd:110+Math.random()*60,score:20,hp:2})));
-  [560,1300,1900].forEach(x=>villains.push(mkVillain(x,'mortar',{w:90,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Morteiro, fogo!',shootCd:90+Math.random()*60,score:20,hp:2})));
-  [980,1720].forEach(x=>villains.push(mkVillain(x,'enemyTank',{y:350,w:210,h:120,dir:-1,min:x-130,max:x+130,vel:.7,frase:'Blindado atirando no helicóptero!',hp:3,shootCd:100+Math.random()*50,score:30})));
-  [1180,1830].forEach(x=>villains.push(mkVillain(x,'aa',{w:90,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Bateria antiaérea!',shootCd:55+Math.random()*40,score:20,hp:2})));
-  [1250,1780].forEach((x,i)=>villains.push(mkVillain(x,'enemyHeli',{y:110+i*60,w:210,h:95,baseY:110+i*60,dir:-1,min:x-430,max:x+300,vel:1.9,frase:'Força aérea atacando!',hp:3,shootCd:80+i*40,score:40})));
-  villains.push(mkVillain(2300,'blackHawk',{y:175,w:270,h:112,baseY:175,dir:-1,min:1990,max:2440,vel:1.7,frase:'👑 Chefão Black Hawk!',hp:6,shootCd:65,score:80,boss:true,leader:true}));
+  stars=[{x:900,y:200},{x:2200,y:140},{x:3500,y:220},{x:4800,y:150},{x:6000,y:215}];
+  [700,1700,2700,3700,4700,5700].forEach(x=>spawnMegaCrowd(x,5)); // 30 militantes
+  spawnMegaCrowd(6120,6); // mega multidão embaixo do Black Hawk
+  spawnCarreata(3300,'tank');
+  [650,1500,2400,4300,5200,6000].forEach(x=>villains.push(mkVillain(x,'soldier',{dir:-1,min:x,max:x,vel:0,frase:'Infantaria, fogo para cima!',shootCd:70+Math.random()*70,score:15})));
+  [1100,3000,5000].forEach(x=>villains.push(mkVillain(x,'artillery',{w:120,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Artilharia, fogo!',shootCd:110+Math.random()*60,score:20,hp:2})));
+  [850,2100,4100,5600].forEach(x=>villains.push(mkVillain(x,'mortar',{w:90,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Morteiro, fogo!',shootCd:90+Math.random()*60,score:20,hp:2})));
+  [1400,3200,5400].forEach(x=>villains.push(mkVillain(x,'enemyTank',{y:350,w:210,h:120,dir:-1,min:x-160,max:x+160,vel:.7,frase:'Blindado atirando no helicóptero!',hp:3,shootCd:100+Math.random()*50,score:30})));
+  [1800,3800,5800].forEach(x=>villains.push(mkVillain(x,'aa',{w:90,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Flak 88, fogo!',shootCd:55+Math.random()*40,score:20,hp:2})));
+  [1600,2900,4400,5700].forEach((x,i)=>villains.push(mkVillain(x,'enemyHeli',{y:105+(i%2)*70,w:210,h:95,baseY:105+(i%2)*70,dir:-1,min:x-650,max:x+450,vel:1.9,frase:'Força aérea atacando!',hp:3,shootCd:80+i*35,score:40})));
+  [1200,2000,2800,3600,4500,5300,6000,6350].forEach((x,i)=>spawnDrone(x,120+(i%3)*55));
+  villains.push(mkVillain(6520,'blackHawk',{y:175,w:270,h:112,baseY:175,dir:-1,min:6120,max:6800,vel:1.7,frase:'👑 Chefão Black Hawk!',hp:6,shootCd:65,score:80,boss:true,leader:true}));
  }else if(phaseMode=='tank'){
-  // campo de batalha; estrelas À ALTURA DO BLINDADO; chefão = 5 blindados + multidão
-  obstacles=[760,1320,1900].map(x=>({x,y:424,w:118,h:46,kind:'barricade',broken:false}));
-  stars=[{x:420,y:402},{x:860,y:388},{x:1300,y:402},{x:1740,y:388},{x:2180,y:402}];
-  spawnEnemies(5,'militant',560,1760);
-  [800,1460].forEach(x=>villains.push(mkVillain(x,'soldier',{})));
-  [1080,1720].forEach(x=>villains.push(mkVillain(x,'artillery',{w:120,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Artilharia, fogo!',shootCd:120+Math.random()*70,score:20})));
-  villains.push(mkVillain(1280,'enemyHeli',{y:120,w:210,h:95,baseY:120,dir:-1,min:760,max:1780,vel:1.9,frase:'Força aérea!',hp:3,shootCd:90,score:30}));
-  spawnMegaCrowd(1920,4);
-  [1980,2140,2300,2460].forEach((x,i)=>villains.push(mkVillain(x,'enemyTank',{y:350,w:210,h:120,dir:-1,min:x-190,max:x+90,vel:.8,frase:'Esquadrão blindado!',hp:3,shootCd:95+i*35,score:30,boss:true})));
-  villains.push(mkVillain(2620,'enemyTank',{y:342,w:240,h:128,dir:-1,min:2280,max:2620,vel:.95,frase:'👑 Chefão blindado!',hp:7,shootCd:80,score:70,boss:true,leader:true}));
+  // campo de batalha longo; estrelas À ALTURA DO BLINDADO; vários helicópteros,
+  // drones kamikaze, Flak 88, carreata protegida; chefão = 5 blindados + multidão
+  obstacles=[900,1800,2700,3600,4500,5400].map(x=>({x,y:424,w:118,h:46,kind:'barricade',broken:false}));
+  stars=[{x:900,y:402},{x:2200,y:388},{x:3500,y:402},{x:4800,y:388},{x:6000,y:402}];
+  spawnEnemies(12,'militant',700,5600);
+  spawnCarreata(3300,'tank');
+  [1100,2400,4200,5300].forEach(x=>villains.push(mkVillain(x,'soldier',{dir:-1,min:x-70,max:x+70,vel:.8,frase:'Infantaria, fogo!',shootCd:90+Math.random()*70,score:15})));
+  [1600,3100,4900].forEach(x=>villains.push(mkVillain(x,'artillery',{w:120,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Artilharia, fogo!',shootCd:120+Math.random()*70,score:20,hp:2})));
+  [2100,4600].forEach(x=>villains.push(mkVillain(x,'aa',{w:90,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Flak 88, fogo!',shootCd:60+Math.random()*40,score:20,hp:2})));
+  [1900,3800,5500].forEach((x,i)=>villains.push(mkVillain(x,'enemyHeli',{y:110+(i%2)*55,w:210,h:95,baseY:110+(i%2)*55,dir:-1,min:x-800,max:x+650,vel:1.9,frase:'Força aérea!',hp:3,shootCd:85+i*30,score:40})));
+  [1300,2300,3200,4100,5000,5800].forEach((x,i)=>spawnDrone(x,130+(i%3)*50));
+  spawnMegaCrowd(5920,5);
+  [5980,6220,6460,6700].forEach((x,i)=>villains.push(mkVillain(x,'enemyTank',{y:350,w:210,h:120,dir:-1,min:x-200,max:x+110,vel:.8,frase:'Esquadrão blindado!',hp:3,shootCd:95+i*35,score:30,boss:true})));
+  villains.push(mkVillain(6940,'enemyTank',{y:342,w:240,h:128,dir:-1,min:6520,max:6940,vel:.95,frase:'👑 Chefão blindado!',hp:7,shootCd:80,score:70,boss:true,leader:true}));
  }else if(phaseMode=='horse'){
-  obstacles=[620,980,1360,1740,2100].map((x,i)=>({x,y:i%2?420:408,w:96,h:i%2?50:62,kind:i%2?'log':'fence',broken:false}));
-  plats.push({x:2380,y:380,w:220,h:22});
-  stars=[{x:420,y:300},{x:860,y:262},{x:1300,y:300},{x:1740,y:262},{x:2180,y:300}];
-  spawnEnemies(5,'militant',560,1760);spawnBoss(); // + manada do mal no caminho (loop)
+  obstacles=[800,1500,2200,2900,3600,4300,5000,5650].map((x,i)=>({x,y:i%2?420:408,w:96,h:i%2?50:62,kind:i%2?'log':'fence',broken:false}));
+  plats.push({x:FLAG_X-500,y:380,w:220,h:22});
+  stars=[{x:900,y:300},{x:2200,y:262},{x:3500,y:300},{x:4800,y:262},{x:6000,y:300}];
+  spawnEnemies(12,'militant',700,5600);
+  spawnCarreata(3300,'');
+  [2000,4200,5600].forEach((x,i)=>spawnDrone(x,150+i*40));
+  spawnBoss(); // + manada do mal no caminho (loop)
  }else{
   const tipo=cur.n%5;
-  if(tipo==0){for(let i=0;i<8;i++)plats.push({x:300+i*265,y:410-(i%4)*55,w:170,h:22})}
-  else if(tipo==1){for(let i=0;i<6;i++)plats.push({x:320+i*360,y:360-((i*83)%150),w:250,h:22})}
-  else if(tipo==2){for(let i=0;i<10;i++)plats.push({x:280+i*215,y:300+((i*97)%150),w:125,h:22})}
-  else if(tipo==3){for(let i=0;i<8;i++)plats.push({x:300+i*260,y:i%2?250:400,w:180,h:22})}
-  else{let x=260;for(let i=0;i<9;i++){const w=150+((cur.n*37+i*53)%110),y=395-((i*67+cur.n*29)%190);plats.push({x,y,w,h:22});x+=w+95+((i*41)%70)}}
-  plats.push({x:2380,y:380,w:220,h:22});
+  if(tipo==0){for(let i=0;i<20;i++)plats.push({x:350+i*330,y:410-(i%4)*55,w:180,h:22})}
+  else if(tipo==1){for(let i=0;i<16;i++)plats.push({x:380+i*420,y:360-((i*83)%150),w:260,h:22})}
+  else if(tipo==2){for(let i=0;i<24;i++)plats.push({x:330+i*275,y:300+((i*97)%150),w:135,h:22})}
+  else if(tipo==3){for(let i=0;i<20;i++)plats.push({x:350+i*330,y:i%2?250:400,w:190,h:22})}
+  else{let x=320;for(let i=0;i<20;i++){const w=160+((cur.n*37+i*53)%120),y=395-((i*67+cur.n*29)%190);plats.push({x,y,w,h:22});x+=w+130+((i*41)%80)}}
+  plats.push({x:FLAG_X-500,y:380,w:220,h:22});
   const sy=[250,180,240,210,280][tipo];
-  stars=[{x:420,y:sy},{x:860,y:sy-55},{x:1300,y:sy-10},{x:1740,y:sy-55},{x:2180,y:sy}];
-  spawnEnemies(5,'militant',560,1760);spawnBoss();
+  stars=[{x:900,y:sy},{x:2200,y:sy-55},{x:3500,y:sy-10},{x:4800,y:sy-55},{x:6000,y:sy}];
+  spawnEnemies(14,'militant',700,5600);
+  spawnCarreata(3300,'');
+  [1800,3600,5200].forEach((x,i)=>spawnDrone(x,140+i*45));
+  spawnBoss();
  }
  stars=stars.map((s,i)=>({...s,got:gotIdx.includes(i),idx:i}));
  modeBanner=MODE_INFO[phaseMode].banner;modeBannerT=260;updateControls();
 }
 function hitVillain(v,dir,frase,dmg){
  if(!v.alive||v.fleeing)return false;dmg=dmg||1;
- if((v.kind=='boss'||v.kind=='mortar'||v.kind=='aa'||v.kind=='artillery'||v.kind=='evilBull')&&v.hp>dmg){v.hp-=dmg;v.frase='Ai! Faltam '+v.hp+'!';if(v.kind=='boss')v.dir=dir;return true}
- if((v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk')&&v.hp>dmg){v.hp-=dmg;v.frase='Atingido! ('+v.hp+')';blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});return true}
- if(v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'){v.alive=false;prog.points+=v.score;saveProg();blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});showToast=v.kind=='blackHawk'?'👑💥 CHEFÃO BLACK HAWK DERRUBADO! +80 pontos':(v.kind=='enemyTank'?'💥 Blindado inimigo destruído! +'+v.score:'💥 Força aérea derrubada! +'+v.score);setTimeout(()=>showToast='',2800);return true}
+ if((v.kind=='boss'||v.kind=='mortar'||v.kind=='aa'||v.kind=='artillery'||v.kind=='evilBull'||v.kind=='soundTruck'||v.kind=='convoyCar')&&v.hp>dmg){v.hp-=dmg;v.frase='Ai! Faltam '+v.hp+'!';if(v.kind=='boss')v.dir=dir;return true}
+ if((v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'||v.kind=='drone')&&v.hp>dmg){v.hp-=dmg;v.frase='Atingido! ('+v.hp+')';blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});return true}
+ if(v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'||v.kind=='drone'||v.kind=='soundTruck'||v.kind=='convoyCar'){v.alive=false;prog.points+=v.score;saveProg();blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});showToast=v.kind=='blackHawk'?'👑💥 CHEFÃO BLACK HAWK DERRUBADO! +80 pontos':v.kind=='drone'?'💥 Drone kamikaze derrubado! +15':v.kind=='soundTruck'?'💥 Carro de som da carreata parado! +50':v.kind=='convoyCar'?'💥 Carro da carreata parado! +25':(v.kind=='enemyTank'?'💥 Blindado inimigo destruído! +'+v.score:'💥 Força aérea derrubada! +'+v.score);setTimeout(()=>showToast='',2800);return true}
  v.fleeing=true;v.dir=dir;v.frase=v.kind=='boss'?'O Sul venceu! Fugi!':(frase||'Ai! A bandeira do Sul!');prog.points+=v.score||10;saveProg();if(v.kind=='boss'){showToast='👑 Chefão derrotado! +'+(v.score||50)+' pontos';setTimeout(()=>showToast='',2800)}return true;
 }
-function explodeAt(x,y,r,dir,frase){
+function explodeAt(x,y,r,dir,frase,dmg){
  blasts.push({x,y,t:0,face:dir});
- villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.hypot(villainCenter(v)-x,v.y+v.h/2-y)<r+(v.w>100?70:0))hitVillain(v,dir,frase||'Basta de Brasília!',1)});
+ villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.hypot(villainCenter(v)-x,v.y+v.h/2-y)<r+(v.w>100?80:0))hitVillain(v,dir,frase||'Basta de Brasília!',dmg||1)});
  for(let i=0;i<10;i++)dust.push({x:x+(Math.random()-.5)*70,y:y+(Math.random()-.5)*36,vx:(Math.random()-.5)*3,vy:-Math.random()*2.2,r:5+Math.random()*9,a:.55});
 }
 function damagePlayer(fromX){
@@ -339,7 +363,7 @@ function enemyShoot(v,spread){
  const p=player,tx=p.x+p.w/2,ty=p.y+(phaseMode=='heli'?45:CHARACTER_HEIGHT/2),sx=v.x+v.w/2,sy=v.y+(v.kind=='artillery'||v.kind=='mortar'?26:v.kind=='aa'?18:v.kind=='enemyTank'?34:(v.kind=='enemyHeli'||v.kind=='blackHawk')?72:34);
  const dx=tx-sx,dy=ty-sy,d=Math.max(1,Math.hypot(dx,dy));
  if(v.kind=='artillery'||v.kind=='mortar'){const t=v.kind=='mortar'?52:58;enemyShots.push({x:sx,y:sy,vx:dx/t,vy:(dy-.5*.34*t*t)/t,g:.34,kind:'shell',life:110})}
- else{const sp=v.kind=='enemyTank'?7.2:v.kind=='enemyHeli'?6.4:v.kind=='blackHawk'?7.4:v.kind=='aa'?8.6:6;enemyShots.push({x:sx,y:sy,vx:dx/d*sp,vy:dy/d*sp+(spread||0),g:v.kind=='soldier'?.015:0,kind:'bullet',life:130})}
+ else{const sp=v.kind=='enemyTank'?7.2:v.kind=='enemyHeli'?6.4:v.kind=='blackHawk'?7.4:v.kind=='aa'?9.2:6;enemyShots.push({x:sx,y:sy,vx:dx/d*sp,vy:dy/d*sp+(spread||0),g:v.kind=='soldier'?.015:0,kind:'bullet',life:130})}
 }
 function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();game.classList.remove('hidden');game.style.display='block';document.body.classList.add('playing');fitCanvas();
  gTitle.textContent=`Fase ${f.n} — ${f.cidade} (${f.uf})${f.capital?' ★ Capital':''}`;gFact.innerHTML='<b>Guia do Sul:</b> '+f.fato+'<br><small>'+GUIA[(f.n-1)%GUIA.length]+'</small>';
@@ -372,15 +396,30 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  // passo fixo de 60Hz: em tela de 120Hz o jogo NÃO roda em dobro
  if(ts){accMs+=Math.min(100,ts-(lastTs||ts));lastTs=ts;if(accMs<16.7)return;accMs%=16.7}const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;
  const L=keys.ArrowLeft||keys.a||keys.btnL,R=keys.ArrowRight||keys.d||keys.btnR,J=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ,THROW=keys.f||keys.x||keys.btnF;
+ if(L&&!R)p.face=-1;else if(R&&!L)p.face=1; // virar p/ tras na hora: atira p/ tras
  const AIM_UP=phaseMode=='tank'&&(keys.ArrowUp||keys.w||keys.btnJ),AIM_DOWN=phaseMode=='tank'&&(keys.ArrowDown||keys.s||keys.btnD);
+ const AIM_UP_FOOT=(phaseMode=='foot'||phaseMode=='horse')&&(keys.btnD||keys.shift||keys.Shift);
+ const HELI_DOWN=phaseMode=='heli'&&(keys.ArrowDown||keys.s||keys.btnD);
  ['1','2','3'].forEach(n=>{if(keys[n]&&prog.herdEffect!=+n){prog.herdEffect=+n;saveProg();updateControls();showToast='🐂 Efeito de manada: '+({1:'1 Gaudério',2:'2 Cerco',3:'3 Relâmpago'})[n];setTimeout(()=>showToast='',1600)}});
- if(mgCooldown>0)mgCooldown--;
- if(phaseMode=='tank'&&(keys.g||keys.btnG)&&mgCooldown<=0){mgCooldown=7;const ay=AIM_UP?-5.4:AIM_DOWN?3.4:-.5;flags.push({kind:'mg',x:p.x+31+p.face*104,y:p.y+16,vx:p.face*19,vy:ay,rot:0,face:p.face,life:70})} 
+ if(mgCooldown>0)mgCooldown--;if(bombCooldown>0)bombCooldown--;
+ // metralhadora INDEPENDENTE do canhao: os dois atiram AO MESMO TEMPO
+ if((phaseMode=='tank'||phaseMode=='heli')&&(keys.g||keys.btnG)&&mgCooldown<=0){mgCooldown=6;
+  if(phaseMode=='tank'){const ay=AIM_UP?-6.4:AIM_DOWN?3.8:-.4;flags.push({kind:'mg',x:p.x+31+p.face*112,y:p.y+8,vx:p.face*20,vy:ay,rot:0,face:p.face,life:75})}
+  else flags.push({kind:'mg',x:p.x+31+p.face*128,y:p.y+46,vx:p.face*21,vy:J?-2.2:HELI_DOWN?2.2:0,rot:0,face:p.face,life:75})}
+ // bomba do helicoptero (botao Bomba / V): separada do canhao e da metralhadora
+ const BOMB=phaseMode=='heli'&&(keys.v||keys.h||keys.btnT);
+ if(BOMB&&!p.bombHeld&&bombCooldown<=0){flags.push({kind:'bomb',x:p.x+31+p.face*24,y:p.y+CHARACTER_HEIGHT-2,vx:p.vx*.75+p.face*2.0,vy:1.2,rot:0,face:p.face,life:150});bombCooldown=24}
+ p.bombHeld=!!BOMB;
  if(flagCooldown>0)flagCooldown--;
  if(THROW&&!p.throwHeld&&flagCooldown<=0){
-  if(phaseMode=='heli'){flags.push({kind:'bomb',x:p.x+31+p.face*30,y:p.y+CHARACTER_HEIGHT-4,vx:p.vx*.75+p.face*2.2,vy:1.2,rot:0,face:p.face,life:150});flagCooldown=26}
-  else if(phaseMode=='tank'){const vy=AIM_UP?-7.2:AIM_DOWN?3.2:-.4;flags.push({kind:'shell',x:p.x+31+p.face*118,y:p.y+24,vx:p.face*16,vy,rot:0,face:p.face,life:100});flagCooldown=30;blasts.push({x:p.x+31+p.face*132,y:p.y+24,t:18,face:p.face})}
-  else if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();flags.push({kind:'flag',x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});flagCooldown=16;updateControls()}
+  if(phaseMode=='heli'){const ang=J?-.16:HELI_DOWN?.16:0;flags.push({kind:'shell',x:p.x+31+p.face*132,y:p.y+50,vx:p.face*Math.cos(ang)*18,vy:Math.sin(ang)*18,rot:0,face:p.face,life:85});flagCooldown=22;blasts.push({x:p.x+31+p.face*146,y:p.y+50,t:18,face:p.face})}
+  else if(phaseMode=='tank'){const ang=AIM_UP?-.62:AIM_DOWN?.34:-.05; // torreta sobe de verdade: acerta helicoptero/drone
+   flags.push({kind:'shell',x:p.x+31+p.face*(96+Math.cos(ang)*34),y:p.y+16+Math.sin(ang)*34,vx:p.face*Math.cos(ang)*18.5,vy:Math.sin(ang)*18.5,rot:0,face:p.face,life:90});
+   flagCooldown=26;blasts.push({x:p.x+31+p.face*140,y:p.y+16+Math.sin(ang)*44,t:18,face:p.face})}
+  else if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();
+   flags.push(AIM_UP_FOOT?{kind:'flag',x:p.x+31+p.face*30,y:p.y+8,vx:p.face*7.5,vy:-10.5,rot:0,face:p.face,life:95}
+                         :{kind:'flag',x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});
+   flagCooldown=16;updateControls()}
   else{showToast='Bandeiras acabaram nesta fase: compre extras na Loja do Sul ou reinicie a fase para voltar com 30.';setTimeout(()=>showToast='',2600);flagCooldown=20}}p.throwHeld=!!THROW;
  const HERD=keys.m||keys.btnM;
  if(HERD&&!p.herdHeld&&!herd){if(prog.horseOwned&&prog.herds>0){prog.herds--;saveProg();updateControls();const fx=prog.herdEffect||1;
@@ -391,16 +430,16 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  if(TANK&&!p.tankHeld){if(!vehicle&&prog.tanks>0){prog.tanks--;saveProg();vehicle='tank';riding=true;setupPhaseMode(true);p.y=360;p.vy=0;showToast='🛡️ Blindado ativado! A fase virou campo de batalha: Basta de Brasília!';updateControls()}else if(!vehicle){showToast='Sem blindado: compre na Loja do Sul por 120 pontos.';setTimeout(()=>showToast='',2600)}}
  p.tankHeld=!!TANK;
  const BAZ=keys.b||keys.btnB;
- if(BAZ&&!p.bazHeld){if(prog.shots>0){prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*58,y:p.y+28-(vehicle?70:0),vx:p.face*15,face:p.face,life:110})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
+ if(BAZ&&!p.bazHeld){if(prog.shots>0){prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*52,y:p.y+28-(vehicle=='horse'?84:vehicle?70:0),vx:p.face*(AIM_UP_FOOT?8.5:15),vy:AIM_UP_FOOT?-9.5:0,face:p.face,life:120})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
  p.bazHeld=!!BAZ;if(bazookaFx>0)bazookaFx--;
- const alvo=(L?-1:R?1:0)*(vehicle=='heli'?5.8:vehicle=='tank'?4.4:vehicle=='horse'?5.6:3.4);
+ const alvo=(L?-1:R?1:0)*(vehicle=='heli'?5.4:vehicle=='tank'?4.2:vehicle=='horse'?5.4:3.4);
  p.vx+=(alvo-p.vx)*(vehicle=='heli'?.07:p.ground?.28:.12); // helicóptero: aceleração suaveif(Math.abs(p.vx)<.05&&!alvo)p.vx=0;if(alvo)p.face=Math.sign(alvo);
  if(p.ground)coyote=7;else if(coyote>0)coyote--;
  if(J&&!p.jumpHeld)jumpBuf=8;else if(jumpBuf>0)jumpBuf--;p.jumpHeld=!!J;
- if(vehicle=='heli'){p.vy+=((J?-4.4:2.6)-p.vy)*.07;p.ground=false} // sobe/desce macio, sem tremer
+ if(vehicle=='heli'){const _up=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ;p.vy+=((_up?-4.2:HELI_DOWN?3.4:0)-p.vy)*(_up||HELI_DOWN?.09:.28);p.ground=false} // ESTABILIZADO: segurar sobe, soltar flutua (hover), Descer desce — sem tremer nem cair sozinho
  else{if(vehicle!='tank'&&jumpBuf>0&&(p.ground||coyote>0)){p.vy=vehicle=='horse'?-15.5:-14;p.ground=false;coyote=0;jumpBuf=0}
  if(!J&&p.vy<-5)p.vy+=.55; // pulo curto soltando o botão
- p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(10,Math.min(2540,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(58,Math.min(335,p.y));p.ground=false;
+ p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(10,Math.min(WORLD_W-60,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(58,Math.min(335,p.y));p.ground=false;
  if(vehicle!='heli')plats.forEach(pl=>{if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=pl.y&&p.y+p.h<=pl.y+34&&p.vy>=0){p.y=pl.y-p.h;p.vy=0;p.ground=true}});
  // obstáculos do modo: cavalo salta cercas; blindado esmaga barricadas
  obstacles.forEach(o=>{if(o.broken)return;const overlap=p.x+p.w>o.x+8&&p.x<o.x+o.w-8&&p.y+p.h>o.y+16;
@@ -409,36 +448,43 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  if(p.ground&&!p.wasGround)p.squash=1;p.wasGround=p.ground;if(p.squash>0)p.squash=Math.max(0,p.squash-.12);p.dist+=Math.abs(p.vx);
  if(p.y>560){p.x=Math.max(10,p.x-260);p.y=300;p.vy=0}
  stars.forEach(s=>{if(!s.got&&Math.abs(p.x+31-s.x)<(phaseMode=='foot'?52:86)&&Math.abs(p.y+CHARACTER_HEIGHT/2-s.y)<(phaseMode=='foot'?70:105)){s.got=true;prog.points+=5;saveProg();showInfo(s.idx)}});
- flags.forEach(fl=>{fl.x+=fl.vx;fl.vy+=fl.kind=='bomb'?.34:fl.kind=='shell'?.035:fl.kind=='mg'?.012:.20;fl.y+=fl.vy;fl.rot+=fl.face*(fl.kind=='bomb'?.05:.14);fl.life--;
+ flags.forEach(fl=>{fl.x+=fl.vx;fl.vy+=fl.kind=='bomb'?.34:fl.kind=='shell'?.008:fl.kind=='mg'?.004:.20;fl.y+=fl.vy;fl.rot+=fl.face*(fl.kind=='bomb'?.05:.14);fl.life--;
   if(fl.kind=='bomb'||fl.kind=='shell'){
-   const hit=villains.some(v=>v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+v.w/2))<v.w/2+24&&fl.y>v.y-16&&fl.y<v.y+v.h+16);
-   if(hit||fl.y>=466||fl.life<=0){explodeAt(fl.x,Math.min(fl.y,466),fl.kind=='bomb'?185:165,fl.face,fl.kind=='bomb'?'Ai! Bombardeio do Sul!':'Basta de Brasília!');fl.dead=true}
-  }else if(fl.kind=='mg'){villains.forEach(v=>{const b=villainBox(v);if(!fl.dead&&v.alive&&!v.fleeing&&fl.x>b.x-10&&fl.x<b.x+b.w+10&&fl.y>b.y-14&&fl.y<b.y+b.h+8){hitVillain(v,fl.face,'Basta de Brasília!',1);fl.dead=true}});if(fl.y>=468)fl.dead=true}
+   // impacto direto generoso, inclusive em helicoptero/drone no alto
+   const hitV=villains.find(v=>v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+v.w/2))<v.w/2+34&&fl.y>v.y-34&&fl.y<v.y+v.h+30);
+   if(hitV||fl.y>=466||fl.life<=0){const air=hitV&&(hitV.kind=='enemyHeli'||hitV.kind=='blackHawk'||hitV.kind=='drone');
+    explodeAt(fl.x,Math.min(fl.y,466),fl.kind=='bomb'?185:170,fl.face,fl.kind=='bomb'?'Ai! Bombardeio do Sul!':'Basta de Brasília!',air?2:1);fl.dead=true}
+  }else if(fl.kind=='mg'){villains.forEach(v=>{const b=villainBox(v);if(!fl.dead&&v.alive&&!v.fleeing&&fl.x>b.x-14&&fl.x<b.x+b.w+14&&fl.y>b.y-20&&fl.y<b.y+b.h+14){hitVillain(v,fl.face,'Basta de Brasília!',1);fl.dead=true}});if(fl.y>=468||fl.y<20)fl.dead=true}
   else villains.forEach(v=>{const b=villainBox(v);if(v.alive&&!v.fleeing&&fl.x>b.x-18&&fl.x<b.x+b.w+18&&fl.y>b.y-40&&fl.y<b.y+b.h+10){hitVillain(v,fl.face,'Ai! A bandeira do Sul!',1);fl.dead=true}})});
- flags=flags.filter(fl=>!fl.dead&&fl.life>0&&fl.y<560&&fl.x>-120&&fl.x<2850);
+ flags=flags.filter(fl=>!fl.dead&&fl.life>0&&fl.y<560&&fl.x>-200&&fl.x<WORLD_W+400);
  // tiros inimigos (infantaria, artilharia, blindado e força aérea)
  enemyShots.forEach(sh=>{sh.x+=sh.vx;sh.vy+=sh.g||0;sh.y+=sh.vy;sh.life--;
   const phb=playerHitbox();if(sh.x>phb.x-4&&sh.x<phb.x+phb.w+4&&sh.y>phb.y-4&&sh.y<phb.y+phb.h+4){damagePlayer(sh.x);sh.dead=true}
   if(sh.y>=468){if(sh.kind=='shell')blasts.push({x:sh.x,y:466,t:0,face:1});sh.dead=true}});
- enemyShots=enemyShots.filter(sh=>!sh.dead&&sh.life>0&&sh.x>-160&&sh.x<2850&&sh.y<560);
- rockets.forEach(r=>{r.x+=r.vx;r.life--;if(Math.random()<.8)dust.push({x:r.x-r.face*55,y:r.y+8,vx:-r.face*1.4,vy:(Math.random()-.5)*.8,r:5+Math.random()*7,a:.5});
+ enemyShots=enemyShots.filter(sh=>!sh.dead&&sh.life>0&&sh.x>-200&&sh.x<WORLD_W+400&&sh.y<560);
+ rockets.forEach(r=>{r.x+=r.vx;r.vy=(r.vy||0)+.10;r.y+=r.vy;r.life--;if(Math.random()<.8)dust.push({x:r.x-r.face*55,y:r.y+8,vx:-r.face*1.4,vy:(Math.random()-.5)*.8,r:5+Math.random()*7,a:.5});
   let hit=false;villains.forEach(v=>{const b=villainBox(v);if(v.alive&&!v.fleeing&&r.x>b.x-16&&r.x<b.x+b.w+16&&r.y>b.y-44&&r.y<b.y+b.h)hit=true});
-  if(hit||r.life<=0||r.x<0||r.x>2620){blasts.push({x:r.x,y:r.y,t:0,face:r.face});r.dead=true;
-   villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.abs(villainCenter(v)-r.x)<190)hitVillain(v,r.face,'Basta de Brasília!',1)})}});
+  if(hit||r.life<=0||r.x<-60||r.x>WORLD_W+200||r.y>=468){blasts.push({x:r.x,y:r.y,t:0,face:r.face});r.dead=true;
+   villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.hypot(villainCenter(v)-r.x,v.y+v.h/2-r.y)<200)hitVillain(v,r.face,'Basta de Brasília!',1)})}});
  rockets=rockets.filter(r=>!r.dead);blasts=blasts.filter(b=>b.t<42);blasts.forEach(b=>b.t++);
  if(herd){const spd=herd.type==3?13.5:8.5;herd.x+=spd;herd.dist+=spd;if(herd.type==2)herd.x2-=spd;
   if(Math.random()<.7)dust.push({x:herd.x+Math.random()*520,y:468,vx:-1-Math.random()*2,vy:-.4-Math.random(),r:5+Math.random()*9,a:.5});
-  villains.forEach(v=>{if(!v.alive||v.fleeing||v.kind=='enemyHeli'||v.kind=='blackHawk')return;const c=villainCenter(v);
+  villains.forEach(v=>{if(!v.alive||v.fleeing||v.kind=='enemyHeli'||v.kind=='blackHawk'||v.kind=='drone')return;const c=villainCenter(v);
    if(c<herd.x+560&&c>herd.x-60)hitVillain(v,1,'Ai! A manada do gaudério!',1);
    else if(herd.type==2&&c>herd.x2-560&&c<herd.x2+60)hitVillain(v,-1,'Ai! O cerco da manada!',1)});
-  if(herd.x>2850||(herd.type==2&&herd.x2<herd.x-400))herd=null}
+  if(herd.x>WORLD_W+500||(herd.type==2&&herd.x2<herd.x-400))herd=null}
  // manada do mal: a multidão manda bois contra o avatar a cavalo
- if(phaseMode=='horse'&&!evilHerdDone&&p.x>1350){evilHerdDone=true;showToast='🐂⚠️ A multidão mandou a MANADA DO MAL contra você!';setTimeout(()=>showToast='',2800);
-  for(let i=0;i<5;i++)villains.push(mkVillain(2380+i*190,'evilBull',{w:150,h:92,dir:-1,min:-400,max:3400,vel:4.6+i*.35,hp:2,score:15,frase:'Manada do mal!'}))}
+ if(phaseMode=='horse'&&!evilHerdDone&&p.x>3200){evilHerdDone=true;showToast='🐂⚠️ A multidão mandou a MANADA DO MAL contra você!';setTimeout(()=>showToast='',2800);
+  for(let i=0;i<5;i++)villains.push(mkVillain(p.x+1500+i*210,'evilBull',{w:150,h:92,dir:-1,min:-400,max:WORLD_W+600,vel:4.6+i*.35,hp:2,score:15,frase:'Manada do mal!'}))}
 
  villains.forEach(v=>{if(!v.alive)return;
-  if(v.fleeing){v.state='hit';v.x+=v.dir*5.2;v.dist+=5.2;if(v.x<-220||v.x>2820)v.alive=false;return}
-  if(v.kind=='artillery'||v.kind=='mortar'||v.kind=='aa'){v.state='idle'}
+  if(v.fleeing){v.state='hit';v.x+=v.dir*5.2;v.dist+=5.2;if(v.x<-300||v.x>WORLD_W+400)v.alive=false;return}
+  if(v.kind=='drone'){v.state='patrol';const tx=p.x+p.w/2,ty=p.y+36,dx=tx-(v.x+v.w/2),dy=ty-(v.y+v.h/2),d=Math.max(1,Math.hypot(dx,dy));
+   if(Math.abs(dx)<1050){v.x+=dx/d*v.vel;v.y+=dy/d*v.vel*.82+Math.sin(frameNo/9+v.ph*7)*.35;v.dir=dx<0?-1:1} // kamikaze: persegue o jogador
+   else{v.x+=v.dir*1.1;v.y=v.baseY+Math.sin(frameNo/40+v.ph*7)*7;if(v.x<v.min||v.x>v.max)v.dir*=-1}
+   v.dist+=v.vel}
+  else if(v.kind=='soundTruck'||v.kind=='convoyCar'){v.state='patrol';v.x+=v.dir*v.vel;v.dist+=v.vel;if(v.x<v.min||v.x>v.max)v.dir*=-1}
+  else if(v.kind=='artillery'||v.kind=='mortar'||v.kind=='aa'){v.state='idle'}
   else if(v.kind=='evilBull'){v.state='patrol';v.x-=v.vel;v.dist+=v.vel;if(v.x<-320)v.alive=false}
   else if(v.kind=='boss'&&Math.abs(p.x-v.x)<760){v.state='patrol';v.dir=p.x<v.x?-1:1;v.x+=v.dir*v.vel*1.35;v.dist+=v.vel*1.35;v.x=Math.max(v.min,Math.min(v.max,v.x))}
   else if(v.kind=='blackHawk'){v.state='patrol';if(Math.abs(p.x-v.x)<950)v.dir=p.x<v.x?-1:1;v.x+=v.dir*v.vel;v.dist+=v.vel;v.x=Math.max(v.min,Math.min(v.max,v.x))}
@@ -447,7 +493,7 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
    if(v.state=='patrol'){v.x+=v.dir*v.vel;v.dist+=v.vel;if(v.x<v.min){v.x=v.min;v.dir=1}else if(v.x>v.max){v.x=v.max;v.dir=-1}}
    if(v.stateT<=0){if(v.state=='patrol'){v.state='idle';v.stateT=50+Math.random()*55}
     else{v.state='patrol';v.stateT=200+Math.random()*170;if(Math.random()<.35)v.dir*=-1}}}
-  if(v.kind=='enemyHeli'||v.kind=='blackHawk')v.y=v.baseY+Math.sin(frameNo/75+v.ph*6)*9; // flutuação lenta, sem tremer
+  if(v.kind=='enemyHeli'||v.kind=='blackHawk')v.y=v.baseY+Math.sin(frameNo/95+v.ph*6)*6; // flutuação lenta, sem tremer
   // exército inimigo atira quando o jogador está no alcance
   if((v.kind=='soldier'||v.kind=='artillery'||v.kind=='mortar'||v.kind=='aa'||v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk')&&Math.abs(p.x-v.x)<(v.kind=='aa'||v.kind=='blackHawk'?1150:980)){
    v.shootCd--;if(v.shootCd<=0){enemyShoot(v);if(v.kind=='blackHawk'){enemyShoot(v,-.9);enemyShoot(v,.9)}v.shootCd=v.kind=='blackHawk'?85+Math.random()*40:v.kind=='aa'?42+Math.random()*26:v.kind=='mortar'?130+Math.random()*60:v.kind=='artillery'?170+Math.random()*80:v.kind=='soldier'?140+Math.random()*100:150+Math.random()*80}}
@@ -455,25 +501,27 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
   if(overlap){
    if(vehicle=='tank'&&(v.kind=='enemyTank'||v.kind=='enemyHeli')){if(Date.now()>invuln){hitVillain(v,p.face,'Basta de Brasília!',1);damagePlayer(v.x+v.w/2)}}
    else if(vehicle=='tank'){hitVillain(v,p.face,'Basta de Brasília!',1);if(!blasts.some(b=>b.t<14))blasts.push({x:v.x+v.w/2,y:v.y+10,t:0,face:p.face})}
+   else if(v.kind=='drone'){v.alive=false;explodeAt(v.x+v.w/2,v.y+v.h/2,80,v.dir,'Drone kamikaze!');damagePlayer(v.x+v.w/2);showToast='💥 Drone kamikaze explodiu em você! Atire nele antes!';setTimeout(()=>showToast='',2200)}
+   else if(v.kind=='soundTruck'||v.kind=='convoyCar'){if(vehicle=='tank')hitVillain(v,p.face,'Basta de Brasília!',1);else damagePlayer(v.x+v.w/2)}
    else if(vehicle=='heli'){if(v.kind=='enemyHeli'||v.kind=='blackHawk')damagePlayer(v.x+v.w/2)}
    else if(v.kind=='evilBull'){if(p.vy>2&&p.y+p.h<v.y+50){hitVillain(v,p.face,'Fora, manada do mal!',1);p.vy=-12}else{damagePlayer(v.x+v.w/2);v.x-=160}}
    else if(p.vy>2&&p.y+p.h<v.y+CHARACTER_HEIGHT*.45){hitVillain(v,p.face,'Ai! A bandeira do Sul!',1);p.vy=-11}
    else damagePlayer(v.x+v.w/2)}});
  // separação entre inimigos de chão: ninguém sobrepõe ninguém (placas legíveis)
  for(let i=0;i<villains.length;i++)for(let j=i+1;j<villains.length;j++){const a=villains[i],b=villains[j];
-  if(!a.alive||!b.alive||a.fleeing||b.fleeing||a.kind=='enemyHeli'||b.kind=='enemyHeli'||a.kind=='blackHawk'||b.kind=='blackHawk')continue;
-  if(['artillery','mortar','aa','evilBull','enemyTank'].includes(a.kind)||['artillery','mortar','aa','evilBull','enemyTank'].includes(b.kind))continue;
+  if(!a.alive||!b.alive||a.fleeing||b.fleeing||a.kind=='enemyHeli'||b.kind=='enemyHeli'||a.kind=='blackHawk'||b.kind=='blackHawk'||a.kind=='drone'||b.kind=='drone')continue;
+  if(['artillery','mortar','aa','evilBull','enemyTank','soundTruck','convoyCar'].includes(a.kind)||['artillery','mortar','aa','evilBull','enemyTank','soundTruck','convoyCar'].includes(b.kind))continue;
   const d=(b.x+b.w/2)-(a.x+a.w/2),minD=(a.signDy!==undefined||b.signDy!==undefined)?92:(a.kind=='boss'||b.kind=='boss')?170:150;
   if(Math.abs(d)<minD&&Math.abs(a.y-b.y)<90){const push=(minD-Math.abs(d))/2*(d>=0?1:-1);
    a.x=Math.max(a.min,Math.min(a.max,a.x-push));
    b.x=Math.max(b.min,Math.min(b.max,b.x+push))}}
  const walkPhase=((p.dist/122)%1+1)%1;if(p.ground&&Math.abs(p.vx)>2&&p.prevPhase!==undefined&&Math.floor(walkPhase*2)!==Math.floor(p.prevPhase*2))dust.push({x:p.x+31-p.face*18,y:p.y+p.h-2,vx:-p.face*(.5+Math.random()*.6),vy:-.25-Math.random()*.5,r:3+Math.random()*5,a:.4});p.prevPhase=walkPhase;
  dust=dust.filter(d=>d.a>0);dust.forEach(d=>{d.x+=d.vx;d.y+=d.vy;d.r+=.35;d.a-=.018});
- const cam=Math.max(0,Math.min(2600-VW,p.x-VW*.36)),got=stars.filter(s=>s.got).length;
- hud.textContent=showToast||`⭐ ${got}/5 · ❤️ ${hearts} · 🏆 ${prog.points} pts · ★ ${prog.flagsAmmo} · 🐂 ${prog.herds} · 🚀 ${prog.shots} · 🛡️ ${prog.tanks} · ${vehicle=='heli'?'🚁 Fase aérea! ⬆ sobe, solta desce, 💣 Bomba bombardeia — derrube o chefão Black Hawk no final!':vehicle=='tank'?'🛡️ Fase de blindado! 💥 Canhão contra infantaria, artilharia e força aérea':vehicle=='horse'?'🐎 Fase a cavalo! Galope e salte as cercas com ⬆':(villains.some(v=>v.boss&&v.alive&&!v.fleeing)?'👑 Derrote o chefão da fase!':got<5?'Jogue bandeiras ★ nos militantes para fazê-los fugir!':'Chegue à bandeira azul! 🏁')}`;
+ const cam=Math.max(0,Math.min(WORLD_W-VW,p.x-VW*.36)),got=stars.filter(s=>s.got).length;
+ hud.textContent=showToast||`⭐ ${got}/5 · ❤️ ${hearts} · 🏆 ${prog.points} pts · ★ ${prog.flagsAmmo} · 🐂 ${prog.herds} · 🚀 ${prog.shots} · 🛡️ ${prog.tanks} · ${vehicle=='heli'?'🚁 Fase aérea longa! Segure Subir, solte p/ flutuar, Descer desce · 💥 Canhão + 🔫 Metralhadora + 💣 Bomba':vehicle=='tank'?'🛡️ Fase longa de blindado! ⬆⬇ miram · 💥 Canhão + 🔫 Metralhadora ao mesmo tempo':vehicle=='horse'?'🐎 Fase a cavalo! Galope e salte as cercas com ⬆':(villains.some(v=>v.boss&&v.alive&&!v.fleeing)?'👑 Derrote o chefão da fase!':got<5?'Jogue bandeiras ★ nos militantes para fazê-los fugir!':'Chegue à bandeira azul! 🏁')}`;
  ctx.clearRect(0,0,VW,540);
  if(bg.complete&&bg.naturalWidth){ // UMA paisagem única por fase: sem repetir, sem emenda
-  const bgW=Math.round(VW*1.45),maxCam=Math.max(1,2600-VW),bx=-Math.round((cam/maxCam)*(bgW-VW));
+  const bgW=Math.round(VW*1.45),maxCam=Math.max(1,WORLD_W-VW),bx=-Math.round((cam/maxCam)*(bgW-VW));
   ctx.drawImage(bg,bx,0,bgW,540);
   const grd=ctx.createLinearGradient(0,430,0,540);grd.addColorStop(0,'rgba(4,30,73,0)');grd.addColorStop(1,'rgba(4,30,73,.45)');
   ctx.fillStyle=grd;ctx.fillRect(0,430,VW,110)}
@@ -497,7 +545,7 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
   else{for(let r=0;r<3;r++)for(let c=0;c<4;c++){ctx.fillStyle=r%2?'#8a7a52':'#a08c5e';ctx.beginPath();ctx.roundRect(ox+4+c*28+(r%2)*12,o.y+4+r*15,34,16,8);ctx.fill();ctx.strokeStyle='rgba(60,48,28,.5)';ctx.stroke()}}});
  stars.forEach(s=>{if(s.got)return;const bob=Math.sin(Date.now()/300+s.x)*7;ctx.save();ctx.shadowColor='#ffd94d';ctx.shadowBlur=22;ctx.fillStyle='#ffd94d';ctx.strokeStyle='#b8860b';ctx.lineWidth=2;starPath(s.x-cam,s.y+bob,27);ctx.fill();ctx.stroke();ctx.restore()});
  // bandeira final azul, 3 estrelas brancas
- const fx=2480-cam,fy=phaseMode=='heli'?118:240;ctx.fillStyle='#eee';ctx.fillRect(fx,fy,7,phaseMode=='heli'?250:140);ctx.fillStyle='#083a9e';
+ const fx=FLAG_X-cam,fy=phaseMode=='heli'?118:240;ctx.fillStyle='#eee';ctx.fillRect(fx,fy,7,phaseMode=='heli'?250:140);ctx.fillStyle='#083a9e';
  ctx.beginPath();ctx.moveTo(fx+7,fy+4);ctx.quadraticCurveTo(fx+80,fy-12,fx+140,fy+12);ctx.quadraticCurveTo(fx+80,fy+36,fx+7,fy+52);ctx.closePath();ctx.fill();
  ctx.fillStyle='#fff';[[42,fy+18],[66,fy+32],[42,fy+42]].forEach(([dx,dy])=>{starPath(fx+dx,dy,11);ctx.fill()});
  if(phaseMode=='heli'){ctx.strokeStyle='#ffd94d';ctx.lineWidth=6;ctx.beginPath();ctx.arc(fx+70,255,58,0,7);ctx.stroke()}
@@ -512,6 +560,33 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
     label(v.kind=='blackHawk'?'👑 CHEFÃO BLACK HAWK':v.leader?'👑 CHEFÃO BLINDADO':v.kind=='enemyTank'?'🛡️ BLINDADO INIMIGO':'🚁 FORÇA AÉREA',cx,by-hh-16);
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-42,by-hh-8,84,8);ctx.fillStyle='#e53935';ctx.fillRect(cx-42,by-hh-8,84*Math.max(0,v.hp)/(v.kind=='blackHawk'?6:v.leader?7:3),8)}
    return}
+  if(v.kind=='drone'){const cx=vx+v.w/2,cy=v.y+v.h/2,blink=Math.floor(frameNo/7)%2;
+   ctx.fillStyle='rgba(0,0,0,.20)';ctx.beginPath();ctx.ellipse(cx,474,30,5,0,0,7);ctx.fill();
+   ctx.strokeStyle='#263238';ctx.lineWidth=5;ctx.lineCap='round';
+   [[-30,-16],[30,-16],[-30,16],[30,16]].forEach(([dx,dy])=>{ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+dx,cy+dy);ctx.stroke();
+    ctx.fillStyle='rgba(38,50,56,.35)';ctx.beginPath();ctx.ellipse(cx+dx,cy+dy-4,21,4,0,0,7);ctx.fill()});
+   ctx.fillStyle='#37474f';ctx.beginPath();ctx.roundRect(cx-24,cy-15,48,30,11);ctx.fill();
+   ctx.fillStyle=blink?'#e53935':'#7f0000';ctx.beginPath();ctx.arc(cx+v.dir*10,cy,8,0,7);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font='900 12px system-ui';ctx.textAlign='center';ctx.fillText('💣',cx-v.dir*11,cy+4);
+   ctx.strokeStyle='#7f0000';ctx.lineWidth=3;ctx.strokeText('DRONE KAMIKAZE',cx,cy-36);ctx.fillStyle='#ffebee';ctx.fillText('DRONE KAMIKAZE',cx,cy-36);ctx.textAlign='left';return}
+  if(v.kind=='soundTruck'||v.kind=='convoyCar'){const cx=vx+v.w/2,by=472,truck=v.kind=='soundTruck';
+   ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(cx,475,v.w*.46,9,0,0,7);ctx.fill();
+   ctx.save();ctx.translate(cx,by);ctx.scale(v.dir,1);
+   if(truck){ctx.fillStyle='#546e7a';ctx.beginPath();ctx.roundRect(-125,-118,190,86,10);ctx.fill(); // bau do carro de som
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(-118,-110,176,52,6);ctx.fill();
+    ctx.fillStyle='#c62828';ctx.font='900 21px system-ui';ctx.textAlign='center';ctx.fillText('CARREATA',-30,-86);ctx.font='900 16px system-ui';ctx.fillText('CONTRA O SUL!',-30,-64);ctx.textAlign='left';
+    ctx.fillStyle='#37474f';[-92,-30,32].forEach(dx=>{ctx.beginPath();ctx.arc(dx,-124,17,0,7);ctx.fill();ctx.fillStyle='#90a4ae';ctx.beginPath();ctx.arc(dx,-124,8,0,7);ctx.fill();ctx.fillStyle='#37474f'}); // caixas de som
+    ctx.fillStyle='#455a64';ctx.beginPath();ctx.roundRect(62,-92,58,60,9);ctx.fill(); // cabine
+    ctx.fillStyle='#b3e5fc';ctx.beginPath();ctx.roundRect(76,-86,38,30,5);ctx.fill();
+    ctx.fillStyle='#263238';ctx.fillRect(-125,-38,245,12)}
+   else{ctx.fillStyle='#78909c';ctx.beginPath();ctx.roundRect(-85,-58,170,42,14);ctx.fill();
+    ctx.fillStyle='#607d8b';ctx.beginPath();ctx.roundRect(-48,-86,96,36,12);ctx.fill();
+    ctx.fillStyle='#b3e5fc';ctx.beginPath();ctx.roundRect(-40,-80,80,24,6);ctx.fill();
+    ctx.fillStyle='#c62828';ctx.fillRect(-85,-40,170,9)}
+   ctx.fillStyle='#111';(truck?[-88,82]:[-54,54]).forEach(dx=>{ctx.beginPath();ctx.arc(dx,-18,19,0,7);ctx.fill();ctx.fillStyle='#b0bec5';ctx.beginPath();ctx.arc(dx,-18,8,0,7);ctx.fill();ctx.fillStyle='#111'});
+   ctx.restore();
+   label(truck?'🔊 CARRO DE SOM DA CARREATA':'🚗 CARREATA',cx,by-(truck?158:104));
+   ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-42,by-(truck?150:96),84,8);ctx.fillStyle='#e53935';ctx.fillRect(cx-42,by-(truck?150:96),84*Math.max(0,v.hp)/(truck?5:3),8);return}
   if(v.kind=='evilBull'){const bf=AUX.boi[Math.floor(v.dist/24)%AUX.boi.length];
    if(bf.complete&&bf.naturalWidth){const ww=205,hh=ww*bf.naturalHeight/bf.naturalWidth,cx2=vx+v.w/2,by2=472;
     ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(cx2,474,78,8,0,0,7);ctx.fill();
@@ -564,7 +639,7 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
     ctx.fillStyle='#455a2a';ctx.beginPath();ctx.roundRect(ax2-52,feetY-34,104,28,9);ctx.fill();
     ctx.save();ctx.translate(ax2,feetY-42);ctx.rotate(Math.max(-2.4,Math.min(-.5,ang)));ctx.fillStyle='#263238';ctx.fillRect(0,-13,86,8);ctx.fillRect(0,5,86,8);ctx.restore();
     ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(ax2,feetY-42,17,0,7);ctx.fill();
-    ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='#263238';ctx.lineWidth=3;ctx.strokeText('ANTIAÉREA',ax2,feetY-112);ctx.fillText('ANTIAÉREA',ax2,feetY-112);ctx.textAlign='left'}
+    ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='#263238';ctx.lineWidth=3;ctx.strokeText('FLAK 88',ax2,feetY-112);ctx.fillText('FLAK 88',ax2,feetY-112);ctx.textAlign='left'}
    if(v.fleeing||v.kind=='boss'){ctx.font='bold 15px system-ui';const tw=ctx.measureText(v.frase).width+22,
      bx=Math.max(6,Math.min(VW-tw-6,cx-tw/2)),by=boardTop-46;
     ctx.fillStyle='#ffffffee';ctx.strokeStyle='#08306e';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,tw,34,14);ctx.fill();ctx.stroke();
@@ -579,7 +654,7 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
     ctx.save();ctx.translate(bx,by+bob);ctx.scale(dir,1);ctx.rotate(dir*Math.sin((herd.dist+i*37)/26*Math.PI)*.015);ctx.drawImage(bf,-ww/2,-hh,ww,hh);ctx.restore()}}};
   drawHerd(herd.x,1,herd.type==3);if(herd.type==2)drawHerd(herd.x2,-1,false)}
  rockets.forEach(r=>{const rx=r.x-cam,rf=AUX.foguete[Math.floor(Date.now()/80)%AUX.foguete.length];
-  if(rf.complete&&rf.naturalWidth){const ww=150,hh=ww*rf.naturalHeight/rf.naturalWidth;ctx.save();ctx.translate(rx,r.y);ctx.scale(r.face,1);ctx.drawImage(rf,-ww/2,-hh/2,ww,hh);ctx.restore()}
+  if(rf.complete&&rf.naturalWidth){const ww=132,hh=ww*rf.naturalHeight/rf.naturalWidth;ctx.save();ctx.translate(rx,r.y);ctx.rotate(Math.atan2(r.vy||0,r.vx));if(r.face<0)ctx.scale(1,-1);ctx.drawImage(rf,-ww/2,-hh/2,ww,hh);ctx.restore()}
   ctx.save();ctx.translate(rx,r.y-34);ctx.rotate(r.face*-.04);ctx.font='900 19px system-ui';const label='Basta de Brasília';const tw=ctx.measureText(label).width+22;
   ctx.fillStyle='#083a9e';ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(-tw/2,-19,tw,34,10);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(label,0,5);ctx.restore()});
  blasts.forEach(b=>{const bx=b.x-cam,k=b.t/42;ctx.save();ctx.globalAlpha=1-k;ctx.strokeStyle='#ffd94d';ctx.lineWidth=7*(1-k)+2;ctx.beginPath();ctx.arc(bx,b.y,24+k*130,0,7);ctx.stroke();
@@ -613,12 +688,12 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
    // sprite fixo, balanço lento e suave, rotor desenhado girando
    const vf=AUX.helicoptero[0];
    if(vf.complete&&vf.naturalWidth){const ww=272,hh=ww*vf.naturalHeight/vf.naturalWidth;
-    const vbob=Math.sin(frameNo/85)*1.4,vpitch=Math.max(-.04,Math.min(.055,p.vx*.007));
-    ctx.save();ctx.translate(0,vbob);ctx.rotate(vpitch);ctx.drawImage(vf,-ww/2,-hh,ww,hh);
-    // rotor como borrão estável (disco translúcido), sem linhas piscando/tremendo
-    const rx=-ww*.02,ry=-hh-3;ctx.fillStyle='rgba(38,50,56,.16)';ctx.beginPath();ctx.ellipse(rx,ry,124,8,0,0,7);ctx.fill();
-    ctx.strokeStyle='rgba(38,50,56,.45)';ctx.lineWidth=3;ctx.lineCap='round';
-    const ra=Math.sin(frameNo/7)*.5;ctx.beginPath();ctx.moveTo(rx-Math.cos(ra)*118,ry-Math.sin(ra)*5);ctx.lineTo(rx+Math.cos(ra)*118,ry+Math.sin(ra)*5);ctx.stroke();
+    const vpitch=Math.max(-.018,Math.min(.022,p.vx*.003)); // estabilizado: sem balanco, sem tremer
+    ctx.save();ctx.rotate(vpitch);ctx.drawImage(vf,-ww/2,-hh,ww,hh);
+    // rotor como borrão estável (disco translúcido fixo), sem linhas girando/piscando
+    const rx=-ww*.02,ry=-hh-3;ctx.fillStyle='rgba(38,50,56,.18)';ctx.beginPath();ctx.ellipse(rx,ry,126,8,0,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(38,50,56,.35)';ctx.lineWidth=3;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(rx-122,ry);ctx.lineTo(rx+122,ry);ctx.stroke();
     ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(rx,ry,6,0,7);ctx.fill();ctx.restore()}
   }else if(vehicle=='tank'){
    // movimento é do blindado; avatar dentro, só a cabeça na torre
@@ -631,7 +706,7 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
     ctx.drawImage(head,head.naturalWidth*.22,0,head.naturalWidth*.56,srcH,-dw/2+6,-hh-dh+26,dw,dh);
     ctx.drawImage(vf,-ww/2,-hh,ww,hh);
     // canhão/metralhadora mirando p/ cima/baixo conforme a mira
-    const aim=(keys.ArrowUp||keys.w||keys.btnJ)?-.42:(keys.ArrowDown||keys.s||keys.btnD)?.30:-.05;
+    const aim=(keys.ArrowUp||keys.w||keys.btnJ)?-.62:(keys.ArrowDown||keys.s||keys.btnD)?.34:-.05;
     ctx.save();ctx.translate(28,-hh*.72);ctx.rotate(aim);ctx.fillStyle='#37474f';ctx.fillRect(0,-5,104,10);ctx.fillRect(0,-17,72,6);ctx.restore();
     ctx.restore()}
   }else if(vehicle=='horse'){
@@ -643,20 +718,24 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
     const vpitch=gallop?Math.sin(p.dist/30*Math.PI*2)*.028:0;
     ctx.fillStyle='rgba(0,0,0,.30)';ctx.beginPath();ctx.ellipse(0,3,ww*.38,9,0,0,7);ctx.fill();
     ctx.save();ctx.translate(0,vbob);ctx.rotate(vpitch);ctx.drawImage(vf,-ww/2,-hh,ww,hh);ctx.restore();
-    ctx.drawImage(fr,-sw/2,-sh-84+vbob*.85,sw,sh)}
+    ctx.drawImage(fr,-sw/2,-sh-84+vbob*.85,sw,sh);
+    if(prog.shots>0||bazookaFx>0){const bf=AUX.bazuca[bazookaFx>12?1:bazookaFx>6?2:bazookaFx>0?3:0];
+     if(bf.complete&&bf.naturalWidth){const ww=86,hh=ww*bf.naturalHeight/bf.naturalWidth;ctx.drawImage(bf,-14,-sh-84+vbob*.85+16,ww,hh)}}}
   }else{
    ctx.drawImage(fr,-sw/2,-sh,sw,sh);
    if(prog.shots>0||bazookaFx>0){const bf=AUX.bazuca[bazookaFx>12?1:bazookaFx>6?2:bazookaFx>0?3:0];
-    if(bf.complete&&bf.naturalWidth){const ww=132,hh=ww*bf.naturalHeight/bf.naturalWidth;ctx.drawImage(bf,-18,-sh+18,ww,hh)}}}
+    if(bf.complete&&bf.naturalWidth){const ww=88,hh=ww*bf.naturalHeight/bf.naturalWidth;ctx.drawImage(bf,-14,-sh+16,ww,hh)}}} // bazuca <= avatar (88px)
   ctx.restore()}
  const bossAlive=villains.some(v=>v.boss&&v.alive&&!v.fleeing);
- if(!won&&got==5&&p.x>2420&&!bossAlive){won=true;setTimeout(showQuiz,500)}
- else if(bossAlive&&p.x>2380&&frameNo%120<2){showToast='👑 Derrote o chefão da fase para passar!';setTimeout(()=>showToast='',2000)}}
+ if(!won&&got==5&&p.x>FLAG_X-60&&!bossAlive){won=true;setTimeout(showQuiz,500)}
+ else if(bossAlive&&p.x>FLAG_X-520&&frameNo%120<2){showToast='👑 Derrote o chefão da fase para passar!';setTimeout(()=>showToast='',2000)}}
 addEventListener('keydown',e=>{keys[e.key.length==1?e.key.toLowerCase():e.key]=true;if([' ','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.length==1?e.key.toLowerCase():e.key]=false);
 [['bL','btnL'],['bR','btnR'],['bJ','btnJ'],['bF','btnF'],['bM','btnM'],['bB','btnB'],['bT','btnT'],['bG','btnG'],['bD','btnD']].forEach(([id,k])=>{const el=document.getElementById(id);
- ['pointerdown','touchstart'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();keys[k]=true},{passive:false}));
- ['pointerup','pointerleave','touchend','touchcancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=false))});
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ ['pointerdown','touchstart'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();
+   try{if(e.pointerId!==undefined)el.setPointerCapture(e.pointerId)}catch(_){}keys[k]=true},{passive:false}));
+ ['pointerup','pointercancel','touchend','touchcancel'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();keys[k]=false},{passive:false}))});
 function showInfo(idx){paused=true;keys={};const txt=INFO[((cur.n-1)*5+idx)%INFO.length];
  infoCard.innerHTML=`<h3>⭐ Estrela ${idx+1} de 5 coletada!</h3><p><b>Guia do Sul:</b> ${txt}</p><button onclick="closeInfo()">Continuar ▶</button>`;
  infoCard.classList.remove('hidden')}
@@ -690,7 +769,7 @@ function copiarPix(){const txt=DATA.pixPayload||DATA.pixKey;
 // atualização forçada: nunca ficar preso numa versão antiga em cache
 if('serviceWorker'in navigator){const tinhaController=!!navigator.serviceWorker.controller;let recarregou=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinhaController||recarregou)return;
-  try{if(sessionStorage.getItem('sulReloadV21'))return;sessionStorage.setItem('sulReloadV21','1')}catch(e){}
+  try{if(sessionStorage.getItem('sulReloadV22'))return;sessionStorage.setItem('sulReloadV21','1')}catch(e){}
   recarregou=true;location.reload()});
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
   .then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})})

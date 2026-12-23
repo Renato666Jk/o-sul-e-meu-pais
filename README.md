@@ -40,7 +40,7 @@ mascote do mapa PR/SC/RS como guia da jornada.
   gesticulando e gritando — com placas legíveis desenhadas em canvas
   (“CONTRA O SUL!”, “NÃO PASSARÁ!”, “PAREM O PROJETO!”, “BLOQUEIO!”,
   “SOMOS CONTRA!”), sempre retas e sem espelhar quando o militante vira,
-  e balõezinhos como “Abaixo o movimento!”. São **6 militantes por fase**,
+  e balõezinhos como “Abaixo o movimento!”. São **12–14 militantes por fase** (fases longas),
   todos na **mesma altura do jogador**, com os pés no mesmo chão,
   espaçados para pular/desviar e patrulhando com pausas. A arma secreta do Sulista e da Sulista é **jogar
   bandeiras azuis do movimento** neles (botão ★ Bandeira ou tecla F/X):
@@ -166,3 +166,27 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
 - **Chefão final Black Hawk:** no fim da fase, o helicóptero **Black Hawk**
   americano, preto e bem maior, persegue o jogador atirando rajadas — só ele
   bloqueia a bandeira final; derrube bombardeando de cima (6 bombas).
+
+## v22 — fases longas, drones, carreata e tiro antiaéreo (22/12/2026)
+
+- **Fases bem mais longas (2–3 minutos):** o cenário quase triplicou, com
+  muito mais obstáculos e vilões em cada modo, conforme o tipo de fase.
+- **Blindado atira para cima de verdade:** a torreta sobe e o tiro de canhão
+  **acerta helicópteros e drones**; **canhão (F) e metralhadora (G) atiram
+  ao mesmo tempo**, na multidão e no alto, com mira para cima (⬆) e para
+  baixo (⬇) — inclusive segurando os botões juntos no celular (multi-touch).
+- **Vários helicópteros inimigos** nas fases de blindado (3) e de
+  helicóptero (4 + chefão Black Hawk), e **mini drones kamikaze** que
+  perseguem o jogador e explodem ao encostar — derrube atirando antes.
+- **Helicóptero do jogador estabilizado:** segure **Subir** para subir,
+  solte e ele **flutua parado** (hover, sem cair nem tremer), **Descer**
+  para descer. Armas novas no ar: **💥 Canhão** e **🔫 Metralhadora**
+  contra helicópteros/drones, além da **💣 Bomba** na multidão.
+- **Flak 88** (bateria antiaérea) nas fases de helicóptero e blindado,
+  blindados atirando no helicóptero, infantaria e artilharia.
+- **Carreata contra o Sul:** carro de som com caixas de som e carros,
+  **protegida militarmente** (soldados e blindado de escolta), no meio das
+  fases — pare o carro de som atirando/bombardeando.
+- **A pé e a cavalo:** atire **para frente, para trás** (virando o avatar) e
+  **para cima** (botão Mirar ↑), com bandeira e bazuca.
+- **Bazuca no tamanho do avatar** (88px, não maior que ele), a pé e a cavalo.
