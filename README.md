@@ -18,6 +18,25 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v24
+
+- **Blindado realista andando na terra**, sem voar nem tremer, com som de
+  esteira/motor diesel; a **torreta sobe sozinha** para acertar helicóptero
+  ao atirar o canhão (sem precisar segurar a mira), e volta para a multidão.
+- **Veículos realistas iguais para jogador e inimigos**: blindados,
+  helicópteros (hélice girando, avatar dentro), carro de som e carros da
+  carreata com o mesmo desenho detalhado — nada de desenho animado.
+- **Sons dos veículos**: blindado andando, rotor do helicóptero e cascos do
+  cavalo no galope, além de **música de guerra reforçada** (152 BPM, bateria
+  militar, baixo e metais sintetizados, composição original).
+- **Cavalo sem tremida** (galope suave) e, a cavalo, **metralhadora
+  (70 pontos, 60 tiros)** e **granadas (50 pontos, 5)** compráveis na loja,
+  além das bandeiras e da manada.
+- **Equipamento continua entre fases**: ao passar de fase, o jogo pergunta
+  se quer continuar com o equipamento (cavalo/helicóptero/blindado) — Sim
+  continua equipado sem gastar de novo; Não desequipa e volta a pé.
+- **Bazuca menor**, adaptada ao tamanho do avatar, no ombro.
+
 ## Como o jogo funciona
 
 - **25 fases** pelas cidades históricas dos três estados (Lapa, Laguna,
