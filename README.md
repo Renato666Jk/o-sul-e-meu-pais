@@ -190,3 +190,19 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
 - **A pé e a cavalo:** atire **para frente, para trás** (virando o avatar) e
   **para cima** (botão Mirar ↑), com bandeira e bazuca.
 - **Bazuca no tamanho do avatar** (88px, não maior que ele), a pé e a cavalo.
+
+## v23 — hélice girando, bomba natural e som de batalha (22/12/2026)
+
+- **Hélice girando de verdade:** as 3 pás do helicóptero do jogador giram
+  (com pontas amarelas e rotor de cauda), e também as dos helicópteros
+  inimigos, do chefão Black Hawk e dos mini drones — o corpo continua
+  estável, sem tremer; só a hélice gira, como helicóptero de verdade.
+- **Bomba com queda natural:** a bomba redonda sai com a velocidade do
+  helicóptero (sem empurrão artificial), acelera suave com velocidade
+  terminal, o nariz acompanha a trajetória da queda e uma **sombra com
+  alvo vermelho no chão** mostra onde ela vai cair.
+- **Som de batalha em todas as fases:** trilha arcade de guerra e efeitos
+  (metralhadora, canhão, explosão, assobio da bomba, bandeira, bazuca,
+  manada, estrela, dano, vitória) **100% sintetizados no próprio jogo**
+  (WebAudio, composição original — nenhum áudio copiado). Botão
+  **🔊 Som de batalha** no menu liga/desliga e a escolha fica salva.

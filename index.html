@@ -90,7 +90,7 @@ body.playing #quiz .guide img{height:64px!important}
 }
 </style></head><body><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v22</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v23</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -99,7 +99,7 @@ body.playing #quiz .guide img{height:64px!important}
 <div class="char sel" id="chM" onclick="selChar('sulista')"><img id="imgM" alt="O Sulista"><br><b>O Sulista</b></div>
 <div class="char" id="chF" onclick="selChar('sulista_f')"><img id="imgF" alt="A Sulista"><br><b>A Sulista</b></div></div>
 <p style="text-align:center"><button onclick="showMap()">▶ Jogar</button><button class="alt" onclick="showShop()">🛒 Loja do Sul</button>
-<button class="alt" onclick="document.getElementById('sobre').classList.toggle('hidden')">Sobre o movimento</button><button class="alt" onclick="shareGame()">📣 Compartilhar o jogo</button></p></div>
+<button class="alt" onclick="document.getElementById('sobre').classList.toggle('hidden')">Sobre o movimento</button><button class="alt" onclick="shareGame()">📣 Compartilhar o jogo</button><button class="alt" id="btnSound" onclick="toggleSound()">🔊 Som de batalha: ligado</button></p></div>
 <div class="card hidden" id="sobre"><h2>Azul e branco: as cores da bandeira</h2>
 <p>A bandeira do movimento é <b>azul, com três estrelas brancas</b> em triângulo no canto superior esquerdo — uma para cada estado: <b>Paraná, Santa Catarina e Rio Grande do Sul</b>. O movimento surgiu em 1992, em Laguna (SC), e defende estudar a emancipação política e administrativa do Sul, com base na autodeterminação dos povos.</p>
 <p>Neste jogo você percorre 25 cidades, coleta as cinco estrelas em cada fase — a cada estrela, o mascote conta o que o movimento defende —, enfrenta homens, mulheres e várias pessoas diferentes da multidão contra o movimento (sem partido, só oposição), com balõezinhos de protesto. A arma secreta do Sulista e da Sulista é jogar bandeiras azuis do movimento: quem é atingido foge. O cavalo não aparece solto na fase: só pode ser comprado na Loja do Sul com os pontos ganhos no jogo. Lá também há helicóptero, blindado, bazuca com tiros “Basta de Brasília” e o ataque do gaudério — a manada de bois, que só desbloqueia depois de comprar o cavalo. <b>Ativar um veículo muda a fase inteira:</b> helicóptero vira fase aérea de bombardeio, sem plataformas de pular; blindado vira fase de guerra contra infantaria, artilharia, força aérea e blindado inimigo; cavalo vira fase de campo, com cercas para saltar em galope.</p></div>
@@ -232,6 +232,95 @@ function playerHitbox(){const p=player;if(!p)return{x:0,y:0,w:0,h:0};
  if(vehicle)return{x:p.x+p.w/2-72,y:p.y-6,w:144,h:CHARACTER_HEIGHT+12};
  return charHitbox(p.x+p.w/2,p.y+p.h)}const FRAMES={};for(const c in DATA.spr){FRAMES[c]={};for(const k in DATA.spr[c]){const v=DATA.spr[c][k];FRAMES[c][k]=Array.isArray(v)?v.map(s=>{const i=new Image();i.src=s;return i}):(()=>{const i=new Image();i.src=v;return i})()}}
 const AUX={};for(const k in DATA.aux){if(k=='signAnchors')continue;const v=DATA.aux[k];const mk=x=>{const i=new Image();i.src=x;return i};AUX[k]=Array.isArray(v)?v.map(x=>Array.isArray(x)?x.map(mk):mk(x)):mk(v)}
+
+// --- SOM DE BATALHA (v23): trilha e efeitos 100% sintetizados aqui (WebAudio),
+// composicao original estilo arcade de guerra, sem nenhum audio copiado. ---
+let AC=null,masterGain=null,musicGain=null,sfxGain=null,noiseBuf=null;
+let soundOn=localStorage.getItem('sulSound')!=='off',musicTimer=null,musicStep=0,nextNoteT=0,lastSfx={};
+function audioInit(){
+ if(AC||typeof AudioContext==='undefined')return;
+ try{AC=new AudioContext()}catch(e){return}
+ masterGain=AC.createGain();masterGain.gain.value=soundOn?1:0;masterGain.connect(AC.destination);
+ musicGain=AC.createGain();musicGain.gain.value=.34;musicGain.connect(masterGain);
+ sfxGain=AC.createGain();sfxGain.gain.value=.9;sfxGain.connect(masterGain);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);
+ const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function toggleSound(){soundOn=!soundOn;localStorage.setItem('sulSound',soundOn?'on':'off');
+ const b=document.getElementById('btnSound');if(b)b.textContent=soundOn?'🔊 Som de batalha: ligado':'🔇 Som de batalha: desligado';
+ audioInit();if(AC){if(AC.state==='suspended')AC.resume();masterGain.gain.value=soundOn?1:0;
+  if(soundOn&&cur&&!paused)startMusic();if(soundOn)sfx('star')}}
+function tone(freq,t0,dur,type,vol,dest,slideTo){
+ if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();
+ o.type=type||'square';o.frequency.setValueAtTime(freq,t0);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t0+dur);
+ g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ o.connect(g);g.connect(dest||sfxGain);o.start(t0);o.stop(t0+dur+.02)}
+function noiseHit(t0,dur,vol,filterType,freq,dest){
+ if(!AC)return;const src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+ const f=AC.createBiquadFilter();f.type=filterType||'lowpass';f.frequency.value=freq||1200;
+ const g=AC.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ src.connect(f);f.connect(g);g.connect(dest||sfxGain);src.start(t0);src.stop(t0+dur+.02)}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+// riff original: 4 compassos (Am Am F E), baixo pulsante + lead curto
+const BASS_ROOTS=[33,33,29,28]; // A1 A1 F1 E1 (MIDI)
+const LEAD=[0,0,12,0, 15,0,12,0, 10,0,12,0, 7,0,10,12,
+            0,0,12,0, 15,0,17,15, 12,0,10,0, 12,0,0,0,
+            0,0,12,0, 17,0,15,12, 10,0,12,0, 15,0,12,10,
+            0,0,11,0, 14,0,11,0, 8,0,11,14, 16,0,0,0];
+function scheduleStep(step,t){
+ const bar=Math.floor(step/16)%4,st=step%16,root=BASS_ROOTS[bar];
+ const war=(phaseMode=='tank'||phaseMode=='heli');
+ // bateria sintetizada
+ if(st%8===0||st===10)tone(120,t,.16,'sine',.9,musicGain,42);          // bumbo
+ if(st===4||st===12)noiseHit(t,.13,.5,'bandpass',1800,musicGain);       // caixa
+ if(st%2===0)noiseHit(t,.035,st%4===2?.20:.11,'highpass',7000,musicGain); // chimbal
+ if(war&&st%4===3)noiseHit(t,.05,.16,'highpass',6000,musicGain);
+ // baixo pulsante (colcheias, oitava alternada)
+ if(st%2===0)tone(mf(root+12+(st%4===2?12:0)),t,.13,'sawtooth',.30,musicGain);
+ // guitarra/lead quadrado curto
+ const lead=LEAD[step%64];
+ if(lead)tone(mf(root+36+lead),t,.11,'square',.13,musicGain);
+ if(war&&st===14)tone(mf(root+43),t,.2,'sawtooth',.10,musicGain);
+}
+function startMusic(){
+ audioInit();if(!AC||!soundOn)return;
+ if(AC.state==='suspended')AC.resume();
+ if(musicTimer)return;
+ musicStep=0;nextNoteT=AC.currentTime+.06;
+ const stepDur=60/140/4; // 140 BPM, semicolcheias
+ musicTimer=setInterval(()=>{
+  if(!AC)return;
+  while(nextNoteT<AC.currentTime+.18){
+   if(!paused)scheduleStep(musicStep,nextNoteT);
+   musicStep++;nextNoteT+=stepDur;
+  }
+ },80);
+}
+function stopMusic(){if(musicTimer&&typeof clearInterval!=='undefined')clearInterval(musicTimer);musicTimer=null}
+function sfx(name){
+ if(!soundOn)return;audioInit();if(!AC)return;
+ if(AC.state==='suspended')AC.resume();
+ const now=AC.currentTime;
+ const throttle={mg:.05,explosion:.12,cannon:.08}[name]||0;
+ if(throttle&&lastSfx[name]&&now-lastSfx[name]<throttle)return;
+ lastSfx[name]=now;
+ if(name=='mg'){noiseHit(now,.07,.35,'highpass',2500);tone(220,now,.05,'square',.12,sfxGain,90)}
+ else if(name=='cannon'){tone(95,now,.34,'sine',.95,sfxGain,34);noiseHit(now,.28,.6,'lowpass',900)}
+ else if(name=='explosion'){tone(70,now,.55,'sine',1,sfxGain,28);noiseHit(now,.5,.8,'lowpass',700)}
+ else if(name=='bombDrop'){tone(1500,now,.85,'sine',.16,sfxGain,420)} // assobio da bomba caindo
+ else if(name=='flag'){noiseHit(now,.16,.22,'bandpass',1200)}
+ else if(name=='bazooka'){noiseHit(now,.45,.55,'bandpass',800);tone(180,now,.4,'sawtooth',.2,sfxGain,60)}
+ else if(name=='jump'){tone(320,now,.16,'square',.14,sfxGain,640)}
+ else if(name=='star'){[76,79,84,88].forEach((m,i)=>tone(mf(m),now+i*.07,.16,'square',.18))}
+ else if(name=='hurt'){tone(220,now,.25,'sawtooth',.3,sfxGain,110);noiseHit(now,.18,.3,'lowpass',1000)}
+ else if(name=='herd'){for(let i=0;i<6;i++)tone(65,now+i*.11,.1,'sine',.5,sfxGain,40);noiseHit(now,.7,.18,'lowpass',500)}
+ else if(name=='win'){[72,76,79,84,79,84].forEach((m,i)=>tone(mf(m),now+i*.12,.24,'square',.2))}
+ else if(name=='quizOk'){[79,84].forEach((m,i)=>tone(mf(m),now+i*.09,.18,'square',.18))}
+}
+// primeiro toque/clique/tecla libera o audio (regra dos navegadores)
+['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();if(cur&&soundOn)startMusic()},{passive:true}));
+
 function updateControls(){bF.style.display='';bM.style.display=prog.herds>0?'':'none';bB.style.display=prog.shots>0?'':'none';
  bT.style.display=(phaseMode=='heli'||(prog.tanks>0&&!vehicle))?'':'none';
  bG.style.display=(phaseMode=='tank'||phaseMode=='heli')?'':'none';bD.style.display='';
@@ -349,13 +438,13 @@ function hitVillain(v,dir,frase,dmg){
  if(v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'||v.kind=='drone'||v.kind=='soundTruck'||v.kind=='convoyCar'){v.alive=false;prog.points+=v.score;saveProg();blasts.push({x:v.x+v.w/2,y:v.y+v.h/2,t:0,face:dir});showToast=v.kind=='blackHawk'?'👑💥 CHEFÃO BLACK HAWK DERRUBADO! +80 pontos':v.kind=='drone'?'💥 Drone kamikaze derrubado! +15':v.kind=='soundTruck'?'💥 Carro de som da carreata parado! +50':v.kind=='convoyCar'?'💥 Carro da carreata parado! +25':(v.kind=='enemyTank'?'💥 Blindado inimigo destruído! +'+v.score:'💥 Força aérea derrubada! +'+v.score);setTimeout(()=>showToast='',2800);return true}
  v.fleeing=true;v.dir=dir;v.frase=v.kind=='boss'?'O Sul venceu! Fugi!':(frase||'Ai! A bandeira do Sul!');prog.points+=v.score||10;saveProg();if(v.kind=='boss'){showToast='👑 Chefão derrotado! +'+(v.score||50)+' pontos';setTimeout(()=>showToast='',2800)}return true;
 }
-function explodeAt(x,y,r,dir,frase,dmg){
+function explodeAt(x,y,r,dir,frase,dmg){sfx('explosion');
  blasts.push({x,y,t:0,face:dir});
  villains.forEach(v=>{if(v.alive&&!v.fleeing&&Math.hypot(villainCenter(v)-x,v.y+v.h/2-y)<r+(v.w>100?80:0))hitVillain(v,dir,frase||'Basta de Brasília!',dmg||1)});
  for(let i=0;i<10;i++)dust.push({x:x+(Math.random()-.5)*70,y:y+(Math.random()-.5)*36,vx:(Math.random()-.5)*3,vy:-Math.random()*2.2,r:5+Math.random()*9,a:.55});
 }
 function damagePlayer(fromX){
- if(Date.now()<invuln||won)return;hearts--;invuln=Date.now()+1600;if(player)player.vx=(player.x<fromX?-3.4:3.4);
+ if(Date.now()<invuln||won)return;sfx('hurt');hearts--;invuln=Date.now()+1600;if(player)player.vx=(player.x<fromX?-3.4:3.4);
  showToast='💥 Você foi atingido! ❤️ '+Math.max(0,hearts);setTimeout(()=>showToast='',1800);
  if(hearts<=0){hearts=5;player.x=60;player.y=phaseMode=='heli'?230:GROUND_Y-CHARACTER_HEIGHT;player.vx=0;player.vy=0;showToast='Você voltou ao início da fase. Tente de novo!';setTimeout(()=>showToast='',2600)}
 }
@@ -372,7 +461,7 @@ function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();gam
  setupPhaseMode(false); // o veículo escolhido adapta a fase inteira
  gTitle.textContent+=phaseMode=='foot'?'':' — '+MODE_INFO[phaseMode].nome;
  player={x:60,y:vehicle=='heli'?230:GROUND_Y-CHARACTER_HEIGHT,vx:0,vy:0,w:CHARACTER_WIDTH,h:CHARACTER_HEIGHT,ground:false,face:1,dist:0,squash:0,wasGround:false};window.scrollTo(0,0);
- cancelAnimationFrame(raf);lastTs=0;accMs=0;raf=requestAnimationFrame(loop)}
+ cancelAnimationFrame(raf);lastTs=0;accMs=0;raf=requestAnimationFrame(loop);startMusic()}
 // Camada B — placa + texto: desenhada APÓS ctx.restore(), NUNCA sofre flip horizontal.
 // O sprite do corpo (camada A) tem a placa em branco; o texto vive só aqui.
 function drawSign(v,ax,ay,fase){
@@ -390,6 +479,30 @@ function drawSign(v,ax,ay,fase){
  ctx.fillStyle='#111111';
  lines.forEach((l,i)=>ctx.fillText(l,0,lines.length>1?(i?13:-3):6));
  ctx.textAlign='left';ctx.restore()}
+
+// hélice GIRANDO: 3 pás rodando (elipse achatada = vista de lado), disco leve atras.
+// O corpo continua estavel (sem tremer); so a helice gira, como helicoptero de verdade.
+function drawRotor(x,y,len,phase){
+ ctx.save();ctx.translate(x,y);
+ ctx.fillStyle='rgba(38,50,56,.13)';ctx.beginPath();ctx.ellipse(0,0,len,len*.085,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(38,50,56,.30)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,len,len*.085,0,0,7);ctx.stroke();
+ ctx.lineCap='round';
+ for(let i=0;i<3;i++){const a=phase+i*Math.PI*2/3;
+  const ex=Math.cos(a)*len,ey=Math.sin(a)*len*.085;
+  ctx.strokeStyle='rgba(23,32,38,.88)';ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(-ex*.14,-ey*.14);ctx.lineTo(ex,ey);ctx.stroke();
+  ctx.fillStyle='#ffd94d';ctx.beginPath();ctx.arc(ex,ey,3.4,0,7);ctx.fill()} // pontas amarelas
+ ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(0,0,6.5,0,7);ctx.fill();
+ ctx.fillStyle='#90a4ae';ctx.beginPath();ctx.arc(0,0,2.6,0,7);ctx.fill();
+ ctx.restore();
+}
+function drawTailRotor(x,y,r,phase){
+ ctx.save();ctx.translate(x,y);ctx.strokeStyle='rgba(23,32,38,.85)';ctx.lineWidth=3.4;ctx.lineCap='round';
+ for(let i=0;i<2;i++){const a=phase*1.7+i*Math.PI/2;
+  ctx.beginPath();ctx.moveTo(Math.cos(a+Math.PI)*r,Math.sin(a+Math.PI)*r);
+  ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);ctx.stroke()}
+ ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(0,0,3,0,7);ctx.fill();ctx.restore();
+}
 function starPath(x,y,r){ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;ctx[k?'lineTo':'moveTo'](x+rr*Math.cos(a),y+rr*Math.sin(a))}ctx.closePath()}
 let lastTs=0,accMs=0;
 function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;return}
@@ -403,41 +516,41 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  ['1','2','3'].forEach(n=>{if(keys[n]&&prog.herdEffect!=+n){prog.herdEffect=+n;saveProg();updateControls();showToast='🐂 Efeito de manada: '+({1:'1 Gaudério',2:'2 Cerco',3:'3 Relâmpago'})[n];setTimeout(()=>showToast='',1600)}});
  if(mgCooldown>0)mgCooldown--;if(bombCooldown>0)bombCooldown--;
  // metralhadora INDEPENDENTE do canhao: os dois atiram AO MESMO TEMPO
- if((phaseMode=='tank'||phaseMode=='heli')&&(keys.g||keys.btnG)&&mgCooldown<=0){mgCooldown=6;
+ if((phaseMode=='tank'||phaseMode=='heli')&&(keys.g||keys.btnG)&&mgCooldown<=0){mgCooldown=6;sfx('mg');
   if(phaseMode=='tank'){const ay=AIM_UP?-6.4:AIM_DOWN?3.8:-.4;flags.push({kind:'mg',x:p.x+31+p.face*112,y:p.y+8,vx:p.face*20,vy:ay,rot:0,face:p.face,life:75})}
   else flags.push({kind:'mg',x:p.x+31+p.face*128,y:p.y+46,vx:p.face*21,vy:J?-2.2:HELI_DOWN?2.2:0,rot:0,face:p.face,life:75})}
  // bomba do helicoptero (botao Bomba / V): separada do canhao e da metralhadora
  const BOMB=phaseMode=='heli'&&(keys.v||keys.h||keys.btnT);
- if(BOMB&&!p.bombHeld&&bombCooldown<=0){flags.push({kind:'bomb',x:p.x+31+p.face*24,y:p.y+CHARACTER_HEIGHT-2,vx:p.vx*.75+p.face*2.0,vy:1.2,rot:0,face:p.face,life:150});bombCooldown=24}
+ if(BOMB&&!p.bombHeld&&bombCooldown<=0){sfx('bombDrop');flags.push({kind:'bomb',x:p.x+31,y:p.y+CHARACTER_HEIGHT+6,vx:p.vx,vy:Math.max(0,p.vy*.4),rot:0,face:p.face,life:220});bombCooldown=26}
  p.bombHeld=!!BOMB;
  if(flagCooldown>0)flagCooldown--;
  if(THROW&&!p.throwHeld&&flagCooldown<=0){
-  if(phaseMode=='heli'){const ang=J?-.16:HELI_DOWN?.16:0;flags.push({kind:'shell',x:p.x+31+p.face*132,y:p.y+50,vx:p.face*Math.cos(ang)*18,vy:Math.sin(ang)*18,rot:0,face:p.face,life:85});flagCooldown=22;blasts.push({x:p.x+31+p.face*146,y:p.y+50,t:18,face:p.face})}
-  else if(phaseMode=='tank'){const ang=AIM_UP?-.62:AIM_DOWN?.34:-.05; // torreta sobe de verdade: acerta helicoptero/drone
+  if(phaseMode=='heli'){sfx('cannon');const ang=J?-.16:HELI_DOWN?.16:0;flags.push({kind:'shell',x:p.x+31+p.face*132,y:p.y+50,vx:p.face*Math.cos(ang)*18,vy:Math.sin(ang)*18,rot:0,face:p.face,life:85});flagCooldown=22;blasts.push({x:p.x+31+p.face*146,y:p.y+50,t:18,face:p.face})}
+  else if(phaseMode=='tank'){sfx('cannon');const ang=AIM_UP?-.62:AIM_DOWN?.34:-.05; // torreta sobe de verdade: acerta helicoptero/drone
    flags.push({kind:'shell',x:p.x+31+p.face*(96+Math.cos(ang)*34),y:p.y+16+Math.sin(ang)*34,vx:p.face*Math.cos(ang)*18.5,vy:Math.sin(ang)*18.5,rot:0,face:p.face,life:90});
    flagCooldown=26;blasts.push({x:p.x+31+p.face*140,y:p.y+16+Math.sin(ang)*44,t:18,face:p.face})}
-  else if(prog.flagsAmmo>0){prog.flagsAmmo--;saveProg();
+  else if(prog.flagsAmmo>0){sfx('flag');prog.flagsAmmo--;saveProg();
    flags.push(AIM_UP_FOOT?{kind:'flag',x:p.x+31+p.face*30,y:p.y+8,vx:p.face*7.5,vy:-10.5,rot:0,face:p.face,life:95}
                          :{kind:'flag',x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});
    flagCooldown=16;updateControls()}
   else{showToast='Bandeiras acabaram nesta fase: compre extras na Loja do Sul ou reinicie a fase para voltar com 30.';setTimeout(()=>showToast='',2600);flagCooldown=20}}p.throwHeld=!!THROW;
  const HERD=keys.m||keys.btnM;
  if(HERD&&!p.herdHeld&&!herd){if(prog.horseOwned&&prog.herds>0){prog.herds--;saveProg();updateControls();const fx=prog.herdEffect||1;
-   herd=fx==2?{type:2,x:p.x-950,x2:p.x+1450,dist:0,dir:1}:fx==3?{type:3,x:p.x-900,dist:0,dir:1}:{type:1,x:p.x-900,dist:0,dir:1};
+   sfx('herd');herd=fx==2?{type:2,x:p.x-950,x2:p.x+1450,dist:0,dir:1}:fx==3?{type:3,x:p.x-900,dist:0,dir:1}:{type:1,x:p.x-900,dist:0,dir:1};
    showToast=fx==2?'🐂 Cerco! Manadas dos dois lados!':fx==3?'🐂 Manada Relâmpago!':'🐂 Ataque do gaudério! A manada vem aí!'}else showToast=prog.horseOwned?'Sem manada guardada: compre na Loja do Sul por 60 pontos.':'🔒 A manada só desbloqueia depois de comprar o cavalo na loja.';setTimeout(()=>showToast='',2600)}
  p.herdHeld=!!HERD;
  const TANK=keys.t||keys.btnT;
  if(TANK&&!p.tankHeld){if(!vehicle&&prog.tanks>0){prog.tanks--;saveProg();vehicle='tank';riding=true;setupPhaseMode(true);p.y=360;p.vy=0;showToast='🛡️ Blindado ativado! A fase virou campo de batalha: Basta de Brasília!';updateControls()}else if(!vehicle){showToast='Sem blindado: compre na Loja do Sul por 120 pontos.';setTimeout(()=>showToast='',2600)}}
  p.tankHeld=!!TANK;
  const BAZ=keys.b||keys.btnB;
- if(BAZ&&!p.bazHeld){if(prog.shots>0){prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*52,y:p.y+28-(vehicle=='horse'?84:vehicle?70:0),vx:p.face*(AIM_UP_FOOT?8.5:15),vy:AIM_UP_FOOT?-9.5:0,face:p.face,life:120})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
+ if(BAZ&&!p.bazHeld){if(prog.shots>0){sfx('bazooka');prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*52,y:p.y+28-(vehicle=='horse'?84:vehicle?70:0),vx:p.face*(AIM_UP_FOOT?8.5:15),vy:AIM_UP_FOOT?-9.5:0,face:p.face,life:120})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
  p.bazHeld=!!BAZ;if(bazookaFx>0)bazookaFx--;
  const alvo=(L?-1:R?1:0)*(vehicle=='heli'?5.4:vehicle=='tank'?4.2:vehicle=='horse'?5.4:3.4);
  p.vx+=(alvo-p.vx)*(vehicle=='heli'?.07:p.ground?.28:.12); // helicóptero: aceleração suaveif(Math.abs(p.vx)<.05&&!alvo)p.vx=0;if(alvo)p.face=Math.sign(alvo);
  if(p.ground)coyote=7;else if(coyote>0)coyote--;
  if(J&&!p.jumpHeld)jumpBuf=8;else if(jumpBuf>0)jumpBuf--;p.jumpHeld=!!J;
  if(vehicle=='heli'){const _up=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ;p.vy+=((_up?-4.2:HELI_DOWN?3.4:0)-p.vy)*(_up||HELI_DOWN?.09:.28);p.ground=false} // ESTABILIZADO: segurar sobe, soltar flutua (hover), Descer desce — sem tremer nem cair sozinho
- else{if(vehicle!='tank'&&jumpBuf>0&&(p.ground||coyote>0)){p.vy=vehicle=='horse'?-15.5:-14;p.ground=false;coyote=0;jumpBuf=0}
+ else{if(vehicle!='tank'&&jumpBuf>0&&(p.ground||coyote>0)){sfx('jump');p.vy=vehicle=='horse'?-15.5:-14;p.ground=false;coyote=0;jumpBuf=0}
  if(!J&&p.vy<-5)p.vy+=.55; // pulo curto soltando o botão
  p.vy=Math.min(15,p.vy+.62)}p.x=Math.max(10,Math.min(WORLD_W-60,p.x+p.vx));p.y+=p.vy;if(vehicle=='heli')p.y=Math.max(58,Math.min(335,p.y));p.ground=false;
  if(vehicle!='heli')plats.forEach(pl=>{if(p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.y+p.h>=pl.y&&p.y+p.h<=pl.y+34&&p.vy>=0){p.y=pl.y-p.h;p.vy=0;p.ground=true}});
@@ -447,8 +560,8 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
   else if(overlap&&phaseMode=='horse'&&p.ground){p.x=o.x-p.w-2;p.vx=0;if(frameNo%90<2){showToast='🐎 Salte a cerca com ⬆ Pular!';setTimeout(()=>showToast='',1500)}}});
  if(p.ground&&!p.wasGround)p.squash=1;p.wasGround=p.ground;if(p.squash>0)p.squash=Math.max(0,p.squash-.12);p.dist+=Math.abs(p.vx);
  if(p.y>560){p.x=Math.max(10,p.x-260);p.y=300;p.vy=0}
- stars.forEach(s=>{if(!s.got&&Math.abs(p.x+31-s.x)<(phaseMode=='foot'?52:86)&&Math.abs(p.y+CHARACTER_HEIGHT/2-s.y)<(phaseMode=='foot'?70:105)){s.got=true;prog.points+=5;saveProg();showInfo(s.idx)}});
- flags.forEach(fl=>{fl.x+=fl.vx;fl.vy+=fl.kind=='bomb'?.34:fl.kind=='shell'?.008:fl.kind=='mg'?.004:.20;fl.y+=fl.vy;fl.rot+=fl.face*(fl.kind=='bomb'?.05:.14);fl.life--;
+ stars.forEach(s=>{if(!s.got&&Math.abs(p.x+31-s.x)<(phaseMode=='foot'?52:86)&&Math.abs(p.y+CHARACTER_HEIGHT/2-s.y)<(phaseMode=='foot'?70:105)){s.got=true;sfx('star');prog.points+=5;saveProg();showInfo(s.idx)}});
+ flags.forEach(fl=>{if(fl.kind=='bomb'){fl.vy=Math.min(11.5,fl.vy+.22);fl.vx*=.996}else fl.vy+=fl.kind=='shell'?.008:fl.kind=='mg'?.004:.20;fl.x+=fl.vx;fl.y+=fl.vy;fl.rot+=fl.face*.14;fl.life--;
   if(fl.kind=='bomb'||fl.kind=='shell'){
    // impacto direto generoso, inclusive em helicoptero/drone no alto
    const hitV=villains.find(v=>v.alive&&!v.fleeing&&Math.abs(fl.x-(v.x+v.w/2))<v.w/2+34&&fl.y>v.y-34&&fl.y<v.y+v.h+30);
@@ -551,12 +664,12 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  if(phaseMode=='heli'){ctx.strokeStyle='#ffd94d';ctx.lineWidth=6;ctx.beginPath();ctx.arc(fx+70,255,58,0,7);ctx.stroke()}
  [...villains].forEach(v=>{if(!v.alive)return;const vx=v.x-cam;if(vx<-320||vx>VW+320)return;
   const label=(txt,x,y)=>{ctx.font='900 14px system-ui';const tw=ctx.measureText(txt).width+18;ctx.fillStyle='rgba(70,64,40,.92)';ctx.beginPath();ctx.roundRect(x-tw/2,y-15,tw,24,8);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(txt,x,y+2);ctx.textAlign='left'};
-  if(v.kind=='enemyTank'||v.kind=='enemyHeli'){
+  if(v.kind=='enemyTank'||v.kind=='enemyHeli'||v.kind=='blackHawk'){
    const arr=v.kind=='enemyTank'?AUX.tanque:AUX.helicoptero,vf=v.kind=='enemyTank'?arr[Math.floor(v.dist/26)%arr.length]:arr[0]; // helicópteros: sprite fixo, sem tremer trocando de quadro
    if(vf.complete&&vf.naturalWidth){const ww=v.kind=='blackHawk'?330:v.leader?254:v.kind=='enemyTank'?222:252,hh=ww*vf.naturalHeight/vf.naturalWidth,cx=vx+v.w/2,by=v.kind=='enemyTank'?472:v.y+v.h;
     if(v.kind=='enemyTank'){ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.ellipse(cx,474,96,9,0,0,7);ctx.fill()}
     ctx.save();ctx.translate(cx,by);ctx.scale(v.dir,1);try{ctx.filter=v.kind=='blackHawk'?'brightness(.42) saturate(.25) contrast(1.15)':'sepia(.65) hue-rotate(38deg) saturate(.75) brightness(.82)'}catch(e){} // Black Hawk: preto, bem maior
-    ctx.drawImage(vf,-ww/2,-hh,ww,hh);ctx.restore();
+    ctx.drawImage(vf,-ww/2,-hh,ww,hh);if(v.kind!='enemyTank'){drawRotor(-ww*.02,-hh-4,ww*.48,frameNo*.85+v.ph*9);drawTailRotor(-ww*.47,-hh*.72,16,frameNo*.85+v.ph*9)}ctx.restore();
     label(v.kind=='blackHawk'?'👑 CHEFÃO BLACK HAWK':v.leader?'👑 CHEFÃO BLINDADO':v.kind=='enemyTank'?'🛡️ BLINDADO INIMIGO':'🚁 FORÇA AÉREA',cx,by-hh-16);
     ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(cx-42,by-hh-8,84,8);ctx.fillStyle='#e53935';ctx.fillRect(cx-42,by-hh-8,84*Math.max(0,v.hp)/(v.kind=='blackHawk'?6:v.leader?7:3),8)}
    return}
@@ -564,7 +677,7 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
    ctx.fillStyle='rgba(0,0,0,.20)';ctx.beginPath();ctx.ellipse(cx,474,30,5,0,0,7);ctx.fill();
    ctx.strokeStyle='#263238';ctx.lineWidth=5;ctx.lineCap='round';
    [[-30,-16],[30,-16],[-30,16],[30,16]].forEach(([dx,dy])=>{ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+dx,cy+dy);ctx.stroke();
-    ctx.fillStyle='rgba(38,50,56,.35)';ctx.beginPath();ctx.ellipse(cx+dx,cy+dy-4,21,4,0,0,7);ctx.fill()});
+    const ra=frameNo*1.1+dx;ctx.strokeStyle='rgba(23,32,38,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx+dx-Math.cos(ra)*21,cy+dy-4-Math.sin(ra)*3);ctx.lineTo(cx+dx+Math.cos(ra)*21,cy+dy-4+Math.sin(ra)*3);ctx.stroke()});
    ctx.fillStyle='#37474f';ctx.beginPath();ctx.roundRect(cx-24,cy-15,48,30,11);ctx.fill();
    ctx.fillStyle=blink?'#e53935':'#7f0000';ctx.beginPath();ctx.arc(cx+v.dir*10,cy,8,0,7);ctx.fill();
    ctx.fillStyle='#fff';ctx.font='900 12px system-ui';ctx.textAlign='center';ctx.fillText('💣',cx-v.dir*11,cy+4);
@@ -660,10 +773,15 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  blasts.forEach(b=>{const bx=b.x-cam,k=b.t/42;ctx.save();ctx.globalAlpha=1-k;ctx.strokeStyle='#ffd94d';ctx.lineWidth=7*(1-k)+2;ctx.beginPath();ctx.arc(bx,b.y,24+k*130,0,7);ctx.stroke();
   ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.arc(bx,b.y,34*(1-k)+8,0,7);ctx.fill();
   ctx.font='900 '+(24+k*10)+'px system-ui';ctx.fillStyle='#083a9e';ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.textAlign='center';ctx.strokeText('Basta de Brasília!',bx,b.y-56-k*34);ctx.fillText('Basta de Brasília!',bx,b.y-56-k*34);ctx.restore()});
+ flags.forEach(fl=>{if(fl.kind=='bomb'){const sh=Math.max(.25,1-(466-fl.y)/520);ctx.fillStyle='rgba(0,0,0,'+(.38*sh)+')';ctx.beginPath();ctx.ellipse(fl.x-cam+fl.vx*6,470,30*sh+8,6,0,0,7);ctx.fill();ctx.strokeStyle='rgba(229,57,53,'+(.55*sh)+')';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(fl.x-cam+fl.vx*6,470,30*sh+8,6,0,0,7);ctx.stroke()}}); // sombra/alvo da bomba
  flags.forEach(fl=>{const fx2=fl.x-cam;ctx.save();ctx.translate(fx2,fl.y);
-  if(fl.kind=='bomb'){ctx.rotate(Math.atan2(fl.vy,Math.max(1,Math.abs(fl.vx)))*.55);ctx.fillStyle='#37474f';ctx.beginPath();ctx.ellipse(0,0,17,27,0,0,7);ctx.fill();
-   ctx.fillStyle='#083a9e';ctx.fillRect(-17,-8,34,15);ctx.fillStyle='#fff';starPath(0,0,8);ctx.fill();
-   ctx.fillStyle='#546e7a';ctx.beginPath();ctx.moveTo(-6,-24);ctx.lineTo(-24,-42);ctx.lineTo(-2,-34);ctx.lineTo(4,-44);ctx.lineTo(10,-25);ctx.closePath();ctx.fill()}
+  if(fl.kind=='bomb'){// nariz alinhado a trajetoria real da queda (sem girar torto)
+   ctx.rotate(Math.atan2(fl.vx,Math.max(2.5,fl.vy)));
+   ctx.fillStyle='#546e7a';ctx.beginPath();ctx.moveTo(-5,-22);ctx.lineTo(-22,-40);ctx.lineTo(-3,-32);ctx.lineTo(3,-42);ctx.lineTo(9,-23);ctx.closePath();ctx.fill(); // aletas
+   ctx.fillStyle='#37474f';ctx.beginPath();ctx.ellipse(0,0,16,27,0,0,7);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.ellipse(-6,-8,5,13,-.25,0,7);ctx.fill(); // brilho
+   ctx.fillStyle='#083a9e';ctx.fillRect(-16,-7,32,14);ctx.fillStyle='#fff';starPath(0,0,8);ctx.fill();
+   ctx.fillStyle='#263238';ctx.beginPath();ctx.ellipse(0,25,7,5,0,0,7);ctx.fill()} // ponta
   else if(fl.kind=='mg'){ctx.scale(fl.face,1);ctx.fillStyle='#fff59d';ctx.strokeStyle='#e65100';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,15,4,0,0,7);ctx.fill();ctx.stroke()}
   else if(fl.kind=='shell'){ctx.scale(fl.face,1);ctx.fillStyle='#263238';ctx.beginPath();ctx.ellipse(0,0,24,9,0,0,7);ctx.fill();
    ctx.fillStyle='#ffd94d';ctx.beginPath();ctx.moveTo(-24,0);ctx.lineTo(-48,-9);ctx.lineTo(-40,0);ctx.lineTo(-48,9);ctx.closePath();ctx.fill();
@@ -690,11 +808,10 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
    if(vf.complete&&vf.naturalWidth){const ww=272,hh=ww*vf.naturalHeight/vf.naturalWidth;
     const vpitch=Math.max(-.018,Math.min(.022,p.vx*.003)); // estabilizado: sem balanco, sem tremer
     ctx.save();ctx.rotate(vpitch);ctx.drawImage(vf,-ww/2,-hh,ww,hh);
-    // rotor como borrão estável (disco translúcido fixo), sem linhas girando/piscando
-    const rx=-ww*.02,ry=-hh-3;ctx.fillStyle='rgba(38,50,56,.18)';ctx.beginPath();ctx.ellipse(rx,ry,126,8,0,0,7);ctx.fill();
-    ctx.strokeStyle='rgba(38,50,56,.35)';ctx.lineWidth=3;ctx.lineCap='round';
-    ctx.beginPath();ctx.moveTo(rx-122,ry);ctx.lineTo(rx+122,ry);ctx.stroke();
-    ctx.fillStyle='#263238';ctx.beginPath();ctx.arc(rx,ry,6,0,7);ctx.fill();ctx.restore()}
+    // HÉLICE GIRANDO de verdade (corpo estável, sem tremer)
+    drawRotor(-ww*.02,-hh-4,132,frameNo*.85);
+    drawTailRotor(-ww*.47,-hh*.72,17,frameNo*.85);
+    ctx.restore()}
   }else if(vehicle=='tank'){
    // movimento é do blindado; avatar dentro, só a cabeça na torre
    const vf=AUX.tanque[Math.floor(p.dist/30)%AUX.tanque.length];
@@ -741,14 +858,14 @@ function showInfo(idx){paused=true;keys={};const txt=INFO[((cur.n-1)*5+idx)%INFO
  infoCard.classList.remove('hidden')}
 function closeInfo(){infoCard.classList.add('hidden');paused=false}
 // --- quiz ---
-function showQuiz(){document.body.classList.add('quizzing');cancelAnimationFrame(raf);let qi=0,score=0;quiz.classList.remove('hidden');
+function showQuiz(){stopMusic();sfx('win');document.body.classList.add('quizzing');cancelAnimationFrame(raf);let qi=0,score=0;quiz.classList.remove('hidden');
  function render(){if(qi>=cur.quiz.length){finish(score);return}const q=cur.quiz[qi];
   quiz.innerHTML=`<div class="guide"><img src="${DATA.mascot}" style="height:90px"><div class="balloon"><b>Guia do Sul:</b> hora do quiz! Uma pergunta sobre o lugar e outra sobre o movimento.</div></div><h3>Quiz — pergunta ${qi+1} de ${cur.quiz.length}</h3><p style="font-size:19px">${q.q}</p>`+
    q.opts.map((o,i)=>`<button onclick="answer(${i})">${o}</button>`).join('')+`<p id="feed"></p>`;quiz.scrollIntoView({behavior:'smooth'})}
  window.answer=i=>{const q=cur.quiz[qi],btns=quiz.querySelectorAll('button');
   btns.forEach((b,j)=>{b.disabled=true;if(j==q.correct)b.classList.add('ok')});
   const feed=document.getElementById('feed');
-  if(i==q.correct){score++;prog.points+=10;saveProg();feed.textContent='✅ Correto! +10 pontos'}else{btns[i].classList.add('bad');feed.textContent='❌ Não foi dessa vez — a resposta certa está em verde.'}
+  if(i==q.correct){sfx('quizOk');score++;prog.points+=10;saveProg();feed.textContent='✅ Correto! +10 pontos'}else{btns[i].classList.add('bad');feed.textContent='❌ Não foi dessa vez — a resposta certa está em verde.'}
   setTimeout(()=>{qi++;render()},1500)};render()}
 function finish(score){if(!prog.done.includes(cur.n)){prog.done.push(cur.n);prog.points+=20}saveProg();
  prog.unlocked=Math.max(prog.unlocked,Math.min(25,cur.n+1));localStorage.setItem('sulProg',JSON.stringify(prog));
@@ -769,7 +886,7 @@ function copiarPix(){const txt=DATA.pixPayload||DATA.pixKey;
 // atualização forçada: nunca ficar preso numa versão antiga em cache
 if('serviceWorker'in navigator){const tinhaController=!!navigator.serviceWorker.controller;let recarregou=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinhaController||recarregou)return;
-  try{if(sessionStorage.getItem('sulReloadV22'))return;sessionStorage.setItem('sulReloadV21','1')}catch(e){}
+  try{if(sessionStorage.getItem('sulReloadV23'))return;sessionStorage.setItem('sulReloadV23','1')}catch(e){}
   recarregou=true;location.reload()});
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'})
   .then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})})
