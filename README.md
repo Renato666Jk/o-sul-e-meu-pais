@@ -18,6 +18,14 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v28
+
+- **Helicóptero rápido e constante**: velocidade de cruzeiro bem maior e
+  resposta imediata aos comandos (subir/descer também mais rápidos) — a fase
+  continua longa, mas o helicóptero **não fica lento** no meio dela.
+- **Sem câmera lenta**: se o celular engasgar num quadro, o jogo compensa os
+  passos e mantém o ritmo, em vez de desacelerar tudo.
+
 ## Novidades da v27
 
 - **Comprar já equipa**: cavalo, metralhadora e granadas comprados na loja
