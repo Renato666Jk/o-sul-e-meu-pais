@@ -18,6 +18,25 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v30
+
+- **Tropa de apoio a cavalo**: ao pegar o cavalo, **três apoiadores do
+  movimento** avançam por terra com você e, quando você atira a bandeira ★,
+  **eles atiram bandeira junto** — sem gastar as suas bandeiras.
+- **Apoios compráveis na Loja do Sul** (compra única, **equipam
+  automaticamente** e acompanham em todas as fases; dá para
+  equipar/desequipar na loja):
+  - 🚁 **Helicóptero extra de apoio (120 pontos)**: voa ao seu lado
+    atirando com metralhadora e canhão nos inimigos.
+  - 🛸 **Drones kamikaze de apoio (90 pontos)**: três mini drones azuis
+    mergulham explodindo nos inimigos e voltam após alguns segundos.
+  - 🛡️ **Frota de blindados terrestres de apoio (160 pontos)**: dois
+    blindados avançam por terra atrás de você, com as lagartas andando e
+    atirando de canhão.
+- **Helicóptero ainda mais rápido ao avançar**: cruzeiro maior, embala na
+  hora, subir/descer mais rápidos e **não perde o embalo ao levar tiro** —
+  a fase continua longa, mas o helicóptero não fica devagar no meio dela.
+
 ## Novidades da v29
 
 - **Lagartas originais do blindado andando**: só a esteira do sprite
