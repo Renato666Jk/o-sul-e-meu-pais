@@ -18,6 +18,22 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v31
+
+- **Sem câmera lenta de verdade**: a física roda em passos fixos, mas a tela
+  é desenhada **uma única vez por quadro** (antes, cada passo compensado
+  redesenhava a cena inteira e o celular entrava em espiral de lentidão).
+  Sprites inimigos tingidos ficam em cache, o fundo é pré-renderizado e o
+  helicóptero mantém a velocidade a fase toda.
+- **Apoio comprado equipa**: quem já comprou helicóptero extra, drones ou
+  frota entra **equipado automaticamente** ao atualizar (migração do save),
+  e todo o apoio **nasce visível na tela** no início da fase.
+- **Visual realista 2D**: tropa de apoio **montada em cavalos** com o mesmo
+  sprite realista do jogador; drones de apoio e inimigos detalhados
+  (hélices, motores, câmera com lente, LEDs); metralhadora com fita de
+  munição, bandoleira e clarão ao atirar; granada detalhada no projétil e
+  na cintura do cavaleiro.
+
 ## Novidades da v30
 
 - **Tropa de apoio a cavalo**: ao pegar o cavalo, **três apoiadores do
