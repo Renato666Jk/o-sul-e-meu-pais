@@ -18,6 +18,22 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v27
+
+- **Comprar já equipa**: cavalo, metralhadora e granadas comprados na loja
+  ficam **equipados automaticamente** — o cavalo já aparece montado na
+  próxima fase e os botões 🔫/💣 aparecem a cavalo (quem já tinha comprado
+  antes também entra equipado ao atualizar).
+- **Rodas do blindado andando**: as rodas giram (raios e cubo) e as sapatas
+  da esteira passam com o deslocamento, com o corpo estável no chão.
+- **Metralhadora e granada realistas/3D**: aço com luz e sombra, cano com
+  quebra-chamas, carregador curvo e mira; granada segmentada com espoleta,
+  alavanca e argola — no padrão dos avatares, nada de desenho animado.
+- **Inimigos realistas e diferentes**: helicóptero inimigo verde-oliva
+  militar com pods de foguete e metralhadora lateral (o do jogador é azul
+  com as 3 estrelas), Black Hawk preto, e infantaria/artilharia/morteiro/
+  Flak 88/drone com sombreamento realista.
+
 ## Novidades da v26
 
 - **Movimentos certos nos veículos realistas**: helicóptero e blindado nos
