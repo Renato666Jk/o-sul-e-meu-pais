@@ -36,6 +36,15 @@ body.playing canvas{flex:none;width:min(100%,calc(52dvh*16/9));height:auto;aspec
 #infoCard{position:absolute;inset:auto 8px 8px 8px;background:#fff;color:#08306e;border:4px solid #ffd94d;border-radius:18px;padding:12px;box-shadow:0 10px 30px #000a;z-index:5}
 #infoCard h3{margin:0 0 6px;color:#083a9e}#infoCard p{margin:4px 0;font-size:17px;line-height:1.4}
 #infoCard button{width:100%;margin:8px 0 0;background:#083a9e;color:#fff}
+/* v41: botao pausar sempre visivel na fase + menu de pausa */
+#btnPause{display:none}
+body.playing #btnPause{display:flex;align-items:center;gap:5px;position:fixed;top:calc(6px + env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:6;margin:0;padding:7px 12px;font-size:14px;border-radius:99px;background:#ffffffd9;box-shadow:0 3px 12px #0006;touch-action:none}
+body.playing.quizzing #btnPause{display:none!important}
+#pauseMenu{position:fixed;inset:0;z-index:20;background:rgba(4,30,73,.74);display:flex;align-items:center;justify-content:center;padding:18px}
+#pauseMenu.hidden{display:none}
+#pauseMenu .box{background:#0a2f6e;border:3px solid #ffd94d;border-radius:20px;padding:20px 18px;max-width:430px;width:100%;text-align:center;box-shadow:0 14px 44px #000b;animation:popIn .25s ease both}
+#pauseMenu h2{margin:0 0 8px;font-size:28px}
+#pauseMenu button{display:block;width:100%;margin:10px 0;font-size:19px;padding:15px}
 body.playing #hud{margin:4px 0;text-align:center;font-size:16px;flex:none;padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
 body.playing .controls{flex:none;margin-top:2px;padding-bottom:env(safe-area-inset-bottom)}
 body.playing .controls button{flex:0 0 auto;font-size:10px;padding:3px 2px;min-width:0;min-height:44px;background:#ffffffa8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;overflow:hidden}
@@ -105,11 +114,12 @@ button,.phase,.char{transition:transform .16s ease,box-shadow .16s ease,border-c
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body><div id="preloader" role="status" aria-live="polite"><div class="stars">★ ★ ★</div><b style="font-size:22px">O Sul é Meu País</b><div class="bar"><div id="preloaderBar"></div></div><small id="preloaderTxt">Carregando as 25 fases…</small></div><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v40</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v41</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
 
+<div class="card hidden" id="continueCard" style="text-align:center;border-color:#ffd94d"><h2>💾 Progresso salvo</h2><p id="continueInfo"></p><button onclick="continueCheckpoint()" style="font-size:20px">▶ Continuar de onde parei</button> <button class="alt" onclick="discardCheckpoint()">Apagar progresso salvo</button></div>
 <div class="card"><h2>Escolha seu personagem</h2><div class="chars">
 <div class="char sel" id="chM" onclick="selChar('sulista')"><img id="imgM" alt="O Sulista"><br><b>O Sulista</b></div>
 <div class="char" id="chF" onclick="selChar('sulista_f')"><img id="imgF" alt="A Sulista"><br><b>A Sulista</b></div></div>
@@ -171,16 +181,18 @@ button,.phase,.char{transition:transform .16s ease,box-shadow .16s ease,border-c
 
 <section id="mapa" class="hidden"><h2>Mapa das 25 fases</h2>
 <div class="card"><b>Equipar para a próxima fase:</b> <span id="mapActive">a pé</span><br><button class="alt" onclick="equipFromMap('')">🚶 A pé (desequipar)</button><button class="alt" onclick="equipFromMap('horse')">🐎 Cavalo</button><button class="alt" onclick="equipFromMap('heli')">🚁 Helicóptero</button><button class="alt" onclick="equipFromMap('tank')">🛡️ Blindado</button><p id="mapMsg"><small>Equipe/desequipe por fase antes de entrar; só gasta o veículo equipado. Veículos se compram na Loja do Sul.</small></p></div>
+<div class="card hidden" id="continueMapCard" style="border-color:#ffd94d"><b>💾 Progresso salvo:</b> <span id="continueMapInfo"></span><br><button onclick="continueCheckpoint()">▶ Continuar de onde parei</button> <button class="alt" onclick="discardCheckpoint()">Apagar</button></div>
 <p><small>A cada três fases, uma capital: Curitiba, Florianópolis e Porto Alegre. Complete uma fase para liberar a próxima. Colete as 5 estrelas e derrote o chefão da fase.</small></p>
 <div class="grid" id="grid"></div>
 <p><button class="alt" onclick="backMenu()">← Voltar</button> <button class="alt" onclick="showShop()">🛒 Loja do Sul</button></p></section>
 
 <section id="game">
 <h2 id="gTitle"></h2><div class="guide"><img class="mascotImg" alt="Mascote guia" style="height:110px"><div class="balloon" id="gFact"></div></div>
-<div id="stage"><canvas id="cv" width="960" height="540"></canvas><div id="infoCard" class="hidden"></div></div>
+<div id="stage"><canvas id="cv" width="960" height="540"></canvas><div id="infoCard" class="hidden"></div><button id="btnPause" onclick="togglePause()" aria-label="Pausar o jogo">⏸ <span>Pausar</span></button></div>
+<div id="pauseMenu" class="hidden" role="dialog" aria-label="Jogo pausado"><div class="box"><h2>⏸ Jogo pausado</h2><p id="pauseInfo"></p><button onclick="resumeGame()">▶ Continuar jogando</button><button class="alt" onclick="saveAndExit('mapa')">💾 Salvar e sair p/ o mapa</button><button class="alt" onclick="saveAndExit('menu')">💾 Salvar e sair p/ o menu</button><p><small>O progresso fica salvo neste aparelho: fase, posição, estrelas, corações, pontos e equipamento. Ao voltar, toque em <b>“Continuar de onde parei”</b> no menu ou no mapa.</small></p></div></div>
 <p id="hud" style="font-weight:800"></p>
 <div class="controls"><div><button id="bL">◀</button><button id="bR">▶</button></div><button id="bF"><span class="ic">★</span><span>Bandeira</span></button><button id="bG" style="display:none"><span class="ic">🔫</span><span>Metralh.</span></button><button id="bN" style="display:none"><span class="ic">💣</span><span>Granada</span></button><button id="bM"><span class="ic">🐂</span><span>Manada</span></button><button id="bB"><span class="ic">🚀</span><span>Bazuca</span></button><button id="bT"><span class="ic">🛡️</span><span>Blindado</span></button><button id="bD" style="display:none"><span class="ic">⬇</span><span>Mirar ↓</span></button><button id="bJ"><span class="ic">⬆</span><span>Pular</span></button></div>
-<p class="kbdHint"><small>Teclado: setas ou A/D para andar/virar, espaço/W para pular, F ou X para bandeira/canhão, G metralhadora (segurar), V bomba no helicóptero, M manada, B bazuca. Fases longas (2–3 min): colete as 5 estrelas, derrote o chefão e chegue à bandeira azul. A pé/a cavalo: atire para frente, para trás (virando) e para cima (Mirar ↑/Shift). No blindado: a torreta sobe sozinha para acertar helicóptero ao atirar o canhão (⬆/⬇ também miram) e canhão + metralhadora atiram ao mesmo tempo. A cavalo: 🔫 metralhadora (G) e 💣 granada (N), compráveis na loja. Ao passar de fase, o jogo pergunta se quer continuar com o equipamento. No helicóptero: segure Subir, solte para flutuar, Descer para descer. Teclas 1/2/3 trocam o efeito da manada.</small></p>
+<p class="kbdHint"><small>Teclado: setas ou A/D para andar/virar, espaço/W para pular, F ou X para bandeira/canhão, G metralhadora (segurar), V bomba no helicóptero, M manada, B bazuca. Fases longas (2–3 min): colete as 5 estrelas, derrote o chefão e chegue à bandeira azul. A pé/a cavalo: atire para frente, para trás (virando) e para cima (Mirar ↑/Shift). No blindado: a torreta sobe sozinha para acertar helicóptero ao atirar o canhão (⬆/⬇ também miram) e canhão + metralhadora atiram ao mesmo tempo. A cavalo: 🔫 metralhadora (G) e 💣 granada (N), compráveis na loja. Ao passar de fase, o jogo pergunta se quer continuar com o equipamento. No helicóptero: segure Subir, solte para flutuar, Descer para descer. Teclas 1/2/3 trocam o efeito da manada. <b>⏸ Pausar</b> (ou Esc/P) pausa, salva o progresso e deixa sair para continuar depois de onde parou.</small></p>
 <div id="quiz" class="card quiz hidden"></div>
 <p id="mapBtn"><button class="alt" onclick="showMap()">← Mapa</button></p></section>
 
@@ -228,7 +240,7 @@ const DATA={"fases": [{"n": 1, "cidade": "Lapa", "uf": "PR", "tipo": "colonial",
 // ===== gameConfig (v34): fonte unica da refatoracao comercial =====
 // v38: escala de celular — avatares 88->68px e blindados/veiculos ~26% menores,
 // formacao de apoio compacta atras, para nao ocupar a tela nem esconder inimigos.
-const gameConfig={version:'v40',
+const gameConfig={version:'v41',
  viewport:{width:1280,height:720,logicalHeight:540,minLandscapeLogicalWidth:720,maxLandscapeLogicalWidth:1920,portraitLogicalWidth:600,maxDpr:2,letterbox:false,fillExpanded:true},
  loop:{stepMs:1000/60,maxFrameMs:100,maxSteps:6},
  hud:{safeMargin:14},
@@ -248,6 +260,7 @@ function loadProg(){try{const raw=localStorage.getItem(gameConfig.save.key);if(!
 function saveProg(){try{const body=JSON.stringify(prog);
   localStorage.setItem(gameConfig.save.key,JSON.stringify({__v:gameConfig.save.version,checksum:saveChecksum(body),data:prog}))}catch(e){}}
 let prog=loadProg();prog.unlocked=prog.unlocked||1;prog.done=prog.done||[];prog.points=prog.points||0;prog.horses=prog.horses||0;prog.helis=prog.helis||0;prog.tanks=prog.tanks||0;prog.herds=prog.herds||0;prog.shots=prog.shots||0;prog.flagsAmmo=prog.flagsAmmo||0;prog.activeVehicle=prog.activeVehicle||'';prog.horseOwned=!!prog.horseOwned;prog.herdEffect=prog.herdEffect||1;prog.horseMg=prog.horseMg||0;prog.grenades=prog.grenades||0;prog.keepVehicle=prog.keepVehicle||'';prog.lastVehicle=prog.lastVehicle||'';prog.horseMgEquipped=!!prog.horseMgEquipped;prog.grenadesEquipped=!!prog.grenadesEquipped;prog.supportHeliOwned=!!prog.supportHeliOwned;prog.supportHeliEquipped=!!prog.supportHeliEquipped;prog.supportDronesOwned=!!prog.supportDronesOwned;prog.supportDronesEquipped=!!prog.supportDronesEquipped;prog.supportTanksOwned=!!prog.supportTanksOwned;prog.supportTanksEquipped=!!prog.supportTanksEquipped;if(!prog.v27AutoEquip){prog.v27AutoEquip=1;if(prog.horses>0&&!prog.activeVehicle)prog.activeVehicle='horse';if(prog.horseMg>0)prog.horseMgEquipped=true;if(prog.grenades>0)prog.grenadesEquipped=true}if(!prog.v31SupportAutoEquip){prog.v31SupportAutoEquip=1;/* v31: apoio JA COMPRADO entra EQUIPADO (migracao do save) */if(prog.supportHeliOwned)prog.supportHeliEquipped=true;if(prog.supportDronesOwned)prog.supportDronesEquipped=true;if(prog.supportTanksOwned)prog.supportTanksEquipped=true;if(prog.horseMg>0)prog.horseMgEquipped=true;if(prog.grenades>0)prog.grenadesEquipped=true;saveProg()}if(!prog.v36SupportTogether){prog.v36SupportTogether=1;/* v36: apoios comprados equipam TODOS JUNTOS (drone+heli+frota, inclusive no blindado) */if(prog.supportHeliOwned)prog.supportHeliEquipped=true;if(prog.supportDronesOwned)prog.supportDronesEquipped=true;if(prog.supportTanksOwned)prog.supportTanksEquipped=true;saveProg()}if(!prog.v37VehicleAutoEquip){prog.v37VehicleAutoEquip=1;/* v37: veiculo JA COMPRADO entra EQUIPADO (comprou blindado/heli = nao vai a pe) */if(!prog.activeVehicle){const _inv={horse:prog.horses,heli:prog.helis,tank:prog.tanks};if(prog.lastVehicle&&_inv[prog.lastVehicle]>0)prog.activeVehicle=prog.lastVehicle;else if(prog.tanks>0)prog.activeVehicle='tank';else if(prog.helis>0)prog.activeVehicle='heli';else if(prog.horses>0)prog.activeVehicle='horse'}saveProg()}if(!prog.v32SupportVisible){prog.v32SupportVisible=1;/* v32: apoio comprado EQUIPA e aparece na fase (formacao visivel) */if(prog.supportHeliOwned)prog.supportHeliEquipped=true;if(prog.supportDronesOwned)prog.supportDronesEquipped=true;if(prog.supportTanksOwned)prog.supportTanksEquipped=true;saveProg()}
+prog.checkpoint=(prog.checkpoint&&prog.checkpoint.n)?prog.checkpoint:null; // v41: progresso salvo p/ continuar depois
 if(DATA.pixKey){pixKey.textContent=DATA.pixKey;pixKey2.textContent=DATA.pixKey}if(DATA.pixQr){[pixQrImg,pixQrImg2].forEach(i=>{i.src=DATA.pixQr;i.style.display='block'})}
 imgM.src=DATA.spr.sulista.idle;imgF.src=DATA.spr.sulista_f.idle;shopHorse.src=DATA.aux.cavalo[0];shopHeli.src=DATA.aux.helicoptero[0];shopTank.src=DATA.aux.tanque[0];shopSupportHeli.src=DATA.aux.helicoptero[2];shopSupportTank.src=DATA.aux.tanque[0];shopSupportHorse.src=DATA.aux.cavalo[0];shopBull.src=DATA.aux.boi[0];shopBazooka.src=DATA.aux.bazuca[0];document.querySelectorAll('.mascotImg').forEach(i=>i.src=DATA.mascot);
 function preloadAssets(){const bar=document.getElementById('preloaderBar'),txt=document.getElementById('preloaderTxt'),box=document.getElementById('preloader');
@@ -267,7 +280,7 @@ preloadAssets();
 function shareGame(){const data={title:'O Sul é Meu País — O Jogo das Três Estrelas',text:'Jogue pelas 25 cidades do Paraná, Santa Catarina e Rio Grande do Sul e conheça as ideias do movimento O Sul é Meu País! ★★★',url:location.href};
  if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(data.text+' '+data.url).then(()=>alert('Link do jogo copiado! Cole onde quiser divulgar. ★★★'))}
 function selChar(c){char=c;chM.classList.toggle('sel',c=='sulista');chF.classList.toggle('sel',c!='sulista')}
-function hideAll(){document.body.classList.remove('playing');['menu','mapa','loja','game','fim'].forEach(id=>document.getElementById(id).classList.add('hidden'));game.style.display='none'}
+function hideAll(){document.body.classList.remove('playing');const _pm=document.getElementById('pauseMenu');if(_pm)_pm.classList.add('hidden');pauseMenuOpen=false;['menu','mapa','loja','game','fim'].forEach(id=>document.getElementById(id).classList.add('hidden'));game.style.display='none'}
 function showShop(){hideAll();loja.classList.remove('hidden');shopPoints.textContent=prog.points;shopHorses.textContent=prog.horses;shopHelis.textContent=prog.helis;shopTanks.textContent=prog.tanks;shopHerds.textContent=prog.herds;shopShots.textContent=prog.shots;shopFlags.textContent=prog.flagsAmmo;shopHorseMg.textContent=prog.horseMg;shopGrenades.textContent=prog.grenades;shopActive.textContent=prog.activeVehicle?({horse:'🐎 cavalo',heli:'🚁 helicóptero',tank:'🛡️ blindado'})[prog.activeVehicle]:'nenhum — começa a pé';herdLock.textContent=prog.horseOwned?'🔓 desbloqueada (você já tem o cavalo)':'🔒 bloqueada: compre o cavalo primeiro';buyHerdBtn.disabled=!prog.horseOwned;buyHerdBtn.style.opacity=prog.horseOwned?1:.45;shopMsg.textContent='';herdEffectName.textContent=({1:'1 · Gaudério',2:'2 · Cerco',3:'3 · Relâmpago'})[prog.herdEffect];const _ss=(o,e)=>o?(e?'✅ comprado e EQUIPADO — aparece na próxima fase':'comprado, desequipado'):'não comprado';shopSupportHeliState.textContent=_ss(prog.supportHeliOwned,prog.supportHeliEquipped);shopSupportDronesState.textContent=_ss(prog.supportDronesOwned,prog.supportDronesEquipped);shopSupportTanksState.textContent=_ss(prog.supportTanksOwned,prog.supportTanksEquipped);window.scrollTo(0,0)}
 function setHerdEffect(n){prog.herdEffect=n;saveProg();showShop();shopMsg.textContent='🐂 Efeito de manada equipado: '+({1:'1 · Gaudério (reta)',2:'2 · Cerco (dos dois lados)',3:'3 · Relâmpago (rápida saltando)'})[n]}
 function unequipVehicle(){prog.activeVehicle='';saveProg();if(!loja.classList.contains('hidden')){showShop();shopMsg.textContent='🚶 Desequipado: a próxima fase começa a pé.'}else showMap()}
@@ -298,9 +311,10 @@ function unequipSupport(id){const it=SUPPORT_ITEMS[id];
 function toggleSupport(id){const it=SUPPORT_ITEMS[id]; // compat: alterna (testes antigos)
  if(!prog[it.owned]){shopMsg.textContent='Compre primeiro: '+it.nome+' custa '+it.cost+' pontos.';return}
  if(prog[it.equipped])unequipSupport(id);else equipSupport(id)}
-function backMenu(){stopMusic();hideAll();menu.classList.remove('hidden')}
+function backMenu(){stopMusic();hideAll();menu.classList.remove('hidden');updateContinueUI()}
 function arte(f){return f.arte||DATA.cap[f.cidade]}
-function showMap(){hideAll();mapa.classList.remove('hidden');grid.innerHTML='';mapActive.textContent=prog.activeVehicle?({horse:'🐎 cavalo',heli:'🚁 helicóptero',tank:'🛡️ blindado'})[prog.activeVehicle]:'🚶 a pé (nenhum equipado)';
+function showMap(){if(checkpointActive&&cur&&player&&!won){saveCheckpoint();stopMusic();cancelAnimationFrame(raf);checkpointActive=false} // v41: sair da fase salva o progresso
+hideAll();mapa.classList.remove('hidden');updateContinueUI();grid.innerHTML='';mapActive.textContent=prog.activeVehicle?({horse:'🐎 cavalo',heli:'🚁 helicóptero',tank:'🛡️ blindado'})[prog.activeVehicle]:'🚶 a pé (nenhum equipado)';
  F.forEach(f=>{const b=document.createElement('button');b.className='phase'+(f.n>prog.unlocked?' lock':'');
  b.innerHTML=`<img src="${arte(f)}" alt=""><div><b>${f.n}. ${f.cidade} — ${f.uf}</b>${f.capital?'<br><span class="cap">★ CAPITAL</span>':''}<br><small>${prog.done.includes(f.n)?'✅ concluída':(f.n>prog.unlocked?'🔒 bloqueada':'▶ jogar')}</small></div>`;
  b.onclick=()=>{if(f.n<=prog.unlocked)start(f)};grid.appendChild(b)});window.scrollTo(0,0)}
@@ -354,7 +368,7 @@ let _bgCache=null,_bgKey='';
 function bgCanvas(bgW){const key=(bg.src||'')+'|'+bgW;if(_bgCache&&_bgKey===key)return _bgCache;
  try{const c=document.createElement('canvas');c.width=bgW;c.height=540;c._src=bg.src;
   c.getContext('2d').drawImage(bg,0,0,bgW,540);_bgCache=c;_bgKey=key;return c}catch(e){return bg}}
-let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,bombCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0,phaseMode='foot',obstacles=[],enemyShots=[],frameNo=0,modeBanner='',modeBannerT=0,evilHerdDone=false,mgCooldown=0,supportUnits=[];
+let showToast='';let cur=null,raf=null,keys={},stars=[],plats=[],player=null,bg=new Image(),won=false,villains=[],flags=[],flagCooldown=0,bombCooldown=0,hearts=5,paused=false,invuln=0,riding=false,vehicle=null,herd=null,dust=[],rockets=[],blasts=[],bazookaFx=0,coyote=0,jumpBuf=0,phaseMode='foot',obstacles=[],enemyShots=[],frameNo=0,modeBanner='',modeBannerT=0,evilHerdDone=false,mgCooldown=0,supportUnits=[],pauseMenuOpen=false,checkpointActive=false,lastCheckpointFrame=0;
 const WORLD_W=7200,FLAG_X=6880; // fases longas: 2-3 minutos com obstaculos e viloes
 const FRASES=['Abaixo o movimento!','O Sul não pode se separar!','Somos contra!','Não à separação!','Fora, separatistas!','Contra o Sul!'];
 // --- sistema de inimigos (militantes) v17 ---
@@ -839,16 +853,19 @@ function enemyShoot(v,spread){
  if(v.kind=='artillery'||v.kind=='mortar'){const t=v.kind=='mortar'?52:58;enemyShots.push({x:sx,y:sy,vx:dx/t,vy:(dy-.5*.34*t*t)/t,g:.34,kind:'shell',life:110})}
  else{const sp=v.kind=='enemyTank'?7.2:v.kind=='enemyHeli'?6.4:v.kind=='blackHawk'?7.4:v.kind=='aa'?9.2:6;enemyShots.push({x:sx,y:sy,vx:dx/d*sp,vy:dy/d*sp+(spread||0),g:v.kind=='soldier'?.015:0,kind:'bullet',life:130})}
 }
-function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();game.classList.remove('hidden');game.style.display='block';document.body.classList.add('playing');fitCanvas();
+function start(f,resumeCp){cur=f;document.body.classList.remove('quizzing');pauseMenuOpen=false;const _pm2=document.getElementById('pauseMenu');if(_pm2)_pm2.classList.add('hidden');hideAll();game.classList.remove('hidden');game.style.display='block';document.body.classList.add('playing');fitCanvas();
  gTitle.textContent=`Fase ${f.n} — ${f.cidade} (${f.uf})${f.capital?' ★ Capital':''}`;gFact.innerHTML='<b>Guia do Sul:</b> '+f.fato+'<br><small>'+GUIA[(f.n-1)%GUIA.length]+'</small>';
  quiz.classList.add('hidden');quiz.innerHTML='';won=false;bg.src=arte(f);
  hearts=5;paused=false;invuln=0;supportFireT=0;flags=[];flagCooldown=0;mgCooldown=0;bombCooldown=0;riding=false;vehicle=null;herd=null;dust=[];rockets=[];blasts=[];bazookaFx=0;vehicle=null;const _keep=prog.keepVehicle;prog.keepVehicle='';
- if(_keep){vehicle=_keep} // continuou com o equipamento da fase anterior (sim): nao gasta de novo
+ if(resumeCp){vehicle=resumeCp.vehicle||'';if(resumeCp.char)selChar(resumeCp.char)} // v41: continuar de onde parou nao gasta veiculo de novo
+ else if(_keep){vehicle=_keep} // continuou com o equipamento da fase anterior (sim): nao gasta de novo
  else if(prog.activeVehicle=='tank'&&prog.tanks>0){prog.tanks--;vehicle='tank'}else if(prog.activeVehicle=='heli'&&prog.helis>0){prog.helis--;vehicle='heli'}else if(prog.activeVehicle=='horse'&&prog.horses>0){prog.horses--;vehicle='horse'}
- prog.activeVehicle='';prog.lastVehicle=vehicle||'';riding=!!vehicle;prog.flagsAmmo=Math.max(30,prog.flagsAmmo||0);saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
+ prog.activeVehicle='';prog.lastVehicle=vehicle||'';riding=!!vehicle;if(!resumeCp)prog.flagsAmmo=Math.max(30,prog.flagsAmmo||0);saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
  setupPhaseMode(false); // o veículo escolhido adapta a fase inteira
  gTitle.textContent+=phaseMode=='foot'?'':' — '+MODE_INFO[phaseMode].nome;
- player={x:supportStartCenter()-31,y:vehicle=='heli'?230:GROUND_Y-CHARACTER_HEIGHT,vx:0,vy:0,w:CHARACTER_WIDTH,h:CHARACTER_HEIGHT,ground:false,face:1,dist:0,squash:0,wasGround:false};window.scrollTo(0,0);
+ player={x:supportStartCenter()-31,y:vehicle=='heli'?230:GROUND_Y-CHARACTER_HEIGHT,vx:0,vy:0,w:CHARACTER_WIDTH,h:CHARACTER_HEIGHT,ground:false,face:1,dist:0,squash:0,wasGround:false};
+ if(resumeCp)restoreCheckpoint(resumeCp);else clearCheckpoint(); // v41: fase nova comeca limpa (autosave recria o progresso)
+ checkpointActive=true;lastCheckpointFrame=frameNo;window.scrollTo(0,0);
  camAnchor=targetCamAnchor();cancelAnimationFrame(raf);lastTs=0;accMs=0;raf=requestAnimationFrame(loop);startMusic()}
 let AIM_UP_HORSE=false;
 // metralhadora realista/3D (v27): aco escovado com luz/sombra, cano com
@@ -1136,7 +1153,8 @@ function loop(ts){raf=requestAnimationFrame(loop);if(!cur||paused){lastTs=ts||0;
  let steps=Math.floor(accMs/gameConfig.loop.stepMs);if(steps<1)return;steps=Math.min(gameConfig.loop.maxSteps,steps);accMs-=steps*gameConfig.loop.stepMs;if(accMs>gameConfig.loop.stepMs*3)accMs=0;
  for(let i=0;i<steps;i++){if(paused||!cur)break;stepGame()}
  if(cur&&!paused)drawGame()}
-function stepGame(){const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;camAnchor+=(targetCamAnchor()-camAnchor)*.07; // camera desliza suave ao virar (apoio atras, frente livre)
+function stepGame(){const p=player;frameNo++;if(checkpointActive&&frameNo-lastCheckpointFrame>=300){lastCheckpointFrame=frameNo;saveCheckpoint()} // v41: autosave a cada ~5s de fase
+ if(modeBannerT>0)modeBannerT--;camAnchor+=(targetCamAnchor()-camAnchor)*.07; // camera desliza suave ao virar (apoio atras, frente livre)
  const L=keys.ArrowLeft||keys.a||keys.btnL,R=keys.ArrowRight||keys.d||keys.btnR,J=keys[' ']||keys.ArrowUp||keys.w||keys.btnJ,THROW=keys.f||keys.x||keys.btnF;
  if(L&&!R)p.face=-1;else if(R&&!L)p.face=1; // virar p/ tras na hora: atira p/ tras
  const AIM_UP=phaseMode=='tank'&&(keys.ArrowUp||keys.w||keys.btnJ),AIM_DOWN=phaseMode=='tank'&&(keys.ArrowDown||keys.s||keys.btnD);
@@ -1512,7 +1530,8 @@ if(v.kind=='evilBull'){const bf=AUX.boi[Math.floor(v.dist/24)%AUX.boi.length];
  const bossAlive=villains.some(v=>v.boss&&v.alive&&!v.fleeing);
  if(!won&&got==5&&p.x>FLAG_X-60&&!bossAlive){won=true;setTimeout(showQuiz,500)}
  else if(bossAlive&&p.x>FLAG_X-520&&frameNo%120<2){showToast='👑 Derrote o chefão da fase para passar!';setTimeout(()=>showToast='',2000)}}
-addEventListener('keydown',e=>{keys[e.key.length==1?e.key.toLowerCase():e.key]=true;if([' ','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault()});
+addEventListener('keydown',e=>{if((e.key==='Escape'||e.key.toLowerCase()==='p')&&!e.repeat&&cur&&document.body.classList.contains('playing')){togglePause();e.preventDefault();return} // v41: Esc/P pausa
+ keys[e.key.length==1?e.key.toLowerCase():e.key]=true;if([' ','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.length==1?e.key.toLowerCase():e.key]=false);
 // v34 multi-touch de verdade: cada dedo (pointerId) segura o seu botao;
 // soltar um dedo nao solta o botao do outro (caminhao + metralhadora juntos)
@@ -1540,6 +1559,55 @@ function showInfo(idx){paused=true;keys={};const txt=INFO[((cur.n-1)*5+idx)%INFO
  infoCard.innerHTML=`<h3>⭐ Estrela ${idx+1} de 5 coletada!</h3><p><b>Guia do Sul:</b> ${txt}</p><button onclick="closeInfo()">Continuar ▶</button>`;
  infoCard.classList.remove('hidden')}
 function closeInfo(){infoCard.classList.add('hidden');paused=false}
+// ===== v41: PAUSAR, SAIR E SALVAR O PROGRESSO P/ CONTINUAR DEPOIS =====
+// Botao ⏸ Pausar visivel na fase (ou Esc/P): pausa de verdade, ja salva o
+// progresso e abre o menu com Continuar / Salvar e sair (mapa ou menu).
+// O checkpoint guarda fase, personagem, veiculo (sem gastar de novo),
+// posicao, coracoes, estrelas coletadas e inimigos derrotados; autosave a
+// cada ~5s, ao pausar, ao sair e ao fechar/minimizar o jogo. No menu e no
+// mapa aparece "Continuar de onde parei". Concluir a fase limpa o salvo.
+function checkpointLabel(cp){const f=F[cp.n-1];
+ return 'Fase '+cp.n+' — '+(f?f.cidade+' ('+f.uf+')':'')+' · ⭐ '+((cp.starsGot||[]).length)+'/5 · ❤️ '+(cp.hearts||5)+' · '+(({horse:'🐎 a cavalo',heli:'🚁 de helicóptero',tank:'🛡️ de blindado'})[cp.vehicle]||'🚶 a pé')}
+function updateContinueUI(){const cp=prog.checkpoint,show=!!(cp&&cp.n);
+ [['continueCard','continueInfo'],['continueMapCard','continueMapInfo']].forEach(([cid,iid])=>{
+  const c=document.getElementById(cid),i=document.getElementById(iid);
+  if(c)c.classList.toggle('hidden',!show);
+  if(i&&show)i.textContent=checkpointLabel(cp)+' — continue exatamente de onde parou.'})}
+function saveCheckpoint(){if(!cur||!player||won)return false;
+ prog.checkpoint={n:cur.n,char:char,vehicle:vehicle||'',x:Math.round(player.x),y:Math.round(player.y),
+  face:player.face,hearts:hearts,starsGot:stars.filter(s=>s.got).map(s=>s.idx),
+  villains:villains.map(v=>[v.alive?1:0,v.fleeing?1:0,v.hp,Math.round(v.x)]),
+  obstacles:obstacles.map(o=>o.broken?1:0),evilHerdDone:!!evilHerdDone,savedAt:Date.now()};
+ saveProg();updateContinueUI();return true}
+function clearCheckpoint(){prog.checkpoint=null;saveProg();updateContinueUI()}
+function discardCheckpoint(){clearCheckpoint()}
+function continueCheckpoint(){const cp=prog.checkpoint;if(!cp||!F[cp.n-1])return;start(F[cp.n-1],cp)}
+function restoreCheckpoint(cp){hearts=Math.max(1,cp.hearts||5);
+ stars.forEach(s=>s.got=(cp.starsGot||[]).includes(s.idx));
+ if(cp.villains)villains.forEach((v,i)=>{const sv=cp.villains[i];if(!sv)return;
+  v.alive=!!sv[0];v.fleeing=!!sv[1];if(sv[2]!==undefined)v.hp=sv[2];if(sv[3]!==undefined)v.x=sv[3]});
+ if(cp.obstacles)obstacles.forEach((o,i)=>o.broken=!!cp.obstacles[i]);
+ evilHerdDone=!!cp.evilHerdDone;
+ player.x=Math.max(0,Math.min(WORLD_W-80,cp.x!==undefined?cp.x:supportStartCenter()-31));
+ player.y=cp.y!==undefined?cp.y:(vehicle=='heli'?230:GROUND_Y-CHARACTER_HEIGHT);
+ player.face=cp.face===-1?-1:1;player.vx=0;player.vy=0;
+ showToast='💾 Continuando de onde você parou!';setTimeout(()=>showToast='',2600)}
+function togglePause(){if(pauseMenuOpen){resumeGame();return}
+ if(!cur||!player||won||document.body.classList.contains('quizzing'))return;
+ if(!infoCard.classList.contains('hidden'))return; // cartao da estrela ja pausa: nao empilha
+ pauseMenuOpen=true;paused=true;keys={};[...pointerHolders.keys()].forEach(releaseKey);
+ stopEngine();saveCheckpoint(); // pausar ja salva o progresso
+ const pi=document.getElementById('pauseInfo');
+ if(pi&&prog.checkpoint)pi.innerHTML='<b>'+checkpointLabel(prog.checkpoint)+'</b><br>🏆 '+prog.points+' pontos · progresso salvo neste aparelho 💾';
+ document.getElementById('pauseMenu').classList.remove('hidden')}
+function resumeGame(){pauseMenuOpen=false;document.getElementById('pauseMenu').classList.add('hidden');
+ if(infoCard.classList.contains('hidden'))paused=false;lastTs=0;accMs=0}
+function saveAndExit(dest){saveCheckpoint();pauseMenuOpen=false;paused=false;checkpointActive=false;keys={};
+ document.getElementById('pauseMenu').classList.add('hidden');stopMusic();cancelAnimationFrame(raf);
+ if(dest=='menu')backMenu();else showMap()}
+// fechar/minimizar o jogo no meio da fase tambem salva o progresso
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&checkpointActive)saveCheckpoint()});
+addEventListener('pagehide',()=>{if(checkpointActive)saveCheckpoint()});
 // --- quiz ---
 function showQuiz(){stopMusic();sfx('win');document.body.classList.add('quizzing');cancelAnimationFrame(raf);let qi=0,score=0;quiz.classList.remove('hidden');
  function render(){if(qi>=cur.quiz.length){finish(score);return}const q=cur.quiz[qi];
@@ -1550,7 +1618,7 @@ function showQuiz(){stopMusic();sfx('win');document.body.classList.add('quizzing
   const feed=document.getElementById('feed');
   if(i==q.correct){sfx('quizOk');score++;prog.points+=10;saveProg();feed.textContent='✅ Correto! +10 pontos'}else{btns[i].classList.add('bad');feed.textContent='❌ Não foi dessa vez — a resposta certa está em verde.'}
   setTimeout(()=>{qi++;render()},1500)};render()}
-function finish(score){if(!prog.done.includes(cur.n)){prog.done.push(cur.n);prog.points+=20}saveProg();
+function finish(score){if(!prog.done.includes(cur.n)){prog.done.push(cur.n);prog.points+=20}prog.checkpoint=null;checkpointActive=false;saveProg();updateContinueUI(); // v41: fase concluida limpa o progresso salvo dela
  prog.unlocked=Math.max(prog.unlocked,Math.min(25,cur.n+1));saveProg();
  quiz.innerHTML=`<h3>🎉 Fase ${cur.n} concluída! Quiz: ${score}/${cur.quiz.length} · 🏆 ${prog.points} pontos</h3><p><button class="alt" onclick="showShop()">🛒 Loja do Sul — cavalo, helicóptero, tanque, manada e bazuca</button></p><p>${cur.fato}</p>`+
  `<div class="pix" style="margin:14px 0;text-align:center"><p style="margin:4px 0 10px">Se você gostou do jogo, clique aqui para fazer uma contribuição para manter esse jogo no ar e continuar conscientizando sobre o movimento O Sul é Meu País</p>`+
@@ -1588,7 +1656,7 @@ function drawShopArt(){
   ctx.fillStyle='#08306e';ctx.font='900 25px system-ui';ctx.textAlign='center';
   ctx.fillText('Drones kamikaze de apoio',230,272);ctx.textAlign='left'});
  ctx=gameCtx}
-drawShopArt();
+drawShopArt();updateContinueUI(); // v41: mostra Continuar de onde parei se houver progresso salvo
 // atualização forçada: nunca ficar preso numa versão antiga em cache
 if('serviceWorker'in navigator){const tinhaController=!!navigator.serviceWorker.controller;let recarregou=false;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!tinhaController||recarregou)return;

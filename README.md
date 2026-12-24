@@ -18,6 +18,20 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v41 — pausar, sair e salvar o progresso
+
+- **Botão ⏸ Pausar** sempre visível durante a fase (no teclado, Esc ou P):
+  pausa de verdade e abre o menu com **Continuar jogando**,
+  **Salvar e sair p/ o mapa** e **Salvar e sair p/ o menu**.
+- **Progresso salvo para continuar depois**: fase, posição, estrelas
+  coletadas, corações, inimigos derrotados, pontos e equipamento ficam
+  salvos neste aparelho. Ao voltar, **“Continuar de onde parei”** aparece
+  no menu e no mapa e retoma exatamente de onde parou — inclusive dentro
+  do blindado/helicóptero/cavalo, sem gastar outro veículo.
+- **Autosave**: o progresso salva sozinho a cada poucos segundos, ao
+  pausar, ao sair e ao fechar/minimizar o jogo. Concluir a fase limpa o
+  progresso salvo dela.
+
 ## Novidades da v40 — blindados separados, drones abaixo do helicóptero
 
 - **Blindados um pouco separados**: a frota de apoio não anda mais colada —
