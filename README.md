@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v38 — escala menor para celular
+
+- **Blindados e avatares menores**: avatar, militantes, blindado do jogador,
+  frota de apoio, blindados inimigos, helicópteros, cavalos, carreata, bois
+  e drones foram reduzidos em cerca de um quarto.
+- **Mais espaço para jogar**: a formação de apoio ficou compacta atrás do
+  avatar, liberando a tela para ver os inimigos se aproximando e sendo
+  atacados no celular.
+
 ## Novidades da v37 — apoio atrás do avatar, frente livre
 
 - **Todo o apoio fica atrás de você**: frota de blindados, helicóptero extra,
