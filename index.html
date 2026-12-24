@@ -105,7 +105,7 @@ button,.phase,.char{transition:transform .16s ease,box-shadow .16s ease,border-c
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body><div id="preloader" role="status" aria-live="polite"><div class="stars">★ ★ ★</div><b style="font-size:22px">O Sul é Meu País</b><div class="bar"><div id="preloaderBar"></div></div><small id="preloaderTxt">Carregando as 25 fases…</small></div><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v39</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v40</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -157,11 +157,11 @@ button,.phase,.char{transition:transform .16s ease,box-shadow .16s ease,border-c
 <p><b>Situação:</b> <span id="shopSupportHeliState">não comprado</span></p>
 <button onclick="buySupport('supportHeli')">Comprar helicóptero extra por 120 pontos</button> <button class="alt" onclick="equipSupport('supportHeli')">✅ Equipar apoio</button> <button class="alt" onclick="unequipSupport('supportHeli')">Desequipar apoio</button></div></div>
 <div class="shopItem"><canvas id="shopDrones" width="460" height="300" role="img" aria-label="Drones kamikaze de apoio reais"></canvas><div style="flex:1;min-width:240px">
-<h3>🛸 Drones kamikaze de apoio — 90 pontos</h3><p><b>Três mini drones azuis do Sul</b> voam <b>atrás de você</b> e <b>só mergulham explodindo nos inimigos quando você atira</b> com seu avatar; depois de explodir, cada drone volta após alguns segundos. Comprando, ficam <b>equipados automaticamente</b> para a próxima fase. Compra única.</p>
+<h3>🛸 Drones kamikaze de apoio — 90 pontos</h3><p><b>Três mini drones azuis do Sul</b> voam <b>atrás de você, abaixo do helicóptero extra</b> (sem ofuscar a visão dele) e <b>só mergulham explodindo nos inimigos quando você atira</b> com seu avatar; depois de explodir, cada drone volta após alguns segundos. Comprando, ficam <b>equipados automaticamente</b> para a próxima fase. Compra única.</p>
 <p><b>Situação:</b> <span id="shopSupportDronesState">não comprado</span></p>
 <button onclick="buySupport('supportDrones')">Comprar drones de apoio por 90 pontos</button> <button class="alt" onclick="equipSupport('supportDrones')">✅ Equipar apoio</button> <button class="alt" onclick="unequipSupport('supportDrones')">Desequipar apoio</button></div></div>
 <div class="shopItem"><img id="shopSupportTank" alt="Frota de blindados de apoio"><div style="flex:1;min-width:240px">
-<h3>🛡️🤝 Frota de blindados terrestres de apoio — 160 pontos</h3><p><b>Dois blindados azuis</b> avançam por terra <b>atrás de você</b> (nunca na frente bloqueando os inimigos), com as lagartas andando e <b>só atirando de canhão quando você atira</b> com seu avatar. A frente fica livre para você ver os inimigos se aproximando e sendo atacados. Comprando, a frota fica <b>equipada automaticamente</b> e já aparece na próxima fase. Compra única.</p>
+<h3>🛡️🤝 Frota de blindados terrestres de apoio — 160 pontos</h3><p><b>Dois blindados azuis</b> avançam por terra <b>atrás de você, um pouco separados</b> para identificar cada um (nunca na frente bloqueando os inimigos), com as lagartas andando e <b>só atirando de canhão quando você atira</b> com seu avatar. A frente fica livre para você ver os inimigos se aproximando e sendo atacados. Comprando, a frota fica <b>equipada automaticamente</b> e já aparece na próxima fase. Compra única.</p>
 <p><b>Situação:</b> <span id="shopSupportTanksState">não comprado</span></p>
 <button onclick="buySupport('supportTanks')">Comprar frota de blindados por 160 pontos</button> <button class="alt" onclick="equipSupport('supportTanks')">✅ Equipar apoio</button> <button class="alt" onclick="unequipSupport('supportTanks')">Desequipar apoio</button></div></div>
 <div class="shopItem"><img id="shopSupportHorse" alt="Cavalo da tropa de apoio"><div style="flex:1;min-width:240px">
@@ -228,7 +228,7 @@ const DATA={"fases": [{"n": 1, "cidade": "Lapa", "uf": "PR", "tipo": "colonial",
 // ===== gameConfig (v34): fonte unica da refatoracao comercial =====
 // v38: escala de celular — avatares 88->68px e blindados/veiculos ~26% menores,
 // formacao de apoio compacta atras, para nao ocupar a tela nem esconder inimigos.
-const gameConfig={version:'v39',
+const gameConfig={version:'v40',
  viewport:{width:1280,height:720,logicalHeight:540,minLandscapeLogicalWidth:720,maxLandscapeLogicalWidth:1920,portraitLogicalWidth:600,maxDpr:2,letterbox:false,fillExpanded:true},
  loop:{stepMs:1000/60,maxFrameMs:100,maxSteps:6},
  hud:{safeMargin:14},
@@ -337,7 +337,7 @@ function targetCamAnchor(){ // v37: apoio ATRAS do avatar => camera desloca o
  const face=(typeof player!=='undefined'&&player)?player.face:1;
  const hasTank=typeof supportUnits!=='undefined'&&supportUnits.some(u=>u.kind=='allyTank');
  const hasSupport=typeof supportUnits!=='undefined'&&supportUnits.length>0;
- const base=hasTank?(VW<760?.44:VW<1020?.37:.34):hasSupport?(VW<760?.42:.35):(VW<760?.40:.38); // v39: formacao fora do meio, ~2/3 da tela a frente p/ inimigos aparecerem
+ const base=hasTank?(VW<760?.46:VW<1020?.45:.40):hasSupport?(VW<760?.42:.35):(VW<760?.40:.38); // v40: blindados separados e visiveis atras, frente livre p/ inimigos
  return face<0?1-base:base}
 function cameraX(){return Math.max(0,Math.min(WORLD_W-VW,player.x+31-VW*camAnchor))}
 addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));
@@ -582,19 +582,22 @@ function supportOffset(kind,idx){ // v37: TODO o apoio ATRAS do avatar
  // p/ deixar a frente livre. Offset sempre positivo = sempre atras.
  const u=Math.min(1,VW/960);
  if(kind=='supporter')return [104,176,248][idx]*u;
- if(kind=='allyTank')return [132,248][idx]*u; // os DOIS atras, nenhum na frente
+ if(kind=='allyTank')return [172,356][idx]*u; // v40: blindados separados p/ identificar cada um, os DOIS atras
  if(kind=='allyHeli')return 176*u;
- return [112,176,240][idx]*u} // allyDrone: tres alturas/posicoes distintas, atras
+ return [104,184,264][idx]*u} // allyDrone: atras, em fileira ABAIXO do helicoptero extra
+function supportHeliY(){return phaseMode=='heli'?Math.max(70,((typeof player!=='undefined'&&player)?player.y:230)-64):128}
+function supportDroneY(idx){ // v40: drones sempre ABAIXO do helicoptero extra, sem ofuscar a visao dele
+ return Math.min(356,supportHeliY()+118)+idx*42}
 function supportStartCenter(){ // centro do jogador no nascimento: com frota/
  // tropa atras, nasce mais p/ frente p/ a formacao inteira caber na tela
- return (phaseMode=='horse'||(prog.supportTanksOwned&&prog.supportTanksEquipped))?410:350} // v39: nasce a esquerda do meio, frente livre
+ return (phaseMode=='horse'||(prog.supportTanksOwned&&prog.supportTanksEquipped))?452:350} // v40: nasce com os blindados separados e visiveis, frente livre
 function spawnSupport(){
  supportUnits=[];
  // v32: apoio nasce VISIVEL ao lado do jogador e a formacao continua visivel.
  const _sc=supportStartCenter(); // v37: nasce ATRAS do avatar, na formacao
  if(phaseMode=='horse')for(let i=0;i<3;i++)supportUnits.push({kind:'supporter',idx:i,x:_sc-supportOffset('supporter',i),y:GROUND_Y,vx:0,face:1,dist:i*37,cd:0,aim:0});
- if(prog.supportHeliOwned&&prog.supportHeliEquipped)supportUnits.push({kind:'allyHeli',idx:0,x:_sc-supportOffset('allyHeli',0),y:128,vx:0,face:1,dist:0,cd:0,aim:0});
- if(prog.supportDronesOwned&&prog.supportDronesEquipped)for(let i=0;i<3;i++)supportUnits.push({kind:'allyDrone',idx:i,x:_sc-supportOffset('allyDrone',i),y:104+i*48,vx:0,vy:0,face:1,dist:i*53,cd:0,respawn:0,target:null});
+ if(prog.supportHeliOwned&&prog.supportHeliEquipped)supportUnits.push({kind:'allyHeli',idx:0,x:_sc-supportOffset('allyHeli',0),y:supportHeliY(),vx:0,face:1,dist:0,cd:0,aim:0});
+ if(prog.supportDronesOwned&&prog.supportDronesEquipped)for(let i=0;i<3;i++)supportUnits.push({kind:'allyDrone',idx:i,x:_sc-supportOffset('allyDrone',i),y:supportDroneY(i),vx:0,vy:0,face:1,dist:i*53,cd:0,respawn:0,target:null});
  if(prog.supportTanksOwned&&prog.supportTanksEquipped)for(let i=0;i<2;i++)supportUnits.push({kind:'allyTank',idx:i,x:_sc-supportOffset('allyTank',i),y:GROUND_Y,vx:0,face:1,dist:i*91,cd:0,aim:-.05});
  if(supportUnits.length){const nomes=[];if(supportUnits.some(u=>u.kind=='supporter'))nomes.push('tropa a cavalo');if(supportUnits.some(u=>u.kind=='allyHeli'))nomes.push('helicóptero extra');if(supportUnits.some(u=>u.kind=='allyDrone'))nomes.push('drones');if(supportUnits.some(u=>u.kind=='allyTank'))nomes.push('frota de blindados');
   showToast='🤝 Apoio JUNTO na fase: '+nomes.join(' + ')+'!';setTimeout(()=>showToast='',3000)}
@@ -633,7 +636,7 @@ function updateSupport(){
    const dx=tx-u.x,step=Math.max(-11.5,Math.min(11.5,dx*.20));
    u.x+=Math.abs(dx)<3?dx:step;u.dist+=Math.abs(step);u.face=p.face;u.y=GROUND_Y;
   }else if(u.kind=='allyHeli'){
-   const tx=p.x+31-p.face*supportOffset('allyHeli',0),ty=phaseMode=='heli'?Math.max(70,p.y-64):128;
+   const tx=p.x+31-p.face*supportOffset('allyHeli',0),ty=supportHeliY();
    if(Math.abs(tx-u.x)>900)u.x=tx;
    u.x+=(tx-u.x)*.15;u.y+=(ty-u.y)*.14;u.face=p.face;u.dist+=Math.abs(p.vx);
    const t=nearestVisibleEnemy(u.x,u.y+30,u.face);
@@ -652,14 +655,14 @@ function updateSupport(){
     const dx2=t.x+t.w/2-sx,dy2=t.y+t.h/2-sy,d=Math.max(1,Math.hypot(dx2,dy2));
     flags.push({kind:'shell',x:sx,y:sy,vx:dx2/d*17.5,vy:dy2/d*17.5,rot:0,face:u.face,life:90,support:true});sfx('cannon')}
   }else if(u.kind=='allyDrone'){
-   if(u.respawn>0){u.respawn--;if(u.respawn===0){u.x=p.x+31-p.face*supportOffset('allyDrone',u.idx);u.y=(phaseMode=='heli'?p.y-90:110)+u.idx*48;u.target=null}return}
+   if(u.respawn>0){u.respawn--;if(u.respawn===0){u.x=p.x+31-p.face*supportOffset('allyDrone',u.idx);u.y=supportDroneY(u.idx);u.target=null}return}
    if(u.target&&(!u.target.alive||u.target.fleeing))u.target=null;
    if(!u.target&&supportFireT>0)u.target=nearestVisibleEnemy(u.x,u.y,player.face); // drone so mergulha quando o jogador atira
    if(u.target){const tx=u.target.x+u.target.w/2,ty=u.target.y+u.target.h/2,dx=tx-u.x,dy=ty-u.y,d=Math.max(1,Math.hypot(dx,dy));
     u.face=dx<0?-1:1;u.x+=dx/d*7.4;u.y+=dy/d*7.4;u.dist+=7.4;
     if(d<58){explodeAt(u.x,u.y,165,u.face,'Ai! Drone do Sul!',2);u.respawn=720;u.target=null;
      showToast='🛸 Drone de apoio explodiu no inimigo! Ele volta em alguns segundos.';setTimeout(()=>showToast='',1800)}}
-   else{const tx=p.x+31-p.face*supportOffset('allyDrone',u.idx),ty=(phaseMode=='heli'?Math.max(64,p.y-96):104)+u.idx*48+Math.sin(frameNo/26+u.idx*2)*7;
+   else{const tx=p.x+31-p.face*supportOffset('allyDrone',u.idx),ty=supportDroneY(u.idx)+Math.sin(frameNo/26+u.idx*2)*5;
     if(Math.abs(tx-u.x)>900)u.x=tx;
     u.x+=(tx-u.x)*.17;u.y+=(ty-u.y)*.16;u.face=p.face;u.dist+=Math.abs(p.vx)}
   }});

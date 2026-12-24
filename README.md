@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v40 — blindados separados, drones abaixo do helicóptero
+
+- **Blindados um pouco separados**: a frota de apoio não anda mais colada —
+  dá para identificar cada blindado, inclusive separado do blindado do
+  jogador, com a formação visível atrás e a frente livre.
+- **Drones abaixo do helicóptero**: os três drones de apoio voam em fileira
+  abaixo do helicóptero extra, sem ofuscar a visão dele.
+- **Tamanhos mantidos**: avatares e blindados continuam no tamanho aprovado.
+
 ## Novidades da v39 — formação fora do meio, reforço só atira junto
 
 - **Formação fora do meio**: a câmera ancora o jogador à esquerda (em
