@@ -18,6 +18,17 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v39 — formação fora do meio, reforço só atira junto
+
+- **Formação fora do meio**: a câmera ancora o jogador à esquerda (em
+  paisagem), com cerca de dois terços da tela livres à frente.
+- **Inimigos aparecem**: o primeiro inimigo já nasce visível à frente e o
+  apoio não mata mais ninguém fora da tela.
+- **Reforço só atira quando você atira**: helicóptero extra, frota de
+  blindados e drones de apoio só atiram/mergulham junto com o tiro do seu
+  avatar (canhão, metralhadora, bandeira, bomba, granada ou bazuca) e só em
+  inimigo visível na tela.
+
 ## Novidades da v38 — escala menor para celular
 
 - **Blindados e avatares menores**: avatar, militantes, blindado do jogador,

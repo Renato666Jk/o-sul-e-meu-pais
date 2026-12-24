@@ -105,7 +105,7 @@ button,.phase,.char{transition:transform .16s ease,box-shadow .16s ease,border-c
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body><div id="preloader" role="status" aria-live="polite"><div class="stars">★ ★ ★</div><b style="font-size:22px">O Sul é Meu País</b><div class="bar"><div id="preloaderBar"></div></div><small id="preloaderTxt">Carregando as 25 fases…</small></div><div class="wrap">
 <h1><span class="flag">★ ★ ★</span><br>O Sul é Meu País</h1>
-<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v38</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
+<p class="sub">O Jogo das Três Estrelas — Paraná · Santa Catarina · Rio Grande do Sul · <b>versão v39</b><br>25 fases pelas cidades históricas do Sul, com plataforma e quiz. Enfrente a multidão variada de militantes contra o movimento jogando bandeiras do Sul neles para fazê-los fugir, colete as estrelas, ganhe pontos e compre cavalo, helicóptero, blindado, manada e bazuca na loja — <b>cada veículo adapta a fase ao seu jeito de jogar</b>.</p>
 
 <section id="menu">
 <div class="card guide"><img class="mascotImg" alt="Mascote guia"><div class="balloon"><b>Oi! Eu sou o mascote do Sul, seu guia nesta jornada! ★★★</b><br>Meu corpo é o mapa do Paraná, de Santa Catarina e do Rio Grande do Sul, e minha bandeira é <b>azul com três estrelas brancas</b> — uma para cada estado. Vou acompanhar o Sulista e a Sulista pelas 25 fases, contando a história de cada cidade e do movimento <b>O Sul é Meu País</b>, que nasceu em 1992 em Laguna (SC) para estudar a emancipação do Sul. Escolha seu personagem e vamos nessa!</div></div>
@@ -153,15 +153,15 @@ button,.phase,.char{transition:transform .16s ease,box-shadow .16s ease,border-c
 <button onclick="buyItem('horseMg')">Comprar metralhadora a cavalo (60 tiros) por 70 pontos</button>
 <button onclick="buyItem('grenade')">Comprar 5 granadas por 50 pontos</button></div></div>
 <div class="shopItem"><img id="shopSupportHeli" alt="Helicóptero extra de apoio"><div style="flex:1;min-width:240px">
-<h3>🚁🤝 Helicóptero extra de apoio — 120 pontos</h3><p>Um <b>helicóptero azul extra</b> voa <b>atrás de você</b> em todas as fases, atirando com metralhadora e canhão nos inimigos. Comprando, fica <b>equipado automaticamente</b> e já aparece na próxima fase (dá para desequipar aqui). Compra única: o apoio continua com você nas fases seguintes.</p>
+<h3>🚁🤝 Helicóptero extra de apoio — 120 pontos</h3><p>Um <b>helicóptero azul extra</b> voa <b>atrás de você</b> em todas as fases e <b>só atira quando você atira</b> com seu avatar. Comprando, fica <b>equipado automaticamente</b> e já aparece na próxima fase (dá para desequipar aqui). Compra única: o apoio continua com você nas fases seguintes.</p>
 <p><b>Situação:</b> <span id="shopSupportHeliState">não comprado</span></p>
 <button onclick="buySupport('supportHeli')">Comprar helicóptero extra por 120 pontos</button> <button class="alt" onclick="equipSupport('supportHeli')">✅ Equipar apoio</button> <button class="alt" onclick="unequipSupport('supportHeli')">Desequipar apoio</button></div></div>
 <div class="shopItem"><canvas id="shopDrones" width="460" height="300" role="img" aria-label="Drones kamikaze de apoio reais"></canvas><div style="flex:1;min-width:240px">
-<h3>🛸 Drones kamikaze de apoio — 90 pontos</h3><p><b>Três mini drones azuis do Sul</b> voam <b>atrás de você</b> e mergulham explodindo nos inimigos mais próximos; depois de explodir, cada drone volta após alguns segundos. Comprando, ficam <b>equipados automaticamente</b> para a próxima fase. Compra única.</p>
+<h3>🛸 Drones kamikaze de apoio — 90 pontos</h3><p><b>Três mini drones azuis do Sul</b> voam <b>atrás de você</b> e <b>só mergulham explodindo nos inimigos quando você atira</b> com seu avatar; depois de explodir, cada drone volta após alguns segundos. Comprando, ficam <b>equipados automaticamente</b> para a próxima fase. Compra única.</p>
 <p><b>Situação:</b> <span id="shopSupportDronesState">não comprado</span></p>
 <button onclick="buySupport('supportDrones')">Comprar drones de apoio por 90 pontos</button> <button class="alt" onclick="equipSupport('supportDrones')">✅ Equipar apoio</button> <button class="alt" onclick="unequipSupport('supportDrones')">Desequipar apoio</button></div></div>
 <div class="shopItem"><img id="shopSupportTank" alt="Frota de blindados de apoio"><div style="flex:1;min-width:240px">
-<h3>🛡️🤝 Frota de blindados terrestres de apoio — 160 pontos</h3><p><b>Dois blindados azuis</b> avançam por terra <b>atrás de você</b> (nunca na frente bloqueando os inimigos), com as lagartas andando e atirando de canhão na multidão e nos inimigos. A frente fica livre para você ver os inimigos se aproximando e sendo atacados. Comprando, a frota fica <b>equipada automaticamente</b> e já aparece na próxima fase. Compra única.</p>
+<h3>🛡️🤝 Frota de blindados terrestres de apoio — 160 pontos</h3><p><b>Dois blindados azuis</b> avançam por terra <b>atrás de você</b> (nunca na frente bloqueando os inimigos), com as lagartas andando e <b>só atirando de canhão quando você atira</b> com seu avatar. A frente fica livre para você ver os inimigos se aproximando e sendo atacados. Comprando, a frota fica <b>equipada automaticamente</b> e já aparece na próxima fase. Compra única.</p>
 <p><b>Situação:</b> <span id="shopSupportTanksState">não comprado</span></p>
 <button onclick="buySupport('supportTanks')">Comprar frota de blindados por 160 pontos</button> <button class="alt" onclick="equipSupport('supportTanks')">✅ Equipar apoio</button> <button class="alt" onclick="unequipSupport('supportTanks')">Desequipar apoio</button></div></div>
 <div class="shopItem"><img id="shopSupportHorse" alt="Cavalo da tropa de apoio"><div style="flex:1;min-width:240px">
@@ -228,7 +228,7 @@ const DATA={"fases": [{"n": 1, "cidade": "Lapa", "uf": "PR", "tipo": "colonial",
 // ===== gameConfig (v34): fonte unica da refatoracao comercial =====
 // v38: escala de celular — avatares 88->68px e blindados/veiculos ~26% menores,
 // formacao de apoio compacta atras, para nao ocupar a tela nem esconder inimigos.
-const gameConfig={version:'v38',
+const gameConfig={version:'v39',
  viewport:{width:1280,height:720,logicalHeight:540,minLandscapeLogicalWidth:720,maxLandscapeLogicalWidth:1920,portraitLogicalWidth:600,maxDpr:2,letterbox:false,fillExpanded:true},
  loop:{stepMs:1000/60,maxFrameMs:100,maxSteps:6},
  hud:{safeMargin:14},
@@ -337,7 +337,7 @@ function targetCamAnchor(){ // v37: apoio ATRAS do avatar => camera desloca o
  const face=(typeof player!=='undefined'&&player)?player.face:1;
  const hasTank=typeof supportUnits!=='undefined'&&supportUnits.some(u=>u.kind=='allyTank');
  const hasSupport=typeof supportUnits!=='undefined'&&supportUnits.length>0;
- const base=hasTank?.56:hasSupport?.54:(VW<760?.42:.40);
+ const base=hasTank?(VW<760?.44:VW<1020?.37:.34):hasSupport?(VW<760?.42:.35):(VW<760?.40:.38); // v39: formacao fora do meio, ~2/3 da tela a frente p/ inimigos aparecerem
  return face<0?1-base:base}
 function cameraX(){return Math.max(0,Math.min(WORLD_W-VW,player.x+31-VW*camAnchor))}
 addEventListener('resize',fitCanvas);addEventListener('orientationchange',()=>setTimeout(fitCanvas,150));
@@ -581,21 +581,21 @@ function supportOffset(kind,idx){ // v37: TODO o apoio ATRAS do avatar
  // escalada pela largura visivel; a camera (camAnchor) desloca o jogador
  // p/ deixar a frente livre. Offset sempre positivo = sempre atras.
  const u=Math.min(1,VW/960);
- if(kind=='supporter')return [118,202,286][idx]*u;
- if(kind=='allyTank')return [150,292][idx]*u; // os DOIS atras, nenhum na frente
- if(kind=='allyHeli')return 202*u;
- return [132,204,276][idx]*u} // allyDrone: tres alturas/posicoes distintas, atras
+ if(kind=='supporter')return [104,176,248][idx]*u;
+ if(kind=='allyTank')return [132,248][idx]*u; // os DOIS atras, nenhum na frente
+ if(kind=='allyHeli')return 176*u;
+ return [112,176,240][idx]*u} // allyDrone: tres alturas/posicoes distintas, atras
 function supportStartCenter(){ // centro do jogador no nascimento: com frota/
  // tropa atras, nasce mais p/ frente p/ a formacao inteira caber na tela
- return (phaseMode=='horse'||(prog.supportTanksOwned&&prog.supportTanksEquipped))?438:360}
+ return (phaseMode=='horse'||(prog.supportTanksOwned&&prog.supportTanksEquipped))?410:350} // v39: nasce a esquerda do meio, frente livre
 function spawnSupport(){
  supportUnits=[];
  // v32: apoio nasce VISIVEL ao lado do jogador e a formacao continua visivel.
  const _sc=supportStartCenter(); // v37: nasce ATRAS do avatar, na formacao
  if(phaseMode=='horse')for(let i=0;i<3;i++)supportUnits.push({kind:'supporter',idx:i,x:_sc-supportOffset('supporter',i),y:GROUND_Y,vx:0,face:1,dist:i*37,cd:0,aim:0});
- if(prog.supportHeliOwned&&prog.supportHeliEquipped)supportUnits.push({kind:'allyHeli',idx:0,x:_sc-supportOffset('allyHeli',0),y:128,vx:0,face:1,dist:0,cd:40,aim:0});
+ if(prog.supportHeliOwned&&prog.supportHeliEquipped)supportUnits.push({kind:'allyHeli',idx:0,x:_sc-supportOffset('allyHeli',0),y:128,vx:0,face:1,dist:0,cd:0,aim:0});
  if(prog.supportDronesOwned&&prog.supportDronesEquipped)for(let i=0;i<3;i++)supportUnits.push({kind:'allyDrone',idx:i,x:_sc-supportOffset('allyDrone',i),y:104+i*48,vx:0,vy:0,face:1,dist:i*53,cd:0,respawn:0,target:null});
- if(prog.supportTanksOwned&&prog.supportTanksEquipped)for(let i=0;i<2;i++)supportUnits.push({kind:'allyTank',idx:i,x:_sc-supportOffset('allyTank',i),y:GROUND_Y,vx:0,face:1,dist:i*91,cd:55+i*50,aim:-.05});
+ if(prog.supportTanksOwned&&prog.supportTanksEquipped)for(let i=0;i<2;i++)supportUnits.push({kind:'allyTank',idx:i,x:_sc-supportOffset('allyTank',i),y:GROUND_Y,vx:0,face:1,dist:i*91,cd:0,aim:-.05});
  if(supportUnits.length){const nomes=[];if(supportUnits.some(u=>u.kind=='supporter'))nomes.push('tropa a cavalo');if(supportUnits.some(u=>u.kind=='allyHeli'))nomes.push('helicóptero extra');if(supportUnits.some(u=>u.kind=='allyDrone'))nomes.push('drones');if(supportUnits.some(u=>u.kind=='allyTank'))nomes.push('frota de blindados');
   showToast='🤝 Apoio JUNTO na fase: '+nomes.join(' + ')+'!';setTimeout(()=>showToast='',3000)}
 }
@@ -603,6 +603,20 @@ function nearestEnemy(x,y,range){
  let best=null,bd=range;
  villains.forEach(v=>{if(!v.alive||v.fleeing)return;
   const d=Math.hypot(v.x+v.w/2-x,v.y+v.h/2-y);if(d<bd){bd=d;best=v}});
+ return best}
+// v39: reforco SO atira quando o jogador atira com o avatar (Renato).
+// Antes o apoio atirava sozinho com alcance 1350px e matava os inimigos
+// fora da tela, antes de eles aparecerem. Agora: sinal do tiro do jogador
+// + alvo VISIVEL na tela, na direcao que ele esta virado.
+let supportFireT=0;
+function playerFired(){supportFireT=12}
+function nearestVisibleEnemy(x,y,face){
+ const cam=cameraX();let best=null,bd=1e9;
+ villains.forEach(v=>{if(!v.alive||v.fleeing)return;
+  const cx=v.x+v.w/2,cy=v.y+v.h/2;
+  if(cx<cam-10||cx>cam+VW+10)return; // fora da tela: nao ataca, inimigo tem que APARECER
+  if((cx-x)*face<-40)return;
+  const d=Math.hypot(cx-x,cy-y);if(d<bd){bd=d;best=v}});
  return best}
 function supportThrowFlags(up){ // apoiadores atiram bandeira JUNTO com o jogador
  supportUnits.filter(u=>u.kind=='supporter').forEach((u,i)=>{
@@ -622,24 +636,25 @@ function updateSupport(){
    const tx=p.x+31-p.face*supportOffset('allyHeli',0),ty=phaseMode=='heli'?Math.max(70,p.y-64):128;
    if(Math.abs(tx-u.x)>900)u.x=tx;
    u.x+=(tx-u.x)*.15;u.y+=(ty-u.y)*.14;u.face=p.face;u.dist+=Math.abs(p.vx);
-   const t=nearestEnemy(u.x,u.y+30,1350);
-   if(t&&u.cd<=0){u.cd=44;const sx=u.x+u.face*118,sy=u.y+34,dx=t.x+t.w/2-sx,dy=t.y+t.h/2-sy,d=Math.max(1,Math.hypot(dx,dy));
+   const t=nearestVisibleEnemy(u.x,u.y+30,u.face);
+   if(t&&u.cd<=0&&supportFireT>0){u.cd=44;const sx=u.x+u.face*118,sy=u.y+34,dx=t.x+t.w/2-sx,dy=t.y+t.h/2-sy,d=Math.max(1,Math.hypot(dx,dy));
     const shell=(t.hp>1||t.kind=='militant'||t.kind=='boss');
     flags.push({kind:shell?'shell':'mg',x:sx,y:sy,vx:dx/d*(shell?17:21),vy:dy/d*(shell?17:21),rot:0,face:u.face,life:85,support:true});
-    if(shell){sfx('cannon');u.cd=95}else sfx('mg')}
+    if(shell){sfx('cannon');u.cd=80}else sfx('mg')}
   }else if(u.kind=='allyTank'){
    const tx=p.x+31-p.face*supportOffset('allyTank',u.idx);
    if(Math.abs(tx-u.x)>900)u.x=tx;
    const dx=tx-u.x,step=Math.max(-11.5,Math.min(11.5,dx*.18));
    u.x+=Math.abs(dx)<3?dx:step;u.dist+=Math.abs(step);u.face=p.face;u.y=GROUND_Y;
-   const t=nearestEnemy(u.x,GROUND_Y-60,1350);
+   const t=nearestVisibleEnemy(u.x,GROUND_Y-60,u.face);
    if(t)u.aim=Math.max(-1,Math.min(.3,Math.atan2((t.y+t.h/2)-(GROUND_Y-104),Math.abs(t.x+t.w/2-u.x))));
-   if(t&&u.cd<=0){u.cd=115;const sx=u.x+u.face*118,sy=GROUND_Y-104+Math.sin(u.aim)*30;
+   if(t&&u.cd<=0&&supportFireT>0){u.cd=75;const sx=u.x+u.face*118,sy=GROUND_Y-104+Math.sin(u.aim)*30;
     const dx2=t.x+t.w/2-sx,dy2=t.y+t.h/2-sy,d=Math.max(1,Math.hypot(dx2,dy2));
     flags.push({kind:'shell',x:sx,y:sy,vx:dx2/d*17.5,vy:dy2/d*17.5,rot:0,face:u.face,life:90,support:true});sfx('cannon')}
   }else if(u.kind=='allyDrone'){
    if(u.respawn>0){u.respawn--;if(u.respawn===0){u.x=p.x+31-p.face*supportOffset('allyDrone',u.idx);u.y=(phaseMode=='heli'?p.y-90:110)+u.idx*48;u.target=null}return}
-   if(!u.target||!u.target.alive||u.target.fleeing)u.target=nearestEnemy(u.x,u.y,880);
+   if(u.target&&(!u.target.alive||u.target.fleeing))u.target=null;
+   if(!u.target&&supportFireT>0)u.target=nearestVisibleEnemy(u.x,u.y,player.face); // drone so mergulha quando o jogador atira
    if(u.target){const tx=u.target.x+u.target.w/2,ty=u.target.y+u.target.h/2,dx=tx-u.x,dy=ty-u.y,d=Math.max(1,Math.hypot(dx,dy));
     u.face=dx<0?-1:1;u.x+=dx/d*7.4;u.y+=dy/d*7.4;u.dist+=7.4;
     if(d<58){explodeAt(u.x,u.y,165,u.face,'Ai! Drone do Sul!',2);u.respawn=720;u.target=null;
@@ -648,6 +663,7 @@ function updateSupport(){
     if(Math.abs(tx-u.x)>900)u.x=tx;
     u.x+=(tx-u.x)*.17;u.y+=(ty-u.y)*.16;u.face=p.face;u.dist+=Math.abs(p.vx)}
   }});
+ if(supportFireT>0)supportFireT--;
 }
 // v31: drone REALISTA 2D (quadricoptero detalhado: bracos de carbono, motores,
 // helices com disco de giro, camera gimbal com lente, bateria, LEDs, patins)
@@ -760,7 +776,7 @@ function setupPhaseMode(preserveStars){
   // drones kamikaze, Flak 88, carreata protegida; chefão = 5 blindados + multidão
   obstacles=[900,1800,2700,3600,4500,5400].map(x=>({x,y:424,w:118,h:46,kind:'barricade',broken:false}));
   stars=[{x:900,y:402},{x:2200,y:388},{x:3500,y:402},{x:4800,y:388},{x:6000,y:402}];
-  spawnEnemies(12,'militant',700,5600);
+  spawnEnemies(12,'militant',640,5600); // v39: primeiro inimigo ja visivel a frente
   spawnCarreata(3300,'tank');
   [1100,2400,4200,5300].forEach(x=>villains.push(mkVillain(x,'soldier',{dir:-1,min:x-70,max:x+70,vel:.8,frase:'Infantaria, fogo!',shootCd:90+Math.random()*70,score:15})));
   [1600,3100,4900].forEach(x=>villains.push(mkVillain(x,'artillery',{w:120,h:HITBOX_H,dir:-1,min:x,max:x,vel:0,frase:'Artilharia, fogo!',shootCd:120+Math.random()*70,score:20,hp:2})));
@@ -774,7 +790,7 @@ function setupPhaseMode(preserveStars){
   obstacles=[800,1500,2200,2900,3600,4300,5000,5650].map((x,i)=>({x,y:i%2?420:408,w:96,h:i%2?50:62,kind:i%2?'log':'fence',broken:false}));
   plats.push({x:FLAG_X-500,y:380,w:220,h:22});
   stars=[{x:900,y:300},{x:2200,y:262},{x:3500,y:300},{x:4800,y:262},{x:6000,y:300}];
-  spawnEnemies(12,'militant',700,5600);
+  spawnEnemies(12,'militant',640,5600); // v39: primeiro inimigo ja visivel a frente
   spawnCarreata(3300,'');
   [2000,4200,5600].forEach((x,i)=>spawnDrone(x,150+i*40));
   spawnBoss(); // + manada do mal no caminho (loop)
@@ -788,7 +804,7 @@ function setupPhaseMode(preserveStars){
   plats.push({x:FLAG_X-500,y:380,w:220,h:22});
   const sy=[250,180,240,210,280][tipo];
   stars=[{x:900,y:sy},{x:2200,y:sy-55},{x:3500,y:sy-10},{x:4800,y:sy-55},{x:6000,y:sy}];
-  spawnEnemies(14,'militant',700,5600);
+  spawnEnemies(14,'militant',640,5600); // v39: primeiro inimigo ja visivel a frente
   spawnCarreata(3300,'');
   [1800,3600,5200].forEach((x,i)=>spawnDrone(x,140+i*45));
   spawnBoss();
@@ -823,7 +839,7 @@ function enemyShoot(v,spread){
 function start(f){cur=f;document.body.classList.remove('quizzing');hideAll();game.classList.remove('hidden');game.style.display='block';document.body.classList.add('playing');fitCanvas();
  gTitle.textContent=`Fase ${f.n} — ${f.cidade} (${f.uf})${f.capital?' ★ Capital':''}`;gFact.innerHTML='<b>Guia do Sul:</b> '+f.fato+'<br><small>'+GUIA[(f.n-1)%GUIA.length]+'</small>';
  quiz.classList.add('hidden');quiz.innerHTML='';won=false;bg.src=arte(f);
- hearts=5;paused=false;invuln=0;flags=[];flagCooldown=0;mgCooldown=0;bombCooldown=0;riding=false;vehicle=null;herd=null;dust=[];rockets=[];blasts=[];bazookaFx=0;vehicle=null;const _keep=prog.keepVehicle;prog.keepVehicle='';
+ hearts=5;paused=false;invuln=0;supportFireT=0;flags=[];flagCooldown=0;mgCooldown=0;bombCooldown=0;riding=false;vehicle=null;herd=null;dust=[];rockets=[];blasts=[];bazookaFx=0;vehicle=null;const _keep=prog.keepVehicle;prog.keepVehicle='';
  if(_keep){vehicle=_keep} // continuou com o equipamento da fase anterior (sim): nao gasta de novo
  else if(prog.activeVehicle=='tank'&&prog.tanks>0){prog.tanks--;vehicle='tank'}else if(prog.activeVehicle=='heli'&&prog.helis>0){prog.helis--;vehicle='heli'}else if(prog.activeVehicle=='horse'&&prog.horses>0){prog.horses--;vehicle='horse'}
  prog.activeVehicle='';prog.lastVehicle=vehicle||'';riding=!!vehicle;prog.flagsAmmo=Math.max(30,prog.flagsAmmo||0);saveProg();updateControls();coyote=0;jumpBuf=0;infoCard.classList.add('hidden');
@@ -1127,8 +1143,8 @@ function stepGame(){const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;camA
  if(mgCooldown>0)mgCooldown--;if(bombCooldown>0)bombCooldown--;
  engineSound();
  // torreta do blindado: mira automatica no alvo aereo a frente (sobe sozinha)
- const airTarget=phaseMode=='tank'?villains.filter(v=>v.alive&&!v.fleeing&&(v.kind=='enemyHeli'||v.kind=='blackHawk'||v.kind=='drone')&&Math.sign(v.x+v.w/2-(p.x+31))===p.face&&Math.abs(v.x-p.x)<1150).sort((a,b)=>((a.kind=='drone')-(b.kind=='drone'))||Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]:null; // torreta prioriza helicoptero, nao drone
- const groundTarget=phaseMode=='tank'&&!airTarget?villains.filter(v=>v.alive&&!v.fleeing&&Math.sign(v.x+v.w/2-(p.x+31))===p.face&&Math.abs(v.x-p.x)<1100).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]:null;
+ const airTarget=phaseMode=='tank'?villains.filter(v=>v.alive&&!v.fleeing&&(v.kind=='enemyHeli'||v.kind=='blackHawk'||v.kind=='drone')&&Math.sign(v.x+v.w/2-(p.x+31))===p.face&&Math.abs(v.x-p.x)<VW).sort((a,b)=>((a.kind=='drone')-(b.kind=='drone'))||Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]:null; // torreta prioriza helicoptero, nao drone
+ const groundTarget=phaseMode=='tank'&&!airTarget?villains.filter(v=>v.alive&&!v.fleeing&&Math.sign(v.x+v.w/2-(p.x+31))===p.face&&Math.abs(v.x-p.x)<VW).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0]:null;
  const tankAim=airTarget?Math.max(-1.02,Math.min(.3,Math.atan2((airTarget.y+airTarget.h/2)-(p.y+16),Math.abs(airTarget.x+airTarget.w/2-(p.x+31))))):AIM_UP?-.62:AIM_DOWN?.34:groundTarget?Math.max(-.35,Math.min(.38,Math.atan2((groundTarget.y+groundTarget.h/2)-(p.y+16),Math.abs(groundTarget.x+groundTarget.w/2-(p.x+31))))):-.05;
  if(p.turretAng===undefined||isNaN(p.turretAng))p.turretAng=-.05;p.turretAng+=(tankAim-p.turretAng)*.45; // torreta gira suave, sem tremer
  // metralhadora INDEPENDENTE do canhao: os dois atiram AO MESMO TEMPO.
@@ -1142,34 +1158,34 @@ function stepGame(){const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;camA
   return{vx:dx/d*21.5,vy:dy/d*21.5,ang:Math.atan2(dy,Math.abs(dx))}};
  if((phaseMode=='tank'||phaseMode=='heli'||phaseMode=='horse')&&(keys.g||keys.btnG)&&mgCooldown<=0){
   if(phaseMode=='horse'&&prog.horseMg<=0){showToast='Sem munição de metralhadora: compre na Loja do Sul por 70 pontos.';setTimeout(()=>showToast='',2200);mgCooldown=30}
-  else{mgCooldown=6;sfx('mg');
-  if(phaseMode=='tank'){const sx=p.x+31+p.face*112,sy=p.y+8,a=(AIM_UP||AIM_DOWN)?null:mgAim(sx,sy,1250); // mira manual vence a automatica
+  else{mgCooldown=6;sfx('mg');playerFired();
+  if(phaseMode=='tank'){const sx=p.x+31+p.face*112,sy=p.y+8,a=(AIM_UP||AIM_DOWN)?null:mgAim(sx,sy,VW); // mira manual vence a automatica
    const vx=a?a.vx:p.face*Math.cos(p.turretAng)*20,vy=a?a.vy:Math.sin(p.turretAng)*20;
    flags.push({kind:'mg',x:sx,y:sy,vx,vy,rot:0,face:p.face,life:75})}
   else if(phaseMode=='horse'){prog.horseMg--;saveProg();if(prog.horseMg%10===0)updateControls();
-   const sx=p.x+31+p.face*46,sy=p.y-38,a=AIM_UP_FOOT?null:mgAim(sx,sy,1050);
+   const sx=p.x+31+p.face*46,sy=p.y-38,a=AIM_UP_FOOT?null:mgAim(sx,sy,VW);
    p.mgAng=a?a.ang:AIM_UP_FOOT?-.62:.12;
    flags.push({kind:'mg',x:sx,y:sy,vx:a?a.vx:p.face*20.5,vy:a?a.vy:AIM_UP_FOOT?-9:2.6,rot:0,face:p.face,life:70})}
-  else{const sx=p.x+31+p.face*128,sy=p.y+46,a=mgAim(sx,sy,1400);
+  else{const sx=p.x+31+p.face*128,sy=p.y+46,a=mgAim(sx,sy,VW);
    // sem alvo no alcance: rajada p/ baixo e p/ frente, na multidao (nunca reta)
    flags.push({kind:'mg',x:sx,y:sy,vx:a?a.vx:p.face*18.5,vy:a?a.vy:11,rot:0,face:p.face,life:75})}}}
  // granada a cavalo (botao Granada / N): arco e explosao na multidao/manada do mal
  const GREN=phaseMode=='horse'&&(keys.n||keys.btnN);
- if(GREN&&!p.grenHeld){if(prog.grenades>0){sfx('grenade');prog.grenades--;saveProg();updateControls();
+ if(GREN&&!p.grenHeld){if(prog.grenades>0){sfx('grenade');playerFired();prog.grenades--;saveProg();updateControls();
    flags.push({kind:'grenade',x:p.x+31+p.face*40,y:p.y-52,vx:p.face*(AIM_UP_FOOT?8:11.5),vy:AIM_UP_FOOT?-11:-7.5,rot:0,face:p.face,life:140})}
   else{showToast='Sem granadas: compre na Loja do Sul por 50 pontos.';setTimeout(()=>showToast='',2200)}}
  p.grenHeld=!!GREN;
  // bomba do helicoptero (botao Bomba / V): separada do canhao e da metralhadora
  const BOMB=phaseMode=='heli'&&(keys.v||keys.h||keys.btnT);
- if(BOMB&&!p.bombHeld&&bombCooldown<=0){sfx('bombDrop');flags.push({kind:'bomb',x:p.x+31,y:p.y+CHARACTER_HEIGHT+6,vx:p.vx,vy:Math.max(0,p.vy*.4),rot:0,face:p.face,life:220});bombCooldown=26}
+ if(BOMB&&!p.bombHeld&&bombCooldown<=0){sfx('bombDrop');playerFired();flags.push({kind:'bomb',x:p.x+31,y:p.y+CHARACTER_HEIGHT+6,vx:p.vx,vy:Math.max(0,p.vy*.4),rot:0,face:p.face,life:220});bombCooldown=26}
  p.bombHeld=!!BOMB;
  if(flagCooldown>0)flagCooldown--;
  if(THROW&&!p.throwHeld&&flagCooldown<=0){
-  if(phaseMode=='heli'){sfx('cannon');const ang=J?-.16:HELI_DOWN?.16:0;flags.push({kind:'shell',x:p.x+31+p.face*132,y:p.y+50,vx:p.face*Math.cos(ang)*18,vy:Math.sin(ang)*18,rot:0,face:p.face,life:85});flagCooldown=22;blasts.push({x:p.x+31+p.face*146,y:p.y+50,t:18,face:p.face})}
-  else if(phaseMode=='tank'){sfx('cannon');const ang=p.turretAng; // torreta automatica: sobe sozinha e acerta o helicoptero
+  if(phaseMode=='heli'){sfx('cannon');playerFired();const ang=J?-.16:HELI_DOWN?.16:0;flags.push({kind:'shell',x:p.x+31+p.face*132,y:p.y+50,vx:p.face*Math.cos(ang)*18,vy:Math.sin(ang)*18,rot:0,face:p.face,life:85});flagCooldown=22;blasts.push({x:p.x+31+p.face*146,y:p.y+50,t:18,face:p.face})}
+  else if(phaseMode=='tank'){sfx('cannon');playerFired();const ang=p.turretAng; // torreta automatica: sobe sozinha e acerta o helicoptero
    flags.push({kind:'shell',x:p.x+31+p.face*(96+Math.cos(ang)*34),y:p.y+16+Math.sin(ang)*34,vx:p.face*Math.cos(ang)*18.5,vy:Math.sin(ang)*18.5,rot:0,face:p.face,life:90});
    flagCooldown=26;blasts.push({x:p.x+31+p.face*140,y:p.y+16+Math.sin(ang)*44,t:18,face:p.face})}
-  else if(prog.flagsAmmo>0){sfx('flag');prog.flagsAmmo--;saveProg();
+  else if(prog.flagsAmmo>0){sfx('flag');playerFired();prog.flagsAmmo--;saveProg();
    flags.push(AIM_UP_FOOT?{kind:'flag',x:p.x+31+p.face*30,y:p.y+8,vx:p.face*7.5,vy:-10.5,rot:0,face:p.face,life:95}
                          :{kind:'flag',x:p.x+31+p.face*34,y:p.y+30,vx:p.face*13.5,vy:-4.6,rot:0,face:p.face,life:95});
    flagCooldown=16;updateControls();supportThrowFlags(AIM_UP_FOOT)} // tropa atira bandeira JUNTO
@@ -1183,7 +1199,7 @@ function stepGame(){const p=player;frameNo++;if(modeBannerT>0)modeBannerT--;camA
  if(TANK&&!p.tankHeld){if(!vehicle&&prog.tanks>0){prog.tanks--;saveProg();vehicle='tank';riding=true;setupPhaseMode(true);p.y=360;p.vy=0;showToast='🛡️ Blindado ativado! A fase virou campo de batalha: Basta de Brasília!';updateControls()}else if(!vehicle){showToast='Sem blindado: compre na Loja do Sul por 120 pontos.';setTimeout(()=>showToast='',2600)}}
  p.tankHeld=!!TANK;
  const BAZ=keys.b||keys.btnB;
- if(BAZ&&!p.bazHeld){if(prog.shots>0){sfx('bazooka');prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*52,y:p.y+28-(vehicle=='horse'?84:vehicle?70:0),vx:p.face*(AIM_UP_FOOT?8.5:15),vy:AIM_UP_FOOT?-9.5:0,face:p.face,life:120})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
+ if(BAZ&&!p.bazHeld){if(prog.shots>0){sfx('bazooka');playerFired();prog.shots--;saveProg();updateControls();bazookaFx=18;rockets.push({x:p.x+31+p.face*52,y:p.y+28-(vehicle=='horse'?84:vehicle?70:0),vx:p.face*(AIM_UP_FOOT?8.5:15),vy:AIM_UP_FOOT?-9.5:0,face:p.face,life:120})}else{showToast='Sem tiros de bazuca: compre na Loja do Sul por 90 pontos.';setTimeout(()=>showToast='',2600)}}
  p.bazHeld=!!BAZ;if(bazookaFx>0)bazookaFx--;
  const alvo=(L?-1:R?1:0)*(vehicle=='heli'?9.4:vehicle=='tank'?4.2:vehicle=='horse'?5.4:3.4); // heli RAPIDO e constante ao avancar: fase longa nao e heli lento
  p.vx+=(alvo-p.vx)*(vehicle=='heli'?.24:p.ground?.28:.12); // heli: embala na hora e mantem, sem tremer (corpo fixo)
