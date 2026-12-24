@@ -18,6 +18,17 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v37 — apoio atrás do avatar, frente livre
+
+- **Todo o apoio fica atrás de você**: frota de blindados, helicóptero extra,
+  drones e tropa a cavalo em formação atrás do avatar — nenhum blindado na
+  frente ocupando a tela ou bloqueando os inimigos.
+- **Frente livre**: a câmera desloca o jogador para deixar espaço à frente,
+  para ver os inimigos se aproximando e sendo atacados (e espelha ao virar).
+- **Veículo comprado entra equipado**: comprou blindado ou helicóptero, já
+  começa a próxima fase nele — não vai a pé. Vale também para quem já tinha
+  comprado (save antigo migra equipado).
+
 ## Novidades da v36 — apoios juntos, armas reais na loja e motor baixo
 
 - **Apoios equipam todos juntos**: helicóptero extra + drones kamikaze +
