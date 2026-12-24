@@ -5,7 +5,7 @@ Jogo educativo em **PWA** (instalável no celular e jogável offline), criado po
 como trabalho voluntário de divulgação da história, da cultura e das ideias
 do movimento **O Sul é Meu País**.
 
-▶️ **Jogar agora:** https://renato666jk.github.io/o-sul-e-meu-pais/
+▶️ **Jogar agora:** https://o-sul-e-meu-pais.vercel.app/
 
 ## A proposta
 
@@ -17,6 +17,18 @@ e Rio Grande do Sul** — de forma leve e educativa, no mesmo estilo do jogo
 A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
+
+## Novidades da v36 — apoios juntos, armas reais na loja e motor baixo
+
+- **Apoios equipam todos juntos**: helicóptero extra + drones kamikaze +
+  frota de blindados ao mesmo tempo, inclusive com você no blindado
+  terrestre. O botão **Equipar apoio** não desliga mais o apoio ao tocar de
+  novo; só o botão **Desequipar apoio** desliga, um a um. A frota escolta
+  atrás e na frente, visível na tela.
+- **Figuras das armas extras são arma real**: metralhadora, granada e drones
+  da loja usam o mesmo desenho realista detalhado da fase, sem emoji.
+- **Motor do blindado bem mais baixo**: o ronco de rodar não é mais
+  ensurdecedor e para ao sair da fase.
 
 ## Novidades da v35 — tela expandida sem espaçamento azul
 
