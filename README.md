@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v49 — helicóptero rápido e bomba guiada
+
+- **Helicóptero bem mais rápido:** cruzeiro de 9.4 para **12.8**, embala
+  mais rápido e sobe/desce mais rápido — proporcional ao tamanho e à
+  dificuldade da fase aérea.
+- **Bomba guiada:** ao soltar, a bomba **trava no inimigo** mais perto à
+  frente e **segue ele curvando** até o impacto, com mira vermelha travada
+  no alvo. Se o alvo fugir ou cair, ela trava em outro inimigo próximo.
+
 ## Novidades da v48 — arma proporcional e rodas girando
 
 - **Arma do inimigo proporcional ao corpo:** a arma do soldado inimigo
