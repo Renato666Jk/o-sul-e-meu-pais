@@ -18,6 +18,21 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v53 — Morretes coesa e inimigos no chão
+
+- **Morretes em parallax com loop infinito:** montanhas da Serra do Mar,
+  casario colonial, ponte ferroviária e trem azul e amarelo passando atrás
+  dos inimigos, em camadas com velocidades diferentes.
+- **Inimigos no chão, proporcionais:** estrada desenhada no chão da fase
+  aérea (pés exatamente na borda, sem parecer voar sobre o rio), sombras de
+  contato, blindado inimigo/artilharia/Flak 88/morteiro menores e
+  proporcionais ao avatar, placas maiores e legíveis, multidão separada
+  sem amontoar em cima dos veículos.
+- **Metralhadora giratória única** embaixo do helicóptero, estilo Black
+  Hawk, girando e seguindo o inimigo — saiu a dupla estranha.
+- **Sem rótulos sobrepostos** em drones, blindado, Flak, morteiro e apoio;
+  HUD limpo e botões menores, sem cobrir os inimigos.
+
 ## Novidades da v52 — calendário liberado de presente
 
 - **🎁 Contribua com o movimento e leve de presente o Calendário Cívico
