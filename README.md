@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v47 — avatar sentado no cavalo
+
+- **Sulista e Sulista sentados na sela** (coxa para a frente, canela para
+  baixo e pé no estribo), em vez de em pé/caminhando sobre o cavalo. A
+  tropa de apoio a cavalo também vai sentada.
+- **Sem espaço branco entre as pernas do cavalo:** removido o fundo branco
+  preso num quadro do galope; estrelas da manta e marcas brancas do
+  cavalo preservadas.
+
 ## Novidades da v46 — botão da loja sem duplicar
 
 - **Removidos os botões amarelos duplicados da loja** no menu e no mapa.
