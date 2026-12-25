@@ -18,6 +18,23 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v43 — equipamento só por escolha, a pé sozinho
+
+- **Começa a pé e sozinho:** veículo, reforço e arma extra só entram na
+  fase se você **comprar e equipar**. Comprar não equipa automaticamente;
+  ao comprar, o jogo pergunta se quer equipar mantendo os outros
+  equipamentos, equipar só aquele (desequipando o atual) ou não equipar.
+- **Mescla livre de categorias:** dá para combinar, por exemplo, cavalo +
+  tropa a cavalo + manada + drones + helicóptero extra + frota de
+  blindados + bazuca + metralhadora + granadas; ou helicóptero + drones +
+  frota, sem a tropa. Um apoio não cancela o outro.
+- **Desequipar com pergunta:** ao desequipar, o jogo lista o equipamento
+  atual (blindado, helicóptero, drones etc.) e pergunta se é só aquele item
+  ou tudo, para ir a pé sozinho. No fim da fase, ele lista o equipamento e
+  pergunta se continua equipado, desequipa tudo ou vai à loja escolher outro.
+- **Logo só no topo:** a caveira com boina e adaga ficou só no topo, menor
+  e afastada do título; ao lado do mascote ficou só o mascote.
+
 ## Novidades da v42 — logo da caveira no topo e Pix novo
 
 - **Logo no topo do menu:** a caixa das três estrelas deu lugar ao logo do
