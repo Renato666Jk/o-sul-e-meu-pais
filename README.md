@@ -18,6 +18,12 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v46 — botão da loja sem duplicar
+
+- **Removidos os botões amarelos duplicados da loja** no menu e no mapa.
+  Fica só o **botão original da Loja do Sul**, no lugar de sempre — e
+  comprar, equipar e desequipar continua dentro da loja.
+
 ## Novidades da v45 — logo do carregando corrigido
 
 - **Logo da caveira na tela de carregando sem quebrar:** a imagem agora
