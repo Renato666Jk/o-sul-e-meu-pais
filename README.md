@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v48 — arma proporcional e rodas girando
+
+- **Arma do inimigo proporcional ao corpo:** a arma do soldado inimigo
+  encolheu para ~59px, menor que os 68px dele — não é mais maior que ele.
+- **Rodas dos carros girando de verdade:** as rodas originais do carro e do
+  carro de som da carreata giram no próprio eixo conforme o carro anda,
+  com a carroceria estável e nada desenhado por cima. Artilharia e Flak 88
+  ganharam raios detalhados nas rodas.
+
 ## Novidades da v47 — avatar sentado no cavalo
 
 - **Sulista e Sulista sentados na sela** (coxa para a frente, canela para
