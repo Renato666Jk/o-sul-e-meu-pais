@@ -18,7 +18,7 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
-## Novidades da v50 — calendário 2027 de brinde
+## Novidades da v51 — calendário 2027 de brinde
 
 - **🎁 Brinde da contribuição:** contribuindo com **R$ 20** via Pix, baixe o
   **Calendário Cívico das Nações do Sul 2027** em PDF
@@ -517,3 +517,10 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
   manada, estrela, dano, vitória) **100% sintetizados no próprio jogo**
   (WebAudio, composição original — nenhum áudio copiado). Botão
   **🔊 Som de batalha** no menu liga/desliga e a escolha fica salva.
+
+
+## v51
+
+- Calendário Cívico 2027 bloqueado: sem PDF público nem link direto; o download só libera após confirmar a contribuição de R$ 20 via Pix.
+- Inimigos terrestres semi-realistas, proporcionais ao avatar, com marcha de protesto natural e multidão espaçada sem amontoar.
+- Helicóptero com metralhadora dupla inferior estilo Black Hawk, atirando para vários lados; bomba/canhão guiado mantidos.
