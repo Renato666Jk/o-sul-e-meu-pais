@@ -18,6 +18,14 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v50 — calendário 2027 de brinde
+
+- **🎁 Brinde da contribuição:** contribuindo com **R$ 20** via Pix, baixe o
+  **Calendário Cívico das Nações do Sul 2027** em PDF
+  ([calendario-2027.pdf](calendario-2027.pdf)) — arte exatamente como
+  enviada, sem alteração. O botão de baixar fica junto ao Pix no menu, no
+  fim de cada fase e no fim do jogo.
+
 ## Novidades da v49 — helicóptero rápido e bomba guiada
 
 - **Helicóptero bem mais rápido:** cruzeiro de 9.4 para **12.8**, embala
