@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v45 — logo do carregando corrigido
+
+- **Logo da caveira na tela de carregando sem quebrar:** a imagem agora
+  nasce com o logo embutido direto no HTML, então aparece assim que o
+  link abre — antes ela só recebia a imagem depois que o jogo terminava
+  de carregar e ficava com o ícone quebrado.
+
 ## Novidades da v44 — loja em destaque e carregando com a caveira
 
 - **A Loja do Sul continua** — e agora com botão grande dourado logo no
