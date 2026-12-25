@@ -18,13 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
-## Novidades da v51 — calendário 2027 de brinde
+## Novidades da v52 — calendário liberado de presente
 
-- **🎁 Brinde da contribuição:** contribuindo com **R$ 20** via Pix, baixe o
-  **Calendário Cívico das Nações do Sul 2027** em PDF
-  ([calendario-2027.pdf](calendario-2027.pdf)) — arte exatamente como
-  enviada, sem alteração. O botão de baixar fica junto ao Pix no menu, no
-  fim de cada fase e no fim do jogo.
+- **🎁 Contribua com o movimento e leve de presente o Calendário Cívico
+  2027 em PDF** ([calendario-2027.pdf](calendario-2027.pdf)) — arte
+  exatamente como enviada, sem alteração e **sem bloqueio**: o botão de
+  baixar fica junto ao Pix (contribuição sugerida de **R$ 20**) no menu,
+  no fim de cada fase e no fim do jogo, e baixa direto.
 
 ## Novidades da v49 — helicóptero rápido e bomba guiada
 
@@ -518,6 +518,10 @@ a cultura do Sul. O Sul é o nosso país! ★★★*
   (WebAudio, composição original — nenhum áudio copiado). Botão
   **🔊 Som de batalha** no menu liga/desliga e a escolha fica salva.
 
+
+## v52
+
+- Bloqueio do calendário removido (decisão do Renato): frase "Contribua com o movimento e leve de presente o Calendário Cívico 2027 em PDF" e download direto do PDF nos três pontos do Pix, sem confirmação.
 
 ## v51
 
