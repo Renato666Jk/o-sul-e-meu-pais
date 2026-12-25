@@ -18,11 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
-## Novidades da v53 — Morretes coesa e inimigos no chão
+## Novidades da v54 — Morretes com a imagem original realista
 
-- **Morretes em parallax com loop infinito:** montanhas da Serra do Mar,
-  casario colonial, ponte ferroviária e trem azul e amarelo passando atrás
-  dos inimigos, em camadas com velocidades diferentes.
+- **Trem desenhado removido:** sai o parallax desenhado da v53 (trem,
+  casario e ponte em desenho por cima da fase); Morretes volta a mostrar
+  só a **imagem original realista** da fase — montanhas da Serra do Mar,
+  trem azul e amarelo realista sobre a ponte, casario colonial e rio,
+  sem nada desenhado por cima.
 - **Inimigos no chão, proporcionais:** estrada desenhada no chão da fase
   aérea (pés exatamente na borda, sem parecer voar sobre o rio), sombras de
   contato, blindado inimigo/artilharia/Flak 88/morteiro menores e
