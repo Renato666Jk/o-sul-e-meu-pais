@@ -1,4 +1,4 @@
-# O Sul é Meu País — O Jogo das Três Estrelas ★★★
+# O Sul é Meu País — Basta de Brasília ★★★
 
 Jogo educativo em **PWA** (instalável no celular e jogável offline), criado por
 **Renato Machado** — Desenvolvedor Full-Stack e Engenheiro de IA Aplicada —
@@ -17,6 +17,20 @@ e Rio Grande do Sul** — de forma leve e educativa, no mesmo estilo do jogo
 A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
+
+## Novidades da v42 — logo da caveira no topo e Pix novo
+
+- **Logo no topo do menu:** a caixa das três estrelas deu lugar ao logo do
+  card de apresentação — caveira de cara de mal com boina preta (logotipo
+  oficial do movimento bordado) e adaga ornamental **“Basta de Brasília”**,
+  em placa envelhecida.
+- **Caveira ao lado do mascote:** no cartão de boas-vindas, ao lado do
+  mascote guia, entra a caveira de boina com a adaga, sem os louros.
+- **Nome do jogo no subtítulo:** “Basta de Brasília” (sai “O Jogo das Três
+  Estrelas” do topo).
+- **Chave Pix nova:** a conta anterior foi bloqueada; a contribuição de
+  R$ 20 (QR Code e Pix copia e cola, no menu, no fim de cada fase e no fim
+  do jogo) agora vai para a nova chave cadastrada pelo Renato.
 
 ## Novidades da v41 — pausar, sair e salvar o progresso
 
