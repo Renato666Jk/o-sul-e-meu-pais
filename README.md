@@ -18,6 +18,17 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v44 — loja em destaque e carregando com a caveira
+
+- **A Loja do Sul continua** — e agora com botão grande dourado logo no
+  topo do menu (“Loja do Sul — comprar, equipar e desequipar”) e no mapa.
+- **Equipar e desequipar fica na loja:** o mapa só mostra o resumo do
+  equipamento atual e abre a loja; é lá que você compra, equipa e
+  desequipa veículo, apoios e armas, mesclando todas as categorias.
+- **Tela de carregando com o logo:** ao abrir o link, a tela “Carregando
+  o jogo…” mostra o logo da caveira de boina com a adaga
+  **“Basta de Brasília”**.
+
 ## Novidades da v43 — equipamento só por escolha, a pé sozinho
 
 - **Começa a pé e sozinho:** veículo, reforço e arma extra só entram na
