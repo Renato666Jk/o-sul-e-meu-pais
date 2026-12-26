@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v66 — bandeirinhas envelhecidas, Sul azul forte e mapa proporcional
+
+- **Bandeirinhas das pontas envelhecidas** igual à bandeira grande da esquerda da mesa: azul-marinho desbotado, tecido com dobras e grão, estrelas creme.
+- **PR/SC/RS todo azul forte** no mapa, sem descolorir no papel envelhecido.
+- **Mapa proporcional** ao original enviado, sem esticar, centrado no pergaminho da mesa do general.
+- Sem voz, só o texto da caveira, como pedido.
+
 ## Novidades da v65 — mapa no papel envelhecido da mesa e adaga menor
 
 - **O mapa é o papel envelhecido que já está na mesa**: impresso direto no pergaminho da mesa do general, sem folha separada nem moldura — o oceano vira o próprio papel envelhecido e a textura do pergaminho atravessa a tinta.
