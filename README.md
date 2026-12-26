@@ -18,6 +18,18 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v58 — vídeo final refeito: mesa do general e bandeira realista
+
+- **Mapa do Brasil sobre a mesa do general:** a adaga rasga o mapa com as
+  **insígnias (escudo e sigla) de todos os estados e do DF**, espalhado
+  sobre a **mesa de guerra** — armas dos dois lados, munição sobre a mesa
+  e no chão e a **bandeira do Sul de pé ao lado** — e separa Paraná,
+  Santa Catarina e Rio Grande do Sul.
+- **Voz da caveira masculina e grave**, voz de guerra, falando a frase
+  da conquista.
+- **Bandeira realista:** tecido de verdade tremulando sobre o Palácio
+  do Planalto no encerramento.
+
 ## Novidades da v57 — vídeo final de Brasília
 
 - **Vídeo final só depois de acabar a fase final em Brasília:** ao vencer
