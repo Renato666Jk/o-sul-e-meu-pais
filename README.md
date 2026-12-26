@@ -18,6 +18,11 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v68 — corte só de PR, SC e RS no vídeo final
+
+- O azul do mapa da mesa não invade mais São Paulo, Minas Gerais, Rio de Janeiro nem Espírito Santo: cobre só Paraná, Santa Catarina e Rio Grande do Sul.
+- O traço dourado da adaga segue a fronteira norte do Paraná e a peça azul do Sul se separa do resto do mapa.
+
 ## Novidades da v67 — cena da mesa do prompt do Renato no vídeo final
 
 - **Nova cena da mesa** gerada do prompt dele: vista top-down da mesa de madeira escura, mapa do Brasil em pergaminho envelhecido plano sobre a mesa, estados rotulados e **PR/SC/RS em azul profundo**.
