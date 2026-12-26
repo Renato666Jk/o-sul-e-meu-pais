@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v65 — mapa no papel envelhecido da mesa e adaga menor
+
+- **O mapa é o papel envelhecido que já está na mesa**: impresso direto no pergaminho da mesa do general, sem folha separada nem moldura — o oceano vira o próprio papel envelhecido e a textura do pergaminho atravessa a tinta.
+- **Bandeiras sulistas segurando cada ponta** do mapa sobre o papel (quatro bandeirinhas azuis de três estrelas com alfinete dourado).
+- **Adaga um pouco menor**, limpa e legível, cortando e separando o Sul.
+- Sem voz, só o texto da caveira, como pedido.
+
 ## Novidades da v64 — adaga limpa, mapa segurado pelas bandeiras e bandeira tremulando
 
 - **Adaga sem sujeira em volta**: recorte limpo da adaga exata da caveira, sem a sombra/textura da placa colada nas bordas.
