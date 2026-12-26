@@ -18,6 +18,19 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v57 — vídeo final de Brasília
+
+- **Vídeo final só depois de acabar a fase final em Brasília:** ao vencer
+  a arena final e tocar em **“🎬 Ver o vídeo final”**, passa um vídeo de
+  14 segundos — o Palácio do Planalto e a Esplanada dos Ministérios, a
+  **caveira de boina falando** *“HAHAHA! Conquistamos o direito de ser um
+  país! O Sul é Meu País — Basta de Brasília! Brasília caiu! URRÁ!”*
+  (com voz em português), a **adaga rasgando o mapa do Brasil** e
+  separando Paraná, Santa Catarina e Rio Grande do Sul, e a **bandeira
+  azul de três estrelas tremulando sobre o Planalto**.
+- **Caveira não duplicada:** a tela final não repete a caveira grande
+  embaixo do cabeçalho — no final, o cabeçalho some e fica só o vídeo.
+
 ## Novidades da v56 — superpoderes, arena do chefão e fase final em Brasília
 
 - **Bandeira de chegada certinha:** azul e retangular, com as **três
