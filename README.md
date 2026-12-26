@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v67 — cena da mesa do prompt do Renato no vídeo final
+
+- **Nova cena da mesa** gerada do prompt dele: vista top-down da mesa de madeira escura, mapa do Brasil em pergaminho envelhecido plano sobre a mesa, estados rotulados e **PR/SC/RS em azul profundo**.
+- **Adaga ornamental com "BASTA DE BRASÍLIA"** cravada sobre a região Sul, cortando e separando o Sul com linha dourada animada.
+- **Quatro bandeirinhas de mesa envelhecidas** nos cantos ao redor do mapa, rifles/pistolas/munição, binóculo, bússola, relógio de bolso, livros antigos e vela acesa com luz quente tremulando.
+- Sem voz, só o texto da caveira, como pedido.
+
 ## Novidades da v66 — bandeirinhas envelhecidas, Sul azul forte e mapa proporcional
 
 - **Bandeirinhas das pontas envelhecidas** igual à bandeira grande da esquerda da mesa: azul-marinho desbotado, tecido com dobras e grão, estrelas creme.
