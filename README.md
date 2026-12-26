@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v63 — adaga, mapa e bandeira refeitos bonitos
+
+- **Mapa nítido na mesa do general**: folha impressa centrada no pergaminho, cores vivas do mapa enviado pelo Renato (PR/SC/RS em azul), moldura de papel e sombra — sem o efeito lavado/colado das versões anteriores.
+- **Adaga exata da caveira, grande e legível** ("BASTA DE BRASÍLIA" na lâmina), cortando pela fronteira do Paraná e separando o Sul.
+- **Bandeira normal hasteada no topo** de mastro alto no Palácio da Alvorada: tecido real ondulando, azul com três estrelas brancas, proporcional ao prédio.
+- Sem voz, só o texto da caveira, como pedido.
+
 ## Novidades da v62 — mapa impresso na mesa e bandeira limpa
 - Vídeo final: o mapa agora está **impresso no pergaminho da mesa do general** (perspectiva do tampo, textura do papel atravessando o mapa, bordas desvanecidas) — sem retângulo frontal colado nem borda branca.
 - Bandeira sobre o palácio **limpa**: só as **três estrelas brancas** dela, sem confete de estrelas caindo sobre a bandeira. Sem voz, só o texto da caveira.
