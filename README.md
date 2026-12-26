@@ -18,6 +18,10 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v62 — mapa impresso na mesa e bandeira limpa
+- Vídeo final: o mapa agora está **impresso no pergaminho da mesa do general** (perspectiva do tampo, textura do papel atravessando o mapa, bordas desvanecidas) — sem retângulo frontal colado nem borda branca.
+- Bandeira sobre o palácio **limpa**: só as **três estrelas brancas** dela, sem confete de estrelas caindo sobre a bandeira. Sem voz, só o texto da caveira.
+
 ## Novidades da v61 — mapa do tamanho da mesa e bandeira refeita
 - Vídeo final: o mapa agora cabe **dentro do pergaminho/tampo da mesa do general**, com margem em volta e as armas visíveis — não é maior que a mesa.
 - Bandeira sobre o palácio **refeita**: tecido real com dobras, três estrelas brancas proporcionais em triângulo, ponta afunilada ondulando e mastro fino, encostada no mastro. Sem voz, só o texto da caveira.
