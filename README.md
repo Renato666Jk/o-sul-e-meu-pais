@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v59 — vídeo final com o mapa do Renato, sem voz
+
+- **Mapa enviado pelo Renato** (América do Sul e o mar, todos os estados)
+  sobre a **mesa do general**, com **Paraná, Santa Catarina e Rio Grande
+  do Sul em azul** sem alterar o design do mapa.
+- **Adaga igual à da caveira** cortando o mapa e separando o Sul.
+- **Bandeira realista menor** sobre Brasília, no mesmo formato aprovado.
+- **Sem voz:** só o texto da caveira com a frase da conquista.
+
 ## Novidades da v58 — vídeo final refeito: mesa do general e bandeira realista
 
 - **Mapa do Brasil sobre a mesa do general:** a adaga rasga o mapa com as
