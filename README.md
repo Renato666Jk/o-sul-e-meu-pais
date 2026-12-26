@@ -18,6 +18,30 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v56 — superpoderes, arena do chefão e fase final em Brasília
+
+- **Bandeira de chegada certinha:** azul e retangular, com as **três
+  estrelas brancas em triângulo no canto superior esquerdo** (PR, SC e RS),
+  mastro até o chão e ponteira dourada.
+- **Superpoderes nas estrelas — só o titular usa** (nunca os apoiadores):
+  a **3ª estrela** da fase guarda o **⚡ Raio da Morte** (atinge até 8
+  inimigos de uma vez); a **5ª estrela** numa capital ou em Brasília guarda
+  o artefato raro **☢️ Bomba Nuclear**, uma única bomba que explode tudo de
+  uma vez. Botões ⚡/☢️ na tela ou teclas **R**/**U**; as cargas ficam
+  guardadas para a arena.
+- **Arena do chefão:** ao chegar ao final da fase com as 5 estrelas, o jogo
+  entra numa categoria separada — só o chefão, o avatar titular e os
+  apoiadores equipados. De helicóptero: **3 Black Hawks + 1 blindado**; a
+  cavalo: a **mula sem cabeça** cuspindo fogo + bois do mal; de blindado:
+  esquadrão de **5 blindados**; a pé: líder da mega multidão + **guarda de
+  zumbis**.
+- **Zumbis** atacando a pé, cambaleando atrás do avatar, além dos militantes.
+- **Fase final 26 — Brasília:** Palácio do Planalto e Esplanada dos
+  Ministérios ao fundo, tudo junto (ataque aéreo, drones, blindados, Flak
+  88 e zumbis), arena final e a **bandeira do Sul no topo do Planalto**,
+  com a caveira rindo: *"HAHAHA! Conquistamos o direito de ser um país!
+  O Sul é Meu País — Basta de Brasília! Brasília caiu! URRÁ!"*
+
 ## Novidades da v55 — Flak 88, morteiro e artilharia realistas
 
 - **Sprites realistas novos** para a bateria antiaérea **Flak 88**, o
