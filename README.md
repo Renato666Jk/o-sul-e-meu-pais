@@ -18,6 +18,10 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v60 — mapa integrado na mesa e bandeira menor
+- Vídeo final: o mapa do Brasil (o que o Renato mandou, Sul azul) agora está **deitado sobre a mesa do general em perspectiva**, com papel, luz quente e sombra — sem parecer imagem colada/animada sobre a mesa.
+- Bandeira realista sobre o palácio **bem menor** (104×65, mastro curto), proporcional ao prédio. Sem voz, só o texto da caveira, como na v59.
+
 ## Novidades da v59 — vídeo final com o mapa do Renato, sem voz
 
 - **Mapa enviado pelo Renato** (América do Sul e o mar, todos os estados)
