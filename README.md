@@ -18,6 +18,13 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v64 — adaga limpa, mapa segurado pelas bandeiras e bandeira tremulando
+
+- **Adaga sem sujeira em volta**: recorte limpo da adaga exata da caveira, sem a sombra/textura da placa colada nas bordas.
+- **Mapa segurado em cada ponta pela bandeira sulista**: quatro bandeirinhas azuis de três estrelas com alfinete dourado segurando os cantos do mapa sobre a mesa do general.
+- **Bandeira tremulando de verdade** no Palácio da Alvorada: onda viajando do mastro para a ponta livre, com luz e sombra no tecido, e as **três estrelas brancas em triângulo no canto superior esquerdo**.
+- Sem voz, só o texto da caveira, como pedido.
+
 ## Novidades da v63 — adaga, mapa e bandeira refeitos bonitos
 
 - **Mapa nítido na mesa do general**: folha impressa centrada no pergaminho, cores vivas do mapa enviado pelo Renato (PR/SC/RS em azul), moldura de papel e sombra — sem o efeito lavado/colado das versões anteriores.
