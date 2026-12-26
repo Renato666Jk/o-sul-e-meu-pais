@@ -18,6 +18,15 @@ A identidade visual segue as cores reais do movimento: **azul e branco**,
 com a bandeira azul de **três estrelas brancas** (uma para cada estado) e o
 mascote do mapa PR/SC/RS como guia da jornada.
 
+## Novidades da v55 — Flak 88, morteiro e artilharia realistas
+
+- **Sprites realistas novos** para a bateria antiaérea **Flak 88**, o
+  **morteiro** e a **artilharia** inimigos, no mesmo padrão visual dos
+  blindados — saiu a caixa verde desenhada com roda branca de raios.
+- Equipamento detalhado (escudo blindado, tubo, bipé/base, caixa de
+  munição, pneus escuros realistas), proporcional e no chão com sombra,
+  em qualquer fase e modo (helicóptero e blindado).
+
 ## Novidades da v54 — Morretes com a imagem original realista
 
 - **Trem desenhado removido:** sai o parallax desenhado da v53 (trem,
